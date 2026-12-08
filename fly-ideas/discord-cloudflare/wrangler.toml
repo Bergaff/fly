@@ -1,0 +1,21 @@
+name = "fly-discord-look"
+main = "src/index.ts"
+compatibility_date = "2026-09-18"
+
+[ai]
+binding = "AI"
+
+[vars]
+# Total attempts per UTC day for this deployment, not an account-wide spending cap.
+DAILY_LOOK_LIMIT = "10"
+
+[[durable_objects.bindings]]
+name = "FLY_STORE"
+class_name = "FlyStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["FlyStore"]
+
+[alias]
+"@/data/connectome-arena-graph" = "../src/data/connectome-arena-graph.ts"
