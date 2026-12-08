@@ -8,6 +8,10 @@
 
 Стек: Vite + React 19 + Tailwind v4 + shadcn/ui (new-york) + чарты в духе [Bklit](https://bklit.com) на recharts + Electron.
 
+## Discord-бот
+
+Отдельный игровой бот с командами, мини-ареной и необязательными реакциями: [инструкция и запуск](discord-bot/README.md).
+
 ## Запуск на Windows (без консоли)
 
 Нужен только [Node.js](https://nodejs.org) 22+ (LTS). Дальше:
