@@ -8,6 +8,10 @@
 
 Стек: Vite + React 19 + Tailwind v4 + shadcn/ui (new-york) + чарты в духе [Bklit](https://bklit.com) на recharts + Electron.
 
+## Идеи на будущее
+
+Гипотезы о Telegram- и Discord-ботах и вариантах монетизации сохранены в [HYPOTHETICAL-IDEAS.md](HYPOTHETICAL-IDEAS.md).
+
 ## Discord-бот
 
 Отдельный игровой бот с командами, мини-ареной и необязательными реакциями: [инструкция и запуск](discord-bot/README.md). Вариант для Cloudflare Workers с анализом фото по запросу: [инструкция](discord-cloudflare/README.md).
