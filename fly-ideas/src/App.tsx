@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { WingStudioView } from "@/views/wing-studio-view";
 import { BrainView } from "@/views/brain-view";
 import { ResearchMemoryView } from "@/views/research-memory-view";
@@ -19,6 +19,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { TooltipProvider } from "@/components/ui/tooltip";
+
+const SensoryLabView = lazy(() => import("@/views/sensory-lab-view"));
 
 export default function App() {
   const store = useStore();
@@ -243,6 +245,7 @@ export default function App() {
                     ["brain", "Мозг"],
                     ["wings", "Крылья"],
                     ["memory", "Память"],
+                    ["sensory-lab", "Лаборатория"],
                   ] as const
                 ).map(([key, label]) => (
                   <TabsTrigger key={key} value={key}>
@@ -353,6 +356,9 @@ export default function App() {
             </TabsContent>
             <TabsContent value="memory" className="min-h-0 overflow-hidden">
               <ResearchMemoryView memory={state.researchMemory} />
+            </TabsContent>
+            <TabsContent value="sensory-lab" className="min-h-0 overflow-hidden">
+              <Suspense fallback={<p className="p-4 text-sm">Загрузка лаборатории…</p>}><SensoryLabView /></Suspense>
             </TabsContent>
             <TabsContent value="brain" className="min-h-0 overflow-hidden">
               <BrainView
