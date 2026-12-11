@@ -1,6 +1,6 @@
 import {test,after} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {JSDOM} from 'jsdom';
@@ -33,6 +33,24 @@ test('UI filters odor, reveals missing data, compares background and never fakes
  fireEvent.click(r.getByLabelText('Показать неизвестные'));assert.ok(r.getAllByText('Нет данных').length>0);
  fireEvent.change(r.getByLabelText('Сравнить с'),{target:{value:'SFR'}});assert.ok(r.getByText('sfr (фон)'));
  fireEvent.change(r.getByLabelText('Найти вещество'),{target:{value:'benzaldehyde'}});assert.ok(r.getByText(/Найдено: [1-9]/));
- fireEvent.click(r.getByRole('button',{name:/Картинка/}));assert.ok(r.getByText('Пока нельзя показать реакцию'));assert.ok(r.getByText(/Измеренные визуальные стимулы/));
+ fireEvent.click(r.getByRole('button',{name:/Картинка/}));assert.ok(r.getByText('Что известно из экспериментов'));assert.ok(r.getByText(/Исходные ряды измерений/));assert.ok(r.getByRole('heading',{name:'Природные сцены и клетки L2'}));
+ fireEvent.click(r.getByRole('button',{name:/Видео/}));assert.ok(r.getByRole('heading',{name:'Движущиеся природные панорамы'}));fireEvent.change(r.getByLabelText('Исследование'),{target:{value:'1'}});assert.ok(r.getByRole('heading',{name:'Движущиеся точки и приближение'}));
+ fireEvent.click(r.getByRole('button',{name:/Звук/}));assert.ok(r.getByRole('heading',{name:'Реакции слуховых нейронов на песню'}));assert.ok(r.getByText(/Аудиозаписи и временные ряды пока не подключены/));
+ fireEvent.click(r.getByRole('button',{name:/Вкус/}));assert.ok(r.getByRole('heading',{name:'Сахар и горькие вещества'}));assert.ok(r.getByRole('heading',{name:'Сахароза до и после горького вещества'}));assert.ok(r.getByText('0.676440'));assert.ok(r.getByText(/Среднее: 0.3607/));assert.ok(r.getByText(/Среднее: 0.2902/));fireEvent.change(r.getByLabelText('Исследование'),{target:{value:'1'}});assert.ok(r.getByText(/Это личинки, не взрослые мухи/));
  r.unmount();
+});
+test('local L1 recording loads matched stimulus and fly trace with seeking',{skip:!existsSync(path.join(root,'public/local-sensory/ketkar-l1.json'))},async()=>{
+ const local=JSON.parse(readFileSync(path.join(root,'public/local-sensory/ketkar-l1.json'),'utf8'));
+ const original=globalThis.fetch; globalThis.fetch=async()=>({ok:true,json:async()=>local});
+ try {
+  const {waitFor}=await import('@testing-library/react');
+  const view=await vite.ssrLoadModule('/src/views/visual-recording.tsx');
+  const r=render(React.createElement(view.default));
+  await waitFor(()=>assert.ok(r.getByLabelText('Время эксперимента')));
+  assert.ok(r.getByText(/0% от максимума/));assert.ok(r.getByText(/0.122 ΔF\/F₀/));
+  fireEvent.change(r.getByLabelText('Время эксперимента'),{target:{value:'450'}});
+  assert.ok(r.getByText(/100% от максимума/));assert.ok(r.getByText(/45.0 \/ 90.0/));
+  fireEvent.change(r.getByLabelText('Показать'),{target:{value:'0'}});assert.equal(r.getAllByText(/Муха 552/).length,2);
+  r.unmount();
+ } finally {globalThis.fetch=original}
 });

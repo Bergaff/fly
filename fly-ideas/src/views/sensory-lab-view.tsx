@@ -1,12 +1,14 @@
 import { useMemo, useState } from "react";
 import door from "@/data/door-responses.json";
+import SensoryEvidence from "./sensory-evidence";
 
-type Mode = "smell" | "image" | "video" | "taste";
+type Mode = "smell" | "image" | "video" | "taste" | "sound";
 const modes: { id: Mode; title: string; status: string; detail: string }[] = [
   { id: "smell", title: "Запах", status: "ДАННЫЕ ДОСТУПНЫ", detail: "Сводные ответы DoOR на отдельные вещества." },
-  { id: "image", title: "Картинка", status: "НЕТ ДАННЫХ", detail: "Измеренные визуальные стимулы и ответы ещё не подключены. Загрузка своего изображения пока не создаёт прогноз." },
-  { id: "video", title: "Видео", status: "НЕТ ДАННЫХ", detail: "Синхронизированные визуальные стимулы и нервные ответы ещё не подключены. Видео поведения SLEAP не является таким набором." },
-  { id: "taste", title: "Вкус", status: "НЕТ ДАННЫХ", detail: "Проверенные данные о вкусовых стимулах и поведении ещё не подключены." },
+  { id: "image", title: "Картинка", status: "ОПУБЛИКОВАННЫЕ РЕЗУЛЬТАТЫ", detail: "Измеренные визуальные стимулы и ответы ещё не подключены. Загрузка своего изображения пока не создаёт прогноз." },
+  { id: "video", title: "Видео", status: "ОПУБЛИКОВАННЫЕ РЕЗУЛЬТАТЫ", detail: "Синхронизированные визуальные стимулы и нервные ответы ещё не подключены. Видео поведения SLEAP не является таким набором." },
+  { id: "sound", title: "Звук", status: "ОПУБЛИКОВАННЫЕ РЕЗУЛЬТАТЫ", detail: "Исследования слуха дрозофилы." },
+  { id: "taste", title: "Вкус", status: "ОПУБЛИКОВАННЫЕ РЕЗУЛЬТАТЫ", detail: "Проверенные данные о вкусовых стимулах и поведении ещё не подключены." },
 ];
 const sourceUrl = `https://github.com/ropensci/DoOR.data/tree/${door.sourceCommit}`;
 const initialKey = "MLFHJEHSLIIPHL-UHFFFAOYSA-N";
@@ -27,14 +29,13 @@ export default function SensoryLabView() {
   const rows = door.units.map((unit, index) => ({ unit, value: entry.values[index], comparison: comparison?.values[index] ?? null }));
   const known = rows.filter((r) => r.value !== null).length;
   const visible = rows.filter((r) => showMissing || r.value !== null).sort((a,b) => (b.value ?? -1) - (a.value ?? -1) || a.unit.localeCompare(b.unit));
-  const missing = modes.find((item) => item.id === mode)!;
   const exportResult = () => saveJson({ schema:"fly-sensory-lab-result-v1", status:"published_normalized_consensus_not_raw_recording", dataset:"DoOR.data / door_response_matrix", datasetCommit:door.sourceCommit, sourceSha256:door.sourceSha256, source:sourceUrl, license:"CC BY-SA 4.0 (DoOR.data package; verify underlying studies separately)", interpretation:"Globally normalized consensus; not raw firing rates, behavioral prediction, or direct measurement of a single animal. null means no data. SFR is background and not an odor.", selection:entry, comparison:comparison ?? null, respondingUnits:door.units });
   return <div className="h-full min-h-0 overflow-auto"><main className="mx-auto max-w-7xl px-4 py-8 md:px-8">
     <div className="font-mono text-[10px] tracking-[.16em] text-muted-foreground">SENSORY LAB · ИССЛЕДОВАТЕЛЬСКАЯ ПЛОЩАДКА</div>
     <h1 className="mt-2 text-3xl font-semibold md:text-4xl">Как муха реагирует на стимулы?</h1>
     <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">Сначала смотрим опубликованные данные, затем отдельно — возможные прогнозы. Площадка не управляет живой мухой и не выдаёт игровой граф за измерение.</p>
-    <nav className="mt-7 grid grid-cols-2 border-l border-t md:grid-cols-4" aria-label="Виды стимулов">{modes.map((item)=><button key={item.id} type="button" onClick={()=>setMode(item.id)} aria-pressed={mode===item.id} className={`border-b border-r p-4 text-left ${mode===item.id?"bg-foreground text-background":"hover:bg-secondary"}`}><span className="block text-sm font-semibold">{item.title}</span><span className="mt-1 block font-mono text-[9px]">{item.status}</span></button>)}</nav>
-    {mode!=="smell" ? <section className="mt-6 border p-6"><div className="font-mono text-[10px]">НЕТ ДАННЫХ · {missing.title.toUpperCase()}</div><h2 className="mt-3 text-xl font-semibold">Пока нельзя показать реакцию</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{missing.detail} Появится после проверки источника, условий, прав и измерений; выдуманный ответ не подставляется.</p></section> : <>
+    <nav className="mt-7 grid grid-cols-2 border-l border-t md:grid-cols-5" aria-label="Виды стимулов">{modes.map((item)=><button key={item.id} type="button" onClick={()=>setMode(item.id)} aria-pressed={mode===item.id} className={`border-b border-r p-4 text-left ${mode===item.id?"bg-foreground text-background":"hover:bg-secondary"}`}><span className="block text-sm font-semibold">{item.title}</span><span className="mt-1 block font-mono text-[9px]">{item.status}</span></button>)}</nav>
+    {mode!=="smell" ? <SensoryEvidence key={mode} mode={mode} /> : <>
     <section className="mt-6 border p-4 md:p-6"><div className="flex flex-wrap justify-between gap-3"><div><div className="font-mono text-[10px] text-muted-foreground">DOOR.DATA · ОБЪЕДИНЁННЫЕ ДАННЫЕ</div><h2 className="mt-1 text-xl font-semibold">Реакции обонятельных единиц</h2></div><button type="button" className={button} onClick={exportResult}>Сохранить результат · JSON</button></div>
       <p className="mt-3 max-w-4xl text-sm leading-6 text-muted-foreground">Здесь показаны <strong className="text-foreground">нормированные сводные показатели</strong>, полученные из опубликованных исследований. Это не прямая запись одной мухи и не предсказание её поведения. Значения не являются частотой спайков или вероятностью реакции.</p>
       <div className="mt-5 grid gap-4 lg:grid-cols-3"><label className="text-xs font-medium">Найти вещество <input value={query} onChange={(event)=>setQuery(event.target.value)} placeholder="Например: acetate, benzaldehyde или CAS" className="mt-1 block w-full border bg-background px-3 py-2 text-sm" /></label><label className="text-xs font-medium">Основное вещество <select value={key} onChange={(event)=>setKey(event.target.value)} className="mt-1 block w-full border bg-background px-3 py-2 text-sm">{!filtered.some((item)=>item.key===key)&&<option value={key}>{label(entry)} · выбрано</option>}{filtered.map((item)=><option value={item.key} key={item.key}>{label(item)}</option>)}</select><span className="mt-1 block text-[10px] text-muted-foreground">Найдено: {filtered.length} · названия как в источнике</span></label><label className="text-xs font-medium">Сравнить с <select value={comparisonKey} onChange={(event)=>setComparisonKey(event.target.value)} className="mt-1 block w-full border bg-background px-3 py-2 text-sm"><option value="">Без сравнения</option><option value={controlKey}>SFR — фон, не запах</option>{door.entries.filter((item)=>item.key!==controlKey).map((item)=><option value={item.key} key={item.key}>{label(item)}</option>)}</select></label></div>
