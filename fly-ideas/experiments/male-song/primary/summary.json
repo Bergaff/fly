@@ -1,0 +1,270 @@
+{
+  "signature": "48a588a2f004cb1851fa49fd7786c174398b9f4fd977ba5c0dfea25ff364c2ee",
+  "settings": 2048,
+  "eligible": 164553,
+  "status": {
+    "complete": 1452,
+    "complete_inhib": 1359,
+    "complete_excit": 93,
+    "silent_lj36": 1302,
+    "enough_lj36": 21,
+    "fit": 1,
+    "holdout": 0,
+    "motor": 1452,
+    "qualified": 0,
+    "qualified_inhib": 0,
+    "qualified_excit": 0
+  },
+  "aborted_by_first_condition": {
+    "36": 463,
+    "76": 54,
+    "DNa02": 16,
+    "96": 21,
+    "56": 25,
+    "16": 9,
+    "irregular": 8
+  },
+  "male_lj_approx_36_16_76_56_96": [
+    0.57,
+    0.17,
+    0.24,
+    0.6,
+    0.31
+  ],
+  "best_training": [
+    {
+      "index": 1810,
+      "train": 0.19298245614035092,
+      "test": 0.631578947368421,
+      "counts": [
+        6,
+        1,
+        1,
+        1,
+        1
+      ],
+      "marker": [
+        38,
+        0
+      ]
+    },
+    {
+      "index": 810,
+      "train": 0.45285087719298245,
+      "test": 0.25438596491228066,
+      "counts": [
+        8,
+        6,
+        7,
+        6,
+        6
+      ],
+      "marker": [
+        54,
+        0
+      ]
+    },
+    {
+      "index": 101,
+      "train": 0.6403508771929824,
+      "test": 0.25438596491228066,
+      "counts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "marker": [
+        23,
+        0
+      ]
+    },
+    {
+      "index": 157,
+      "train": 0.6403508771929824,
+      "test": 0.25438596491228066,
+      "counts": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "marker": [
+        36,
+        0
+      ]
+    },
+    {
+      "index": 269,
+      "train": 0.6403508771929824,
+      "test": 0.25438596491228066,
+      "counts": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "marker": [
+        36,
+        0
+      ]
+    }
+  ],
+  "ever_complete": {
+    "active": 16506,
+    "observe": 14997,
+    "command": 337,
+    "weak": 146,
+    "strict": 126,
+    "strict_inhib": 126,
+    "strict_excit": 0
+  },
+  "ever_qualified": {
+    "active": 0,
+    "observe": 0,
+    "command": 0,
+    "weak": 0,
+    "strict": 0,
+    "strict_inhib": 0,
+    "strict_excit": 0
+  },
+  "focus": {
+    "body_id": 16767,
+    "cell_type": "AVLP718m",
+    "complete": {
+      "active": 151,
+      "observe": 139,
+      "command": 0,
+      "weak": 0,
+      "strict": 0,
+      "strict_inhib": 0,
+      "strict_excit": 0
+    },
+    "qualified": {
+      "active": 0,
+      "observe": 0,
+      "command": 0,
+      "weak": 0,
+      "strict": 0,
+      "strict_inhib": 0,
+      "strict_excit": 0
+    }
+  },
+  "support_sufficient": false,
+  "robust": [],
+  "most_strict_complete": [
+    {
+      "body_id": 800847,
+      "cell_type": "hg4 MN",
+      "complete": {
+        "active": 1452,
+        "observe": 263,
+        "command": 1452,
+        "weak": 96,
+        "strict": 15,
+        "strict_inhib": 15,
+        "strict_excit": 0
+      },
+      "qualified": {
+        "active": 0,
+        "observe": 0,
+        "command": 0,
+        "weak": 0,
+        "strict": 0,
+        "strict_inhib": 0,
+        "strict_excit": 0
+      }
+    },
+    {
+      "body_id": 801021,
+      "cell_type": "hg3 MN",
+      "complete": {
+        "active": 1452,
+        "observe": 307,
+        "command": 1452,
+        "weak": 88,
+        "strict": 15,
+        "strict_inhib": 15,
+        "strict_excit": 0
+      },
+      "qualified": {
+        "active": 0,
+        "observe": 0,
+        "command": 0,
+        "weak": 0,
+        "strict": 0,
+        "strict_inhib": 0,
+        "strict_excit": 0
+      }
+    },
+    {
+      "body_id": 800606,
+      "cell_type": "MNwm35",
+      "complete": {
+        "active": 1452,
+        "observe": 228,
+        "command": 1452,
+        "weak": 75,
+        "strict": 14,
+        "strict_inhib": 14,
+        "strict_excit": 0
+      },
+      "qualified": {
+        "active": 0,
+        "observe": 0,
+        "command": 0,
+        "weak": 0,
+        "strict": 0,
+        "strict_inhib": 0,
+        "strict_excit": 0
+      }
+    },
+    {
+      "body_id": 903852,
+      "cell_type": "hg3 MN",
+      "complete": {
+        "active": 1452,
+        "observe": 293,
+        "command": 1452,
+        "weak": 95,
+        "strict": 14,
+        "strict_inhib": 14,
+        "strict_excit": 0
+      },
+      "qualified": {
+        "active": 0,
+        "observe": 0,
+        "command": 0,
+        "weak": 0,
+        "strict": 0,
+        "strict_inhib": 0,
+        "strict_excit": 0
+      }
+    },
+    {
+      "body_id": 800917,
+      "cell_type": "hg1 MN",
+      "complete": {
+        "active": 1452,
+        "observe": 375,
+        "command": 1452,
+        "weak": 191,
+        "strict": 13,
+        "strict_inhib": 13,
+        "strict_excit": 0
+      },
+      "qualified": {
+        "active": 0,
+        "observe": 0,
+        "command": 0,
+        "weak": 0,
+        "strict": 0,
+        "strict_inhib": 0,
+        "strict_excit": 0
+      }
+    }
+  ]
+}
