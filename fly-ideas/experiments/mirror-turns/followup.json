@@ -1,0 +1,60 @@
+{
+  "joint": 42,
+  "same": 36,
+  "side_of_preferred_action": 35,
+  "eligible_side_degree": {
+    "mean": 5.882188218821883,
+    "central95": [
+      2.0,
+      11.0
+    ],
+    "at_least_observed": 0,
+    "draws": 9999
+  },
+  "overlap_side": {
+    "mean": 34.65106510651065,
+    "central95": [
+      34.0,
+      36.0
+    ],
+    "at_least_observed": 3069,
+    "draws": 9999
+  },
+  "overlap_no_side": {
+    "mean": 20.875087508750877,
+    "central95": [
+      14.0,
+      28.0
+    ],
+    "at_least_observed": 0,
+    "draws": 9999
+  },
+  "pfl3": {
+    "n": [
+      12.0,
+      12.0
+    ],
+    "dNa02_rows_pfl3_columns": [
+      [
+        0.0,
+        0.001813727941738654
+      ],
+      [
+        0.0017917653967309353,
+        0.0
+      ]
+    ],
+    "screen": {
+      "visual": 1310,
+      "motor": 411,
+      "overlap_either_side": 40,
+      "matched": 27,
+      "opposite": 13,
+      "facing_matched": 13,
+      "stable": 0,
+      "max_point_gap": 0.0,
+      "stable_and_beats_point": 0
+    },
+    "shared_with_base_on_restricted_pool": 9
+  }
+}

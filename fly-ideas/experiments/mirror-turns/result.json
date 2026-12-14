@@ -1,0 +1,2239 @@
+{
+  "trajectory_sha256": "cde877a20545e04547c91155c5f5cf4e0bdab0c0e295bb4de48c1c1af4155cc5",
+  "inputs": {
+    "2025_Completeness_783.csv": "52b0ac6094cd32c546f8d4c341e094376f48f4e791f8db9b166de5dff8199ea4",
+    "2025_Connectivity_783.parquet": "efeb23fb99098e9c390f6869969b2a121a2ee92c833cfc45ecb2c1d8e1af0347",
+    "Supplemental_file1_neuron_annotations.tsv": "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd"
+  },
+  "cells": 138639,
+  "edges": 15091983,
+  "annotated": 138625,
+  "eligible": 138274,
+  "sources": {
+    "LC10a": [
+      115,
+      119
+    ],
+    "DNa02": [
+      1,
+      1
+    ],
+    "LC11": [
+      66,
+      61
+    ],
+    "DNa01": [
+      1,
+      1
+    ]
+  },
+  "trials": [
+    {
+      "seed": 20,
+      "yaw": [
+        0.80844159,
+        -0.79707255,
+        -0.0462201
+      ],
+      "min_up": 0.98530493,
+      "used": true
+    },
+    {
+      "seed": 21,
+      "yaw": [
+        0.64955912,
+        -0.64296589,
+        -0.02401359
+      ],
+      "min_up": 0.98185176,
+      "used": true
+    },
+    {
+      "seed": 22,
+      "yaw": [
+        0.93669663,
+        -0.85055823,
+        0.10334376
+      ],
+      "min_up": 0.97911152,
+      "used": true
+    },
+    {
+      "seed": 23,
+      "yaw": [
+        1.1016651,
+        -0.79938255,
+        0.08523899
+      ],
+      "min_up": 0.97391283,
+      "used": true
+    },
+    {
+      "seed": 24,
+      "yaw": [
+        0.98203282,
+        -0.79983872,
+        0.00617831
+      ],
+      "min_up": 0.9792442,
+      "used": true
+    },
+    {
+      "seed": 25,
+      "yaw": [
+        0.74924512,
+        -0.98751646,
+        -0.16689979
+      ],
+      "min_up": 0.97355486,
+      "used": true
+    },
+    {
+      "seed": 26,
+      "yaw": [
+        0.91132068,
+        -0.93374127,
+        0.07746803
+      ],
+      "min_up": 0.98454747,
+      "used": true
+    },
+    {
+      "seed": 27,
+      "yaw": [
+        0.86052665,
+        -0.79556703,
+        0.04043581
+      ],
+      "min_up": 0.9866438,
+      "used": true
+    },
+    {
+      "seed": 28,
+      "yaw": [
+        0.87541558,
+        -0.75138639,
+        0.06924697
+      ],
+      "min_up": 0.98800504,
+      "used": true
+    },
+    {
+      "seed": 29,
+      "yaw": [
+        0.8691893,
+        -0.74982308,
+        0.04598353
+      ],
+      "min_up": 0.97844937,
+      "used": true
+    },
+    {
+      "seed": 30,
+      "yaw": [
+        0.85185411,
+        -0.77845624,
+        0.00554314
+      ],
+      "min_up": 0.98324008,
+      "used": true
+    },
+    {
+      "seed": 31,
+      "yaw": [
+        0.70779586,
+        -0.86949368,
+        -0.09966542
+      ],
+      "min_up": 0.98867496,
+      "used": true
+    }
+  ],
+  "used": 12,
+  "models": {
+    "base": {
+      "visual": 1310,
+      "motor": 416,
+      "overlap_either_side": 42,
+      "matched": 36,
+      "opposite": 6,
+      "facing_matched": 6,
+      "stable": 0,
+      "max_point_gap": 0.0,
+      "stable_and_beats_point": 0,
+      "without_amplitude_floor": {
+        "visual": 73907,
+        "motor": 94198,
+        "overlap_either_side": 55326,
+        "matched": 33220,
+        "opposite": 22106,
+        "facing_matched": 22395,
+        "stable": 0,
+        "max_point_gap": 0.0,
+        "stable_and_beats_point": 0
+      },
+      "also_base_same_side": 36,
+      "weak_hits": [
+        {
+          "root_id": "720575940611385806",
+          "cell_type": "LAL018",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            9.978506502512398e-05,
+            0.0,
+            0.0024261711801231893,
+            0.0
+          ]
+        },
+        {
+          "root_id": "720575940612292531",
+          "cell_type": "LAL111,PS060",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            7.02492614236274e-05,
+            0.0,
+            0.016591251885369532,
+            1.084475379279415e-05
+          ]
+        },
+        {
+          "root_id": "720575940614570415",
+          "cell_type": "PS059",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0001572115618349625,
+            3.5031246563807705e-05,
+            0.0034212744368300584,
+            9.368327044248673e-06
+          ]
+        },
+        {
+          "root_id": "720575940616039510",
+          "cell_type": "CB0100",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00012107256358625488,
+            2.3733484256836224e-07,
+            0.0012784925389091651,
+            1.804988923359505e-05
+          ]
+        },
+        {
+          "root_id": "720575940616807897",
+          "cell_type": "LAL074,LAL084",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            6.629687515435672e-05,
+            2.3199743360064543e-05,
+            0.0007630592799335583,
+            2.2926991241783956e-06
+          ]
+        },
+        {
+          "root_id": "720575940617193541",
+          "cell_type": "CB0784",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            8.371769108901627e-05,
+            1.814725792163097e-05,
+            0.0009725180105122473,
+            8.549421725557715e-06
+          ]
+        },
+        {
+          "root_id": "720575940618532011",
+          "cell_type": "LAL026",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0004703660280613808,
+            1.3726668889374272e-05,
+            0.0014545153458931362,
+            0.0
+          ]
+        },
+        {
+          "root_id": "720575940619549598",
+          "cell_type": "PS059",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0001203871079024597,
+            3.789135617661921e-05,
+            0.005305012143618278,
+            1.9554430292945737e-05
+          ]
+        },
+        {
+          "root_id": "720575940620918789",
+          "cell_type": "DNa03",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            5.735000151738025e-05,
+            0.0,
+            0.0007317482234006173,
+            2.605800975671187e-06
+          ]
+        },
+        {
+          "root_id": "720575940622790149",
+          "cell_type": "CB1750",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00017021288368306971,
+            1.237751179581031e-06,
+            0.001877552024925904,
+            4.273483943882187e-08
+          ]
+        },
+        {
+          "root_id": "720575940623533749",
+          "cell_type": "PS049",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0003635984437342858,
+            4.133830244378019e-05,
+            0.0006635934954531021,
+            0.0
+          ]
+        },
+        {
+          "root_id": "720575940624391816",
+          "cell_type": "AOTU015a",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0014408077266189628,
+            0.0,
+            0.0011328394159068713,
+            7.119664499166548e-07
+          ]
+        },
+        {
+          "root_id": "720575940625050256",
+          "cell_type": "PS018a",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            7.88705285404104e-05,
+            0.0,
+            0.0007428842467378933,
+            0.0
+          ]
+        },
+        {
+          "root_id": "720575940626125331",
+          "cell_type": "LAL125,LAL108",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0001231497020995485,
+            8.080214191400167e-06,
+            0.0007057673494733974,
+            0.0
+          ]
+        },
+        {
+          "root_id": "720575940628561767",
+          "cell_type": "LAL028, LAL029",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0007918774377839159,
+            0.0,
+            0.0022074315436796284,
+            1.8673823028623673e-06
+          ]
+        },
+        {
+          "root_id": "720575940628956636",
+          "cell_type": "PVLP060",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00016433454049695563,
+            0.0,
+            0.0022500186433174717,
+            1.6984232891305687e-06
+          ]
+        },
+        {
+          "root_id": "720575940632949807",
+          "cell_type": "LC9",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            6.507803067083634e-05,
+            0.0,
+            0.0016046395319650427,
+            1.550551043237628e-06
+          ]
+        },
+        {
+          "root_id": "720575940632962786",
+          "cell_type": "DNa16",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            8.219061408329894e-05,
+            0.0,
+            0.004098118354556589,
+            2.964118678502111e-06
+          ]
+        },
+        {
+          "root_id": "720575940641908936",
+          "cell_type": "PVLP004,PVLP005",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            6.745263002335184e-05,
+            3.9967135859026346e-06,
+            0.0014709155298265474,
+            1.0347535235497048e-05
+          ]
+        },
+        {
+          "root_id": "720575940606564482",
+          "cell_type": "PS018a",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            6.263174178719821e-05,
+            1.7695659511040506e-06,
+            0.0006375460135372284
+          ]
+        },
+        {
+          "root_id": "720575940616867382",
+          "cell_type": "LAL111,PS060",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            7.895989858263982e-05,
+            5.611610918382738e-06,
+            0.015018099216902852
+          ]
+        },
+        {
+          "root_id": "720575940617226141",
+          "cell_type": "LAL074,LAL084",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.3077709183248165e-05,
+            6.729774577558522e-05,
+            9.60126424711007e-06,
+            0.001257547111218768
+          ]
+        },
+        {
+          "root_id": "720575940618058048",
+          "cell_type": "PS049",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            2.2265973101187155e-05,
+            0.0003701790562613886,
+            2.4002902089263607e-06,
+            0.0011111111111111111
+          ]
+        },
+        {
+          "root_id": "720575940619788276",
+          "cell_type": "LC9",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            0.00010065791321217577,
+            5.56029875385955e-07,
+            0.0022045466384050987
+          ]
+        },
+        {
+          "root_id": "720575940619866027",
+          "cell_type": "LAL074,LAL084",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            6.20757285233413e-05,
+            1.124399530165151e-05,
+            0.0018390794065664877
+          ]
+        },
+        {
+          "root_id": "720575940620380449",
+          "cell_type": "DNae002",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            2.6587952219459893e-05,
+            0.0001411588963065882,
+            7.384828929250486e-06,
+            0.0005797800790842651
+          ]
+        },
+        {
+          "root_id": "720575940620686964",
+          "cell_type": "LAL018",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            0.00010283030458726688,
+            1.2685160331650498e-05,
+            0.0011809204028005798
+          ]
+        },
+        {
+          "root_id": "720575940626328707",
+          "cell_type": "DNae001",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            6.474128444050446e-06,
+            5.088264967377862e-05,
+            2.9592837458008303e-06,
+            0.0004266216436635531
+          ]
+        },
+        {
+          "root_id": "720575940626730883",
+          "cell_type": "DNg97",
+          "anatomical_side": "left",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            6.394393458781204e-06,
+            5.310956899392393e-05,
+            2.3450276236689823e-06,
+            0.0004178807641750316
+          ]
+        },
+        {
+          "root_id": "720575940627432680",
+          "cell_type": "DNa04",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            5.476828451124851e-05,
+            5.042848221555584e-06,
+            0.0004812340499478252
+          ]
+        },
+        {
+          "root_id": "720575940630085583",
+          "cell_type": "DNa03",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            5.931095733982747e-05,
+            6.108872461737823e-06,
+            0.0007970234437740207
+          ]
+        },
+        {
+          "root_id": "720575940630652798",
+          "cell_type": "LAL102",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.3709124934850572e-06,
+            8.542933061414396e-05,
+            0.0,
+            0.0004707345713000727
+          ]
+        },
+        {
+          "root_id": "720575940631721785",
+          "cell_type": "PS059",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.7740698115197367e-05,
+            0.00012388665741140735,
+            3.6928008931812453e-06,
+            0.003609937918518986
+          ]
+        },
+        {
+          "root_id": "720575940632871322",
+          "cell_type": "LAL028, LAL029",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            0.000530101127827551,
+            0.0,
+            0.0017730496453900709
+          ]
+        },
+        {
+          "root_id": "720575940633011256",
+          "cell_type": "DNpe023",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.1129141870922326e-05,
+            6.096099294206632e-05,
+            9.52767018779328e-07,
+            0.0006276697307978808
+          ]
+        },
+        {
+          "root_id": "720575940639179891",
+          "cell_type": "PS233",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.1967083896899811e-05,
+            6.570805063550435e-05,
+            0.0,
+            0.0005194805194805195
+          ]
+        }
+      ]
+    },
+    "direct": {
+      "visual": 1111,
+      "motor": 291,
+      "overlap_either_side": 9,
+      "matched": 6,
+      "opposite": 3,
+      "facing_matched": 3,
+      "stable": 0,
+      "max_point_gap": 0.0,
+      "stable_and_beats_point": 0,
+      "without_amplitude_floor": {
+        "visual": 3090,
+        "motor": 398,
+        "overlap_either_side": 25,
+        "matched": 16,
+        "opposite": 9,
+        "facing_matched": 9,
+        "stable": 0,
+        "max_point_gap": 0.0,
+        "stable_and_beats_point": 0
+      },
+      "also_base_same_side": 6,
+      "weak_hits": [
+        {
+          "root_id": "720575940618532011",
+          "cell_type": "LAL026",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00034882272330883263,
+            0.0,
+            0.0014326647564469914,
+            0.0
+          ]
+        },
+        {
+          "root_id": "720575940624391816",
+          "cell_type": "AOTU015a",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0012942594916463667,
+            0.0,
+            0.0011318619128466328,
+            0.0
+          ]
+        },
+        {
+          "root_id": "720575940628561767",
+          "cell_type": "LAL028, LAL029",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0007167782703008582,
+            0.0,
+            0.0021691973969631237,
+            0.0
+          ]
+        },
+        {
+          "root_id": "720575940632949807",
+          "cell_type": "LC9",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            5.565217391304347e-05,
+            0.0,
+            0.0016,
+            0.0
+          ]
+        },
+        {
+          "root_id": "720575940619788276",
+          "cell_type": "LC9",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            9.254803242883056e-05,
+            0.0,
+            0.0022026431718061676
+          ]
+        },
+        {
+          "root_id": "720575940632871322",
+          "cell_type": "LAL028, LAL029",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            0.00047678645926455687,
+            0.0,
+            0.0017730496453900709
+          ]
+        }
+      ]
+    },
+    "five": {
+      "visual": 1310,
+      "motor": 426,
+      "overlap_either_side": 42,
+      "matched": 36,
+      "opposite": 6,
+      "facing_matched": 6,
+      "stable": 0,
+      "max_point_gap": 0.0,
+      "stable_and_beats_point": 0,
+      "without_amplitude_floor": {
+        "visual": 71527,
+        "motor": 109517,
+        "overlap_either_side": 60130,
+        "matched": 39195,
+        "opposite": 20935,
+        "facing_matched": 22018,
+        "stable": 0,
+        "max_point_gap": 0.0,
+        "stable_and_beats_point": 0
+      },
+      "also_base_same_side": 36,
+      "weak_hits": [
+        {
+          "root_id": "720575940611385806",
+          "cell_type": "LAL018",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            9.978506502512398e-05,
+            0.0,
+            0.002426469753521466,
+            7.585976929193894e-07
+          ]
+        },
+        {
+          "root_id": "720575940612292531",
+          "cell_type": "LAL111,PS060",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            7.02492614236274e-05,
+            2.303957333544681e-08,
+            0.01659160806736891,
+            1.5298506088638273e-05
+          ]
+        },
+        {
+          "root_id": "720575940614570415",
+          "cell_type": "PS059",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00015792649644846734,
+            3.5118970388569214e-05,
+            0.003428690987586179,
+            1.1843704999951321e-05
+          ]
+        },
+        {
+          "root_id": "720575940616039510",
+          "cell_type": "CB0100",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0001210830556766272,
+            2.6916279233994463e-07,
+            0.0012796056597077854,
+            2.4074618947828415e-05
+          ]
+        },
+        {
+          "root_id": "720575940616807897",
+          "cell_type": "LAL074,LAL084",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            6.629687515435672e-05,
+            2.3199743360064543e-05,
+            0.0007630913316282021,
+            2.7904870081226517e-06
+          ]
+        },
+        {
+          "root_id": "720575940617193541",
+          "cell_type": "CB0784",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            8.398931907523589e-05,
+            1.8162448188041964e-05,
+            0.000973381763526765,
+            1.4216313325472614e-05
+          ]
+        },
+        {
+          "root_id": "720575940618532011",
+          "cell_type": "LAL026",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.000470739202170525,
+            1.3791831608504975e-05,
+            0.001455172162167412,
+            4.366435378307394e-07
+          ]
+        },
+        {
+          "root_id": "720575940619549598",
+          "cell_type": "PS059",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00012111936036675452,
+            3.817060356302112e-05,
+            0.005313033243639503,
+            2.4738459895008255e-05
+          ]
+        },
+        {
+          "root_id": "720575940620918789",
+          "cell_type": "DNa03",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            5.735000151738025e-05,
+            0.0,
+            0.0007317905090781117,
+            3.5874607854806407e-06
+          ]
+        },
+        {
+          "root_id": "720575940622790149",
+          "cell_type": "CB1750",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00017021288368306971,
+            1.237751179581031e-06,
+            0.001877552024925904,
+            4.273483943882187e-08
+          ]
+        },
+        {
+          "root_id": "720575940623533749",
+          "cell_type": "PS049",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0003636399351618619,
+            4.135320848388143e-05,
+            0.0006636145111433146,
+            0.0
+          ]
+        },
+        {
+          "root_id": "720575940624391816",
+          "cell_type": "AOTU015a",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0014414046499962201,
+            4.885540446606275e-07,
+            0.0011331604379560913,
+            7.119664499166548e-07
+          ]
+        },
+        {
+          "root_id": "720575940625050256",
+          "cell_type": "PS018a",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            7.889870471211226e-05,
+            1.2922113917402621e-08,
+            0.0007428842467378933,
+            1.3327092206218507e-06
+          ]
+        },
+        {
+          "root_id": "720575940626125331",
+          "cell_type": "LAL125,LAL108",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0001231497020995485,
+            8.133833863848798e-06,
+            0.0007060345796364336,
+            3.7641444482788458e-06
+          ]
+        },
+        {
+          "root_id": "720575940628561767",
+          "cell_type": "LAL028, LAL029",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0007919652089762007,
+            0.0,
+            0.0022077409985783772,
+            1.8673823028623673e-06
+          ]
+        },
+        {
+          "root_id": "720575940628956636",
+          "cell_type": "PVLP060",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.000164341334869369,
+            5.879795768523901e-09,
+            0.0022501851128125835,
+            4.405401498613081e-06
+          ]
+        },
+        {
+          "root_id": "720575940632949807",
+          "cell_type": "LC9",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            6.507803067083634e-05,
+            0.0,
+            0.0016047983190490519,
+            1.550551043237628e-06
+          ]
+        },
+        {
+          "root_id": "720575940632962786",
+          "cell_type": "DNa16",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            8.220144164852115e-05,
+            5.404596895391085e-10,
+            0.004098118354556589,
+            2.964118678502111e-06
+          ]
+        },
+        {
+          "root_id": "720575940641908936",
+          "cell_type": "PVLP004,PVLP005",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            6.755226203374014e-05,
+            4.350463139010185e-06,
+            0.0014726961549824116,
+            1.6746575109595863e-05
+          ]
+        },
+        {
+          "root_id": "720575940606564482",
+          "cell_type": "PS018a",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            2.141848797902777e-08,
+            6.266483083284798e-05,
+            2.936558957411496e-06,
+            0.0006375460135372284
+          ]
+        },
+        {
+          "root_id": "720575940616867382",
+          "cell_type": "LAL111,PS060",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            2.1169562911292552e-08,
+            7.896554091686673e-05,
+            1.5406401716094493e-05,
+            0.015026925229477586
+          ]
+        },
+        {
+          "root_id": "720575940617226141",
+          "cell_type": "LAL074,LAL084",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.3077709183248165e-05,
+            6.729774577558522e-05,
+            1.0468549584404255e-05,
+            0.001257547111218768
+          ]
+        },
+        {
+          "root_id": "720575940618058048",
+          "cell_type": "PS049",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            2.2276257801618267e-05,
+            0.00037019407563852275,
+            2.4002902089263607e-06,
+            0.0011111111111111111
+          ]
+        },
+        {
+          "root_id": "720575940619788276",
+          "cell_type": "LC9",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            0.00010065791321217577,
+            5.56029875385955e-07,
+            0.0022045739705907797
+          ]
+        },
+        {
+          "root_id": "720575940619866027",
+          "cell_type": "LAL074,LAL084",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            6.20757285233413e-05,
+            1.1771280391666216e-05,
+            0.0018390794065664877
+          ]
+        },
+        {
+          "root_id": "720575940620380449",
+          "cell_type": "DNae002",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            2.6608050902769027e-05,
+            0.0001411659704384619,
+            8.446990962026369e-06,
+            0.0005797800790842651
+          ]
+        },
+        {
+          "root_id": "720575940620686964",
+          "cell_type": "LAL018",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            0.00010283030458726688,
+            1.3151164027127337e-05,
+            0.0011811052743570826
+          ]
+        },
+        {
+          "root_id": "720575940626328707",
+          "cell_type": "DNae001",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            6.495033880258744e-06,
+            5.089724008998003e-05,
+            3.299834902672652e-06,
+            0.00042747424431996845
+          ]
+        },
+        {
+          "root_id": "720575940626730883",
+          "cell_type": "DNg97",
+          "anatomical_side": "left",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            6.3997076922660635e-06,
+            5.312209096682742e-05,
+            3.2035683697677295e-06,
+            0.0004180305483303174
+          ]
+        },
+        {
+          "root_id": "720575940627432680",
+          "cell_type": "DNa04",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            5.476828451124851e-05,
+            5.042848221555584e-06,
+            0.0004812340499478252
+          ]
+        },
+        {
+          "root_id": "720575940630085583",
+          "cell_type": "DNa03",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            5.931095733982747e-05,
+            6.715688642130877e-06,
+            0.0007970234437740207
+          ]
+        },
+        {
+          "root_id": "720575940630652798",
+          "cell_type": "LAL102",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.3978338132810908e-06,
+            8.545117909184836e-05,
+            3.1950095356881813e-07,
+            0.0004728367241773381
+          ]
+        },
+        {
+          "root_id": "720575940631721785",
+          "cell_type": "PS059",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.7850143782729856e-05,
+            0.0001245260893106049,
+            1.1203985266243831e-05,
+            0.0036385640259067684
+          ]
+        },
+        {
+          "root_id": "720575940632871322",
+          "cell_type": "LAL028, LAL029",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            0.000530101127827551,
+            0.0,
+            0.0017730496453900709
+          ]
+        },
+        {
+          "root_id": "720575940633011256",
+          "cell_type": "DNpe023",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.1129141870922326e-05,
+            6.096099294206632e-05,
+            9.52767018779328e-07,
+            0.0006292210715164899
+          ]
+        },
+        {
+          "root_id": "720575940639179891",
+          "cell_type": "PS233",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.1967083896899811e-05,
+            6.570805063550435e-05,
+            1.3361576383003494e-07,
+            0.0005194805194805195
+          ]
+        }
+      ]
+    },
+    "LC11": {
+      "visual": 3025,
+      "motor": 416,
+      "overlap_either_side": 7,
+      "matched": 7,
+      "opposite": 0,
+      "facing_matched": 0,
+      "stable": 0,
+      "max_point_gap": 0.0,
+      "stable_and_beats_point": 0,
+      "without_amplitude_floor": {
+        "visual": 82335,
+        "motor": 94198,
+        "overlap_either_side": 60737,
+        "matched": 36084,
+        "opposite": 24653,
+        "facing_matched": 25220,
+        "stable": 0,
+        "max_point_gap": 0.0,
+        "stable_and_beats_point": 0
+      },
+      "also_base_same_side": 3,
+      "weak_hits": [
+        {
+          "root_id": "720575940625503321",
+          "cell_type": "CB1355",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00017704213810408216,
+            1.498835004114372e-06,
+            0.0022222222222222222,
+            0.0
+          ]
+        },
+        {
+          "root_id": "720575940632949807",
+          "cell_type": "LC9",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00039270701045750124,
+            0.0,
+            0.0016046395319650427,
+            1.550551043237628e-06
+          ]
+        },
+        {
+          "root_id": "720575940639172585",
+          "cell_type": "cMLLP01",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0001590790870277755,
+            3.163060391227044e-05,
+            0.0010669236057441111,
+            9.877387988195981e-05
+          ]
+        },
+        {
+          "root_id": "720575940641908936",
+          "cell_type": "PVLP004,PVLP005",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0003353590886474408,
+            0.0,
+            0.0014709155298265474,
+            1.0347535235497048e-05
+          ]
+        },
+        {
+          "root_id": "720575940619788276",
+          "cell_type": "LC9",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            0.0002911864954820404,
+            5.56029875385955e-07,
+            0.0022045466384050987
+          ]
+        },
+        {
+          "root_id": "720575940629901368",
+          "cell_type": "PS038a",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            8.238459145854761e-05,
+            0.00039919007923451565,
+            0.0,
+            0.002049877867146179
+          ]
+        },
+        {
+          "root_id": "720575940630546302",
+          "cell_type": "PVLP140",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            0.00012662043559806443,
+            5.069975475589835e-06,
+            0.0006854817322754916
+          ]
+        }
+      ]
+    },
+    "DNa01": {
+      "visual": 1310,
+      "motor": 187,
+      "overlap_either_side": 14,
+      "matched": 9,
+      "opposite": 5,
+      "facing_matched": 5,
+      "stable": 0,
+      "max_point_gap": 0.0,
+      "stable_and_beats_point": 0,
+      "without_amplitude_floor": {
+        "visual": 73907,
+        "motor": 60495,
+        "overlap_either_side": 37488,
+        "matched": 21761,
+        "opposite": 15727,
+        "facing_matched": 15684,
+        "stable": 0,
+        "max_point_gap": 0.0,
+        "stable_and_beats_point": 0
+      },
+      "also_base_same_side": 2,
+      "weak_hits": [
+        {
+          "root_id": "720575940604160172",
+          "cell_type": "AOTU062",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00014573718727228563,
+            7.410793884036345e-06,
+            0.005621421643844773,
+            3.689501133942622e-05
+          ]
+        },
+        {
+          "root_id": "720575940614441834",
+          "cell_type": "LAL099",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0003080894753973685,
+            6.311696482835382e-06,
+            0.0004824120505349234,
+            0.0
+          ]
+        },
+        {
+          "root_id": "720575940628461723",
+          "cell_type": "LAL021",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            6.486265939918673e-05,
+            5.981619366901931e-06,
+            0.0026246719160104987,
+            4.297952955442799e-06
+          ]
+        },
+        {
+          "root_id": "720575940631705130",
+          "cell_type": "DNg111",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00018858376881923297,
+            1.601887664904313e-05,
+            0.00037694342656026945,
+            1.0376749847838205e-05
+          ]
+        },
+        {
+          "root_id": "720575940611981029",
+          "cell_type": "DNg111",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.2779913109147564e-05,
+            0.00015214357104668795,
+            5.831170466830268e-07,
+            0.0012270623113035531
+          ]
+        },
+        {
+          "root_id": "720575940620686964",
+          "cell_type": "LAL018",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            0.00010283030458726688,
+            0.0,
+            0.0005042016806722689
+          ]
+        },
+        {
+          "root_id": "720575940625718053",
+          "cell_type": "DNde003",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            5.4353175438265375e-05,
+            0.0,
+            0.0002965599051008304
+          ]
+        },
+        {
+          "root_id": "720575940630652798",
+          "cell_type": "LAL102",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.3709124934850572e-06,
+            8.542933061414396e-05,
+            0.0,
+            0.0008693535898893853
+          ]
+        },
+        {
+          "root_id": "720575940639278781",
+          "cell_type": "CB0625",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            0.0,
+            5.6242468610340013e-05,
+            0.0,
+            0.0010139856475326302
+          ]
+        }
+      ]
+    },
+    "unsigned": {
+      "visual": 1649,
+      "motor": 1064,
+      "overlap_either_side": 78,
+      "matched": 67,
+      "opposite": 11,
+      "facing_matched": 10,
+      "stable": 0,
+      "max_point_gap": 0.0,
+      "stable_and_beats_point": 0,
+      "without_amplitude_floor": {
+        "visual": 102194,
+        "motor": 109170,
+        "overlap_either_side": 85522,
+        "matched": 71207,
+        "opposite": 14315,
+        "facing_matched": 14523,
+        "stable": 0,
+        "max_point_gap": 0.0,
+        "stable_and_beats_point": 0
+      },
+      "also_base_same_side": 24,
+      "weak_hits": [
+        {
+          "root_id": "720575940606726834",
+          "cell_type": "LAL081",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            8.653978581484064e-05,
+            3.206376546310845e-05,
+            0.0022608990167260795,
+            0.00024031026807161515
+          ]
+        },
+        {
+          "root_id": "720575940611385806",
+          "cell_type": "LAL018",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00015652271549274605,
+            4.765409032417006e-05,
+            0.0027433472570743385,
+            0.00013670193208730586
+          ]
+        },
+        {
+          "root_id": "720575940612292531",
+          "cell_type": "LAL111,PS060",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            8.647785819182437e-05,
+            2.0216056922463228e-05,
+            0.01727032150705646,
+            0.000381923899599476
+          ]
+        },
+        {
+          "root_id": "720575940614570415",
+          "cell_type": "PS059",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0001904557471377279,
+            5.870710964115962e-05,
+            0.00487444014267661,
+            0.0004299468140097198
+          ]
+        },
+        {
+          "root_id": "720575940616039510",
+          "cell_type": "CB0100",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0001661821030529534,
+            1.4084293416574985e-05,
+            0.002759267263245504,
+            8.089041482377733e-05
+          ]
+        },
+        {
+          "root_id": "720575940616286175",
+          "cell_type": "DNa13",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            7.800396080487844e-05,
+            3.0512967423454576e-05,
+            0.001156195098753585,
+            9.776822190987291e-05
+          ]
+        },
+        {
+          "root_id": "720575940616604817",
+          "cell_type": "DNpe023",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            9.741207167548238e-05,
+            1.9955884534387455e-05,
+            0.0005547653455632466,
+            7.610101079885612e-05
+          ]
+        },
+        {
+          "root_id": "720575940616736230",
+          "cell_type": "PVLP004,PVLP005",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            6.217996328885645e-05,
+            4.065097294501828e-06,
+            0.0006753403860876084,
+            4.6573373781374677e-05
+          ]
+        },
+        {
+          "root_id": "720575940617193541",
+          "cell_type": "CB0784",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00010836694999553451,
+            3.529995519031171e-05,
+            0.002175401265887423,
+            0.0004169342804149035
+          ]
+        },
+        {
+          "root_id": "720575940618532011",
+          "cell_type": "LAL026",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0006636118124906297,
+            3.619477380195322e-05,
+            0.0016237420973686746,
+            5.2233406367294374e-05
+          ]
+        },
+        {
+          "root_id": "720575940618552229",
+          "cell_type": "CB0784",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            9.968603390025631e-05,
+            1.1188009904353017e-05,
+            0.0011412741446234264,
+            0.00033530299349059057
+          ]
+        },
+        {
+          "root_id": "720575940619549598",
+          "cell_type": "PS059",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0001472184764496801,
+            5.9430692555019604e-05,
+            0.006854666159827099,
+            0.00043511235519722903
+          ]
+        },
+        {
+          "root_id": "720575940620918789",
+          "cell_type": "DNa03",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            9.145606471496293e-05,
+            2.9670851841733306e-05,
+            0.000996201226566934,
+            8.317394391942535e-05
+          ]
+        },
+        {
+          "root_id": "720575940621392086",
+          "cell_type": "DNde003",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            7.097439990048088e-05,
+            1.824492105268726e-05,
+            0.0009528130218863372,
+            0.00013897196989134301
+          ]
+        },
+        {
+          "root_id": "720575940622790149",
+          "cell_type": "CB1750",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00021362466312124342,
+            2.033418056522733e-05,
+            0.0019115353857157736,
+            4.1274220424709747e-05
+          ]
+        },
+        {
+          "root_id": "720575940623110123",
+          "cell_type": "DNde003",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            8.028693013402371e-05,
+            1.564518986580715e-05,
+            0.0007596521922478742,
+            0.000144300042402409
+          ]
+        },
+        {
+          "root_id": "720575940623533749",
+          "cell_type": "PS049",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0004296433883015262,
+            6.716527471976907e-05,
+            0.0009705728633236075,
+            5.304073178786321e-05
+          ]
+        },
+        {
+          "root_id": "720575940623848428",
+          "cell_type": "LTe49",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            7.296257269463967e-05,
+            1.713717235777971e-05,
+            0.0008914052144105898,
+            1.748844842427099e-05
+          ]
+        },
+        {
+          "root_id": "720575940624391816",
+          "cell_type": "AOTU015a",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0017960886410835054,
+            4.797639503348348e-05,
+            0.0012267528598066929,
+            1.0330631026920386e-05
+          ]
+        },
+        {
+          "root_id": "720575940625400420",
+          "cell_type": "PS233",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            7.450940704536433e-05,
+            2.91152602701523e-05,
+            0.0008338580799290931,
+            0.00010736730224683386
+          ]
+        },
+        {
+          "root_id": "720575940626125331",
+          "cell_type": "LAL125,LAL108",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00019329394116193943,
+            6.1154467062419e-05,
+            0.0009270557085047796,
+            8.585467065816874e-05
+          ]
+        },
+        {
+          "root_id": "720575940626138701",
+          "cell_type": "CB0556",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            6.365542946596979e-05,
+            1.4532127252671244e-05,
+            0.004308354061482583,
+            8.091258765083384e-05
+          ]
+        },
+        {
+          "root_id": "720575940627139530",
+          "cell_type": "DNae002",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0001994714218839872,
+            6.497539015895428e-05,
+            0.0012204602049367308,
+            0.00015379097368721528
+          ]
+        },
+        {
+          "root_id": "720575940628561767",
+          "cell_type": "LAL028, LAL029",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.0011189901111390659,
+            1.1942309807744875e-05,
+            0.0023497539449813206,
+            0.0001415977397575285
+          ]
+        },
+        {
+          "root_id": "720575940628577897",
+          "cell_type": "DNa04",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00010706349712230182,
+            2.596097997760328e-05,
+            0.0010113800160871807,
+            9.810395695754971e-05
+          ]
+        },
+        {
+          "root_id": "720575940628956636",
+          "cell_type": "PVLP060",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00023542429910140383,
+            8.1865766398848e-05,
+            0.0026110027383322203,
+            8.284310197705079e-05
+          ]
+        },
+        {
+          "root_id": "720575940629123454",
+          "cell_type": "CB0564",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            6.312322975860544e-05,
+            2.137619137272428e-05,
+            0.005983813244124777,
+            0.0003181895857768995
+          ]
+        },
+        {
+          "root_id": "720575940629212887",
+          "cell_type": "LAL153",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            7.535460145167595e-05,
+            1.8160319220030396e-05,
+            0.0016543696282246905,
+            0.00016656215117974272
+          ]
+        },
+        {
+          "root_id": "720575940630219428",
+          "cell_type": "CB1028",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00011796197711187213,
+            2.3799739332737685e-05,
+            0.0007850668576231726,
+            0.00022482947445315391
+          ]
+        },
+        {
+          "root_id": "720575940632949807",
+          "cell_type": "LC9",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            8.802768880667778e-05,
+            2.482894783286615e-06,
+            0.001695295847078749,
+            5.74153800102798e-06
+          ]
+        },
+        {
+          "root_id": "720575940632962786",
+          "cell_type": "DNa16",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            0.00016275957336574833,
+            6.23371827670351e-05,
+            0.005242157224950016,
+            0.000296450239453758
+          ]
+        },
+        {
+          "root_id": "720575940633333017",
+          "cell_type": "PS137",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            6.0880169038363696e-05,
+            1.3148461138649723e-05,
+            0.010548517158591727,
+            0.0004157024745070067
+          ]
+        },
+        {
+          "root_id": "720575940637148479",
+          "cell_type": "PVLP004,PVLP005",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            6.321889077771447e-05,
+            2.9486852749226323e-06,
+            0.0006818542253724762,
+            3.582771334829462e-05
+          ]
+        },
+        {
+          "root_id": "720575940638244661",
+          "cell_type": "LAL111,PS060",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            6.800824238359162e-05,
+            1.765723264318059e-05,
+            0.02667307359561644,
+            0.00041972866985552637
+          ]
+        },
+        {
+          "root_id": "720575940638880582",
+          "cell_type": "LPLC4",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            6.947968093498916e-05,
+            2.8773204859394896e-06,
+            0.0006395000758527218,
+            9.596744570392134e-06
+          ]
+        },
+        {
+          "root_id": "720575940641908936",
+          "cell_type": "PVLP004,PVLP005",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            7.799607184511803e-05,
+            7.987328398260405e-06,
+            0.0015508582702418263,
+            7.936078789852358e-05
+          ]
+        },
+        {
+          "root_id": "720575940645698084",
+          "cell_type": "CB1014",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            6.389749028816639e-05,
+            1.4879048619267962e-05,
+            0.0030270647768686613,
+            0.00020550961975499563
+          ]
+        },
+        {
+          "root_id": "720575940653764001",
+          "cell_type": "CB2741",
+          "anatomical_side": "left",
+          "preferred": "left",
+          "impulse_left_right_visual_motor": [
+            6.749030927772869e-05,
+            9.956930934887857e-06,
+            0.0024753347011951055,
+            9.481641779243951e-06
+          ]
+        },
+        {
+          "root_id": "720575940607008689",
+          "cell_type": "CB0151",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.1300471963828715e-05,
+            0.00011993832373396324,
+            1.34413373068903e-05,
+            0.00046681052875161927
+          ]
+        },
+        {
+          "root_id": "720575940611332325",
+          "cell_type": "LAL186",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.0500513367199353e-05,
+            9.424824489067634e-05,
+            0.00010138033001366522,
+            0.0013889339545849503
+          ]
+        },
+        {
+          "root_id": "720575940612143075",
+          "cell_type": "LAL145",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.6025835159269852e-05,
+            6.550107016311862e-05,
+            0.0001701545701009494,
+            0.0004547188110031816
+          ]
+        },
+        {
+          "root_id": "720575940613502786",
+          "cell_type": "LAL028, LAL029",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            3.517387549375968e-05,
+            0.001311062038797369,
+            5.0390597559875344e-05,
+            0.0009427399307588665
+          ]
+        },
+        {
+          "root_id": "720575940614461014",
+          "cell_type": "LAL098",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.8988038448816303e-05,
+            6.379248818796103e-05,
+            0.0001105901116431749,
+            0.0008756495775175856
+          ]
+        },
+        {
+          "root_id": "720575940614979634",
+          "cell_type": "PVLP030",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.7533115096797263e-05,
+            5.589206163238501e-05,
+            9.267554700938624e-05,
+            0.0008497615496727572
+          ]
+        },
+        {
+          "root_id": "720575940616603793",
+          "cell_type": "LAL153",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.707039108701193e-05,
+            6.393135215303288e-05,
+            0.00014873759609690594,
+            0.001379704573303822
+          ]
+        },
+        {
+          "root_id": "720575940616867382",
+          "cell_type": "LAL111,PS060",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.3136883718626738e-05,
+            9.591758984038255e-05,
+            0.0005621907946772415,
+            0.015808228707266326
+          ]
+        },
+        {
+          "root_id": "720575940618058048",
+          "cell_type": "PS049",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            5.023446919533552e-05,
+            0.00043291769154834366,
+            6.855673435240863e-05,
+            0.0013437749469688226
+          ]
+        },
+        {
+          "root_id": "720575940619788276",
+          "cell_type": "LC9",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            2.048889352678926e-06,
+            0.00012239001759805992,
+            2.228881788215119e-06,
+            0.002267411840154739
+          ]
+        },
+        {
+          "root_id": "720575940622105480",
+          "cell_type": "CB0100",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.8157068202609124e-05,
+            9.504698924256953e-05,
+            0.00011767945283035943,
+            0.0010304371365320536
+          ]
+        },
+        {
+          "root_id": "720575940624447240",
+          "cell_type": "PS137",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.6710471208118034e-05,
+            6.179406733949548e-05,
+            0.0004126378224098069,
+            0.02257739345855179
+          ]
+        },
+        {
+          "root_id": "720575940625718053",
+          "cell_type": "DNde003",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            2.3292047649654015e-05,
+            8.428851208734401e-05,
+            0.00011568696726277689,
+            0.0008593259814659593
+          ]
+        },
+        {
+          "root_id": "720575940626023153",
+          "cell_type": "LAL028, LAL029",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.2198290991330831e-05,
+            0.00013614507549137577,
+            8.941788369550311e-05,
+            0.0006468163462327533
+          ]
+        },
+        {
+          "root_id": "720575940627094696",
+          "cell_type": "LAL027",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            5.2488594582078135e-05,
+            0.0017905370919052688,
+            3.0218120624535663e-05,
+            0.000642821577599106
+          ]
+        },
+        {
+          "root_id": "720575940627639528",
+          "cell_type": "CB0564",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            2.4613696621232788e-05,
+            7.945053825475089e-05,
+            0.00030845558451748597,
+            0.00339055353540826
+          ]
+        },
+        {
+          "root_id": "720575940627715870",
+          "cell_type": "PS065",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.531635092865244e-05,
+            6.299606755449001e-05,
+            5.0772232551922185e-05,
+            0.0010991368266366566
+          ]
+        },
+        {
+          "root_id": "720575940628443035",
+          "cell_type": "LTe49",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            2.0182852297508767e-05,
+            0.0001335936977139614,
+            1.1497274143066068e-05,
+            0.0004618830263772045
+          ]
+        },
+        {
+          "root_id": "720575940628582607",
+          "cell_type": "DNg82",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.3974792838473068e-05,
+            5.9780661134055014e-05,
+            6.42742477475084e-05,
+            0.0007852098366178352
+          ]
+        },
+        {
+          "root_id": "720575940630652798",
+          "cell_type": "LAL102",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            2.0469564501934146e-05,
+            0.00010402983668187708,
+            0.00010527702420700056,
+            0.0005772683564163034
+          ]
+        },
+        {
+          "root_id": "720575940631399784",
+          "cell_type": "CB1014",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.3971949862730206e-05,
+            5.7523645105754146e-05,
+            0.00013590470759834207,
+            0.0007153766356540741
+          ]
+        },
+        {
+          "root_id": "720575940631721785",
+          "cell_type": "PS059",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            3.811226279836337e-05,
+            0.00014691513926577286,
+            0.0003593122826818731,
+            0.0054437010633393845
+          ]
+        },
+        {
+          "root_id": "720575940631839457",
+          "cell_type": "LAL028, LAL029",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.2866501587762802e-05,
+            0.0004090617919502133,
+            6.781571567126422e-05,
+            0.00048504335704608096
+          ]
+        },
+        {
+          "root_id": "720575940632871322",
+          "cell_type": "LAL028, LAL029",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.8751366547172542e-05,
+            0.0006282949004397967,
+            5.86517153232995e-05,
+            0.0025938201943210217
+          ]
+        },
+        {
+          "root_id": "720575940633011256",
+          "cell_type": "DNpe023",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            2.294000616081605e-05,
+            8.321184823441172e-05,
+            5.478288463919112e-05,
+            0.0009408856349470912
+          ]
+        },
+        {
+          "root_id": "720575940633213511",
+          "cell_type": "LTe49",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            6.318826031067603e-06,
+            7.054311899403025e-05,
+            1.0621462416545099e-05,
+            0.0006241625656644465
+          ]
+        },
+        {
+          "root_id": "720575940634238309",
+          "cell_type": "CB2514",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.6737508450296554e-05,
+            0.0001246165284815548,
+            0.00014623570938713254,
+            0.0005736707413938061
+          ]
+        },
+        {
+          "root_id": "720575940638236504",
+          "cell_type": "CB2265",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            2.550251237146848e-06,
+            5.749692632105026e-05,
+            6.560255452062157e-05,
+            0.003224076595368142
+          ]
+        },
+        {
+          "root_id": "720575940658654593",
+          "cell_type": "CB0784",
+          "anatomical_side": "right",
+          "preferred": "right",
+          "impulse_left_right_visual_motor": [
+            1.2012038908448565e-05,
+            6.645217679232733e-05,
+            0.0003076774671157198,
+            0.001297209333201095
+          ]
+        }
+      ]
+    }
+  },
+  "union_cell_action_pairs": 89,
+  "common_cell_action_pairs": 0
+}
