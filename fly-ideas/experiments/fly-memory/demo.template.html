@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>Fly · Память и текст</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#52696b;--green:#006554;--rule:#bbcbc6;--paper:#f6f7f1;--rust:#a74620}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1060px,92%);margin:0 auto}
+header,footer,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);border-bottom:0;font-size:13px;margin-top:30px}
+.tag,small,code,.num{font:13px/1.5 'Courier New',monospace;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.tag{color:var(--green);font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(28px,4.6vw,48px);font-weight:550;letter-spacing:-.04em;margin:28px 0 8px;line-height:1.13}
+h2{font-size:19px;margin:0 0 12px;font-weight:600}
+p{margin:8px 0 18px;color:var(--muted);max-width:76ch}
+input,button,textarea{font:inherit;color:inherit;border:1px solid #8da49e;border-radius:2px;background:transparent;padding:10px 13px;min-width:0}
+button{cursor:pointer;font-size:15px;font-weight:550}
+button:hover{background:#e2ebe5}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c67036;outline-offset:3px}
+button:disabled{opacity:.55;cursor:wait}
+.primary{background:var(--green);border-color:var(--green);color:var(--paper)}
+.primary:hover{background:#004d41}
+nav{gap:0;border-bottom:1px solid var(--rule)}
+nav button{padding:14px 20px;border:0;border-bottom:3px solid transparent;color:var(--muted)}
+nav button[aria-pressed=true]{border-bottom-color:var(--green);color:var(--green)}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:28px}
+.layout>*{min-width:0}
+label{display:block;font-weight:550;margin:12px 0}
+input,textarea{display:block;width:100%;margin-top:6px;background:#fcfcf8;font-weight:400}
+textarea{resize:vertical;font:17px/1.5 monospace}
+.note{font-size:14px;color:var(--muted);margin:12px 0}
+.readout{padding:18px;background:#e6eee7;margin:18px 0;overflow-wrap:anywhere}
+.readout strong{font-size:25px;font-weight:550;color:var(--green);display:block}
+.num{color:var(--muted)}
+canvas{display:block;width:100%;background:#102f32;margin-top:14px}
+.slab{border-top:1px solid var(--rule);padding:16px 0;margin-top:20px}
+a{color:var(--green)}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:18px/1.55 monospace}
+#textout{color:var(--green);min-height:180px}
+#ids{display:block;overflow-wrap:anywhere}
+#err{color:var(--rust)}
+@media(max-width:740px){.layout{grid-template-columns:1fr;gap:20px}nav button{padding:12px 10px}.row{gap:8px}header{gap:4px}button{font-size:14px}footer{margin-top:10px}}
+</style>
+<main>
+<header><span class="tag">FLY &nbsp; / &nbsp; Лаборатория памяти</span><small>MaleCNS v1.0 &nbsp; · &nbsp; Локальный режим</small></header>
+<h1>Память и текст</h1>
+<p>Две независимые модели с одной схемой связей мухи. Работают в этом окне без сервера. После перезагрузки записи памяти исчезнут.</p>
+<nav><button id="mtab" aria-pressed="true">01 &nbsp; Память</button><button id="ltab" aria-pressed="false">02 &nbsp; Продолжение текста</button></nav>
+<section id="mem">
+<div class="layout"><div>
+<h2>Записать и вспомнить</h2>
+<p class="note">Запишите имя, добавьте тысячу других фактов и нажмите «Вспомнить». Затем замените имя на Марсик и перезапишите.</p>
+<label>Ключ<input id="key" maxlength="160" value="мой кот" autocomplete="off"></label>
+<label>Значение<input id="val" maxlength="160" value="Барсик" autocomplete="off"></label>
+<div class="row"><button id="put" class="primary">Записать</button><button id="get">Вспомнить</button><button id="replace">Перезаписать</button></div>
+<div class="readout" role="status"><span id="state" class="tag">Готово к записи</span><strong id="answer">Нет ответа</strong><span id="score" class="num">Память пока пуста</span></div>
+<div class="row"><button id="noise">+ 1 000 фактов</button><button id="clear">Очистить память</button></div>
+<p class="note" id="stats"></p>
+</div><div>
+<h2>Какие клетки выбрал ключ</h2>
+<p class="note">Сверху 274 входа, снизу 3 715 клеток Кеньона. Показаны связи 12 самых активных клеток. Слева и справа две половины графа.</p>
+<canvas id="canvas" width="1000" height="470" aria-label="Связи клеток, выбранных для текущего ключа"></canvas>
+<p class="tag">12 выбранных ID MaleCNS</p><code id="ids"></code>
+<p class="note slab">Ключ сравнивается по написанию с учётом регистра. Веса связывают 12 клеток со значением. При равенстве лидеров или сумме меньше 12 модель воздерживается. Сильное совпадение может быть ошибочным.</p>
+</div></div>
+</section>
+<section id="lang" hidden>
+<div class="layout"><div>
+<h2>Посимвольная генерация</h2>
+<p>GRU с выходным слоем по схеме мухи. Обучена на фрагментах пьес Шекспира. Модель училась угадывать следующий символ, поэтому возможны выдуманные слова.</p>
+<label>Начало на английском<textarea id="prompt" rows="3" maxlength="64">ROMEO:
+What is</textarea></label>
+<div class="row"><button id="generate" class="primary">Продолжить на 96 символов</button></div>
+<p id="err" role="alert"></p>
+<p class="note">288 196 параметров · Веса сжаты до 8 бит · Контекст до 64 символов · Первый запуск обучения, seed 17</p>
+</div><div>
+<h2>Получившийся текст</h2>
+<div class="readout"><pre id="textout" aria-live="polite">Здесь появится продолжение.</pre></div>
+<p class="note">Повторное нажатие даёт новый вариант. Модель не видит записей из раздела памяти.</p>
+</div></div>
+</section>
+<footer><span>Адаптация <a href="https://male-cns.janelia.org/download/" target="_blank" rel="noopener">Janelia MaleCNS</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span><span>Бинарные связи ALPN → KC · Инженерный эксперимент</span></footer>
+</main>
+<script>
+/*SCRIPTS*/
+const parts=/*GRAPH*/;
+const modelPack=/*WEIGHTS*/;
+const graph=topology(parts);
+const encoder=new Encoder(graph,17);
+const $=id=>document.getElementById(id);
+const cellIDs=parts.flatMap(p=>p.kc);
+let memory,labels,fill,writes;
+function tab(isMem) {
+  $('mtab').setAttribute('aria-pressed',String(isMem));
+  $('ltab').setAttribute('aria-pressed',String(!isMem));
+  $('lang').hidden=isMem; $('mem').hidden=!isMem;
+}
+$('mtab').onclick=()=>tab(true);
+$('ltab').onclick=()=>tab(false);
+function paint() {
+  const c=$('canvas').getContext('2d');
+  c.clearRect(0,0,1000,470);
+  const x=i=>24+952*i/(graph.columns-1);
+  const xx=i=>24+(i%140)*6.85, yy=i=>222+Math.floor(i/140)*8.55;
+  c.fillStyle='#77918c';
+  for(let i=0;i<graph.columns;i++) c.fillRect(x(i),28,2,12);
+  for(let i=0;i<cellIDs.length;i++) c.fillRect(xx(i),yy(i),3,3);
+  const key=$('key').value.trim();
+  const code=key?encoder.encode(key):[];
+  c.strokeStyle='#65d6b694';c.lineWidth=1.6;
+  for(const i of code) {
+    for(const j of graph.rows[i]) {
+      c.beginPath(); c.moveTo(x(j),40);c.bezierCurveTo(x(j),153,xx(i),122,xx(i),yy(i));c.stroke();
+      c.fillStyle='#8ef2d4';c.fillRect(x(j)-1,25,4,18);
+    }
+  }
+  c.fillStyle='#ffbb72';
+  for(const i of code) c.fillRect(xx(i)-4,yy(i)-4,11,11);
+  $('ids').textContent=Array.from(code,i=>cellIDs[i]).join(' · ');
+  return code;
+}
+function reset() {
+  memory=new Memory(graph.rows.length); labels=[]; fill=0;writes=0;
+  $('state').textContent='Готово к записи';$('answer').textContent='Нет ответа';$('score').textContent='Память пока пуста';
+  paint();stats();
+}
+function stats() {
+  $('stats').textContent='Операций записи: '+writes+' · Разных значений: '+labels.length+' из 7 000';
+  $('noise').disabled=labels.length>6000;
+}
+function act(mode) {
+  const code=paint(),value=$('val').value.trim();
+  if(!code.length || (mode!=='get'&&!value)) {
+    $('state').textContent='Нужны данные';$('answer').textContent=code.length?'Введите значение':'Введите ключ';$('score').textContent='';return;
+  }
+  if(mode!=='get') {
+    let v=labels.indexOf(value);
+    if(v<0 && labels.length===7000) { $('state').textContent='Достигнут предел значений';return; }
+    if(v<0) v=labels.push(value)-1;
+    memory.write(code,v,mode==='replace');writes++;
+  }
+  const r=memory.read(code);
+  $('state').textContent=mode==='get'?'Ответ модели':mode==='put'?'Чтение после записи':'Чтение после замены';
+  $('answer').textContent=r.value<0?'Нет уверенного ответа':labels[r.value];
+  $('score').textContent='Баллы лидера и второго места: '+r.best+' / '+r.second;
+  stats();
+}
+$('key').oninput=()=>{paint();$('state').textContent='Ключ изменён';$('answer').textContent='Нажмите «Вспомнить»';$('score').textContent='';};
+for(const mode of ['put','get','replace']) $(mode).onclick=()=>act(mode);
+$('clear').onclick=()=>{if(!writes||confirm('Удалить все записи в этом окне?'))reset();};
+$('noise').onclick=()=>{
+  if(labels.length>6000)return;
+  for(let i=0;i<1000;i++) {
+    const key='item-'+fill, value='значение-'+fill++;
+    const index=labels.indexOf(value);
+    memory.write(encoder.encode(key),index<0?labels.push(value)-1:index);
+  }
+  writes+=1000;stats();$('state').textContent='Добавлено 1 000 фактов';
+  $('answer').textContent='Проверьте память'; $('score').textContent='Нажмите «Вспомнить»';
+};
+reset();
+const lm=new CharacterModel(modelPack,graph);
+$('generate').onclick=async()=>{
+  $('err').textContent='';$('generate').disabled=true;
+  let text=$('prompt').value;
+  try {
+    for(let i=0;i<96;i++) {
+      text+=lm.draw(text,Math.random,.82);
+      if(i%8===7){$('textout').textContent=text;await new Promise(r=>requestAnimationFrame(r));}
+    }
+  } catch(e) { $('err').textContent=e.message; $('textout').textContent=''; }
+  finally { $('generate').disabled=false; }
+};
+</script>
+</html>
