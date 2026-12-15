@@ -1,0 +1,1929 @@
+{
+  "node": "v24.22.3",
+  "N": 4096,
+  "cal": 1024,
+  "novel": 2048,
+  "digest": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "runs": [
+    {
+      "lang": "ru",
+      "seed": 211,
+      "pool": 25536,
+      "splitHash": "eb45c2e08b35b5bcc60ea87302549d378074dcfae4af48478bb51745d6a8fe62",
+      "sharedEdges": 1788,
+      "codeBytes": {
+        "dictionary": 166122,
+        "grams": 670376,
+        "dense": 4489216,
+        "fly": 524288,
+        "shuffle": 524288
+      },
+      "gramVocabulary": 663,
+      "duplicates": {
+        "dictionary": 0,
+        "grams": 0,
+        "dense": 0,
+        "fly": 0,
+        "shuffle": 0
+      },
+      "missedEdits": {
+        "dictionary": 0,
+        "grams": 0,
+        "dense": 0,
+        "fly": 0,
+        "shuffle": 0
+      },
+      "thresholds": {
+        "dictionary": 0,
+        "grams": 0.1075829,
+        "dense": 0.1073888,
+        "fly": 0.171875,
+        "shuffle": 0.1875
+      },
+      "tuneFalse": {
+        "dictionary": 0,
+        "grams": 10,
+        "dense": 10,
+        "fly": 9,
+        "shuffle": 8
+      },
+      "falsePos": {
+        "dictionary": 0,
+        "grams": 12,
+        "dense": 11,
+        "fly": 18,
+        "shuffle": 5
+      },
+      "tests": {
+        "clean": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 1024,
+            "wrong": 0,
+            "refused": 0,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 256,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 1020,
+            "wrong": 0,
+            "refused": 4,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 255,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 1019,
+            "wrong": 0,
+            "refused": 5,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 255,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 1024,
+            "wrong": 0,
+            "refused": 0,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 256,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 1024,
+            "wrong": 0,
+            "refused": 0,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 256,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          }
+        },
+        "typo": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 877,
+            "wrong": 0,
+            "refused": 147,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 216,
+            "unfilteredCorrect": 1023,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 836,
+            "wrong": 0,
+            "refused": 188,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 204,
+            "unfilteredCorrect": 1022,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 401,
+            "wrong": 0,
+            "refused": 623,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 98,
+            "unfilteredCorrect": 973,
+            "unfilteredTiesOrEmpty": 15,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 317,
+            "wrong": 0,
+            "refused": 707,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 71,
+            "unfilteredCorrect": 991,
+            "unfilteredTiesOrEmpty": 7,
+            "unique": 0,
+            "uniqueCorrect": 0
+          }
+        },
+        "cut": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 391,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 2,
+            "wrong": 0,
+            "refused": 1022,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 216,
+            "unfilteredTiesOrEmpty": 265,
+            "unique": 391,
+            "uniqueCorrect": 2
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 3,
+            "wrong": 0,
+            "refused": 1021,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 1,
+            "unfilteredCorrect": 258,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 391,
+            "uniqueCorrect": 3
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 1,
+            "wrong": 7,
+            "refused": 1016,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 1,
+            "unfilteredCorrect": 183,
+            "unfilteredTiesOrEmpty": 168,
+            "unique": 391,
+            "uniqueCorrect": 0
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 2,
+            "wrong": 1,
+            "refused": 1021,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 182,
+            "unfilteredTiesOrEmpty": 157,
+            "unique": 391,
+            "uniqueCorrect": 2
+          }
+        },
+        "missing": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 17,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 17,
+            "wrong": 5,
+            "refused": 1002,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 1,
+            "unfilteredCorrect": 198,
+            "unfilteredTiesOrEmpty": 203,
+            "unique": 17,
+            "uniqueCorrect": 16
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 17,
+            "wrong": 3,
+            "refused": 1004,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 2,
+            "unfilteredCorrect": 256,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 17,
+            "uniqueCorrect": 15
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 14,
+            "wrong": 16,
+            "refused": 994,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 3,
+            "unfilteredCorrect": 243,
+            "unfilteredTiesOrEmpty": 117,
+            "unique": 17,
+            "uniqueCorrect": 6
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 11,
+            "wrong": 9,
+            "refused": 1004,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 4,
+            "unfilteredCorrect": 236,
+            "unfilteredTiesOrEmpty": 125,
+            "unique": 17,
+            "uniqueCorrect": 4
+          }
+        }
+      }
+    },
+    {
+      "lang": "ru",
+      "seed": 307,
+      "pool": 25536,
+      "splitHash": "92442fe9f669f46af63836e4f21a8a1f328a5337a72e01288c0a7e264feeb4b2",
+      "sharedEdges": 1796,
+      "codeBytes": {
+        "dictionary": 165746,
+        "grams": 669344,
+        "dense": 4489216,
+        "fly": 524288,
+        "shuffle": 524288
+      },
+      "gramVocabulary": 663,
+      "duplicates": {
+        "dictionary": 0,
+        "grams": 0,
+        "dense": 0,
+        "fly": 0,
+        "shuffle": 0
+      },
+      "missedEdits": {
+        "dictionary": 0,
+        "grams": 0,
+        "dense": 0,
+        "fly": 0,
+        "shuffle": 0
+      },
+      "thresholds": {
+        "dictionary": 0,
+        "grams": 0.1141612,
+        "dense": 0.1073886,
+        "fly": 0.171875,
+        "shuffle": 0.15625
+      },
+      "tuneFalse": {
+        "dictionary": 0,
+        "grams": 10,
+        "dense": 10,
+        "fly": 9,
+        "shuffle": 9
+      },
+      "falsePos": {
+        "dictionary": 0,
+        "grams": 16,
+        "dense": 22,
+        "fly": 16,
+        "shuffle": 22
+      },
+      "tests": {
+        "clean": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 1024,
+            "wrong": 0,
+            "refused": 0,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 256,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 1016,
+            "wrong": 0,
+            "refused": 8,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 254,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 1016,
+            "wrong": 0,
+            "refused": 8,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 254,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 1024,
+            "wrong": 0,
+            "refused": 0,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 256,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 1024,
+            "wrong": 0,
+            "refused": 0,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 256,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          }
+        },
+        "typo": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 860,
+            "wrong": 0,
+            "refused": 164,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 206,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 842,
+            "wrong": 0,
+            "refused": 182,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 206,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 391,
+            "wrong": 0,
+            "refused": 633,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 99,
+            "unfilteredCorrect": 988,
+            "unfilteredTiesOrEmpty": 17,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 510,
+            "wrong": 0,
+            "refused": 514,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 120,
+            "unfilteredCorrect": 992,
+            "unfilteredTiesOrEmpty": 13,
+            "unique": 0,
+            "uniqueCorrect": 0
+          }
+        },
+        "cut": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 406,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 1,
+            "wrong": 0,
+            "refused": 1023,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 1,
+            "unfilteredCorrect": 237,
+            "unfilteredTiesOrEmpty": 247,
+            "unique": 406,
+            "uniqueCorrect": 1
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 1,
+            "wrong": 0,
+            "refused": 1023,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 1,
+            "unfilteredCorrect": 299,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 406,
+            "uniqueCorrect": 1
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 1,
+            "wrong": 2,
+            "refused": 1021,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 1,
+            "unfilteredCorrect": 213,
+            "unfilteredTiesOrEmpty": 114,
+            "unique": 406,
+            "uniqueCorrect": 1
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 5,
+            "wrong": 11,
+            "refused": 1008,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 3,
+            "unfilteredCorrect": 192,
+            "unfilteredTiesOrEmpty": 145,
+            "unique": 406,
+            "uniqueCorrect": 3
+          }
+        },
+        "missing": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 17,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 17,
+            "wrong": 0,
+            "refused": 1007,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 1,
+            "unfilteredCorrect": 223,
+            "unfilteredTiesOrEmpty": 196,
+            "unique": 17,
+            "uniqueCorrect": 17
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 17,
+            "wrong": 2,
+            "refused": 1005,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 1,
+            "unfilteredCorrect": 255,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 17,
+            "uniqueCorrect": 14
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 11,
+            "wrong": 18,
+            "refused": 995,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 1,
+            "unfilteredCorrect": 224,
+            "unfilteredTiesOrEmpty": 116,
+            "unique": 17,
+            "uniqueCorrect": 2
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 16,
+            "wrong": 18,
+            "refused": 990,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 1,
+            "unfilteredCorrect": 231,
+            "unfilteredTiesOrEmpty": 101,
+            "unique": 17,
+            "uniqueCorrect": 7
+          }
+        }
+      }
+    },
+    {
+      "lang": "ru",
+      "seed": 401,
+      "pool": 25536,
+      "splitHash": "363caee324583380ec8c9e3fca3490e0dd7c871fc82d667a3339ec2c0ddda9da",
+      "sharedEdges": 1860,
+      "codeBytes": {
+        "dictionary": 165656,
+        "grams": 668428,
+        "dense": 4489216,
+        "fly": 524288,
+        "shuffle": 524288
+      },
+      "gramVocabulary": 663,
+      "duplicates": {
+        "dictionary": 0,
+        "grams": 0,
+        "dense": 0,
+        "fly": 0,
+        "shuffle": 0
+      },
+      "missedEdits": {
+        "dictionary": 0,
+        "grams": 0,
+        "dense": 0,
+        "fly": 0,
+        "shuffle": 0
+      },
+      "thresholds": {
+        "dictionary": 0,
+        "grams": 0.1118671,
+        "dense": 0.1043538,
+        "fly": 0.15625,
+        "shuffle": 0.15625
+      },
+      "tuneFalse": {
+        "dictionary": 0,
+        "grams": 10,
+        "dense": 10,
+        "fly": 9,
+        "shuffle": 3
+      },
+      "falsePos": {
+        "dictionary": 0,
+        "grams": 15,
+        "dense": 20,
+        "fly": 13,
+        "shuffle": 9
+      },
+      "tests": {
+        "clean": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 1024,
+            "wrong": 0,
+            "refused": 0,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 256,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 1019,
+            "wrong": 0,
+            "refused": 5,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 255,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 1019,
+            "wrong": 0,
+            "refused": 5,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 253,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 1024,
+            "wrong": 0,
+            "refused": 0,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 256,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 1024,
+            "wrong": 0,
+            "refused": 0,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 256,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          }
+        },
+        "typo": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 865,
+            "wrong": 0,
+            "refused": 159,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 215,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 861,
+            "wrong": 0,
+            "refused": 163,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 221,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 488,
+            "wrong": 0,
+            "refused": 536,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 126,
+            "unfilteredCorrect": 981,
+            "unfilteredTiesOrEmpty": 11,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 513,
+            "wrong": 0,
+            "refused": 511,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 136,
+            "unfilteredCorrect": 982,
+            "unfilteredTiesOrEmpty": 17,
+            "unique": 0,
+            "uniqueCorrect": 0
+          }
+        },
+        "cut": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 411,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 7,
+            "wrong": 0,
+            "refused": 1017,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 3,
+            "unfilteredCorrect": 236,
+            "unfilteredTiesOrEmpty": 235,
+            "unique": 411,
+            "uniqueCorrect": 7
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 5,
+            "wrong": 0,
+            "refused": 1019,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 3,
+            "unfilteredCorrect": 247,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 411,
+            "uniqueCorrect": 5
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 6,
+            "wrong": 6,
+            "refused": 1012,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 3,
+            "unfilteredCorrect": 203,
+            "unfilteredTiesOrEmpty": 127,
+            "unique": 411,
+            "uniqueCorrect": 4
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 4,
+            "wrong": 6,
+            "refused": 1014,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 209,
+            "unfilteredTiesOrEmpty": 125,
+            "unique": 411,
+            "uniqueCorrect": 3
+          }
+        },
+        "missing": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 21,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 21,
+            "wrong": 0,
+            "refused": 1003,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 8,
+            "unfilteredCorrect": 216,
+            "unfilteredTiesOrEmpty": 168,
+            "unique": 21,
+            "uniqueCorrect": 20
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 23,
+            "wrong": 4,
+            "refused": 997,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 8,
+            "unfilteredCorrect": 254,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 21,
+            "uniqueCorrect": 19
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 16,
+            "wrong": 20,
+            "refused": 988,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 3,
+            "unfilteredCorrect": 232,
+            "unfilteredTiesOrEmpty": 111,
+            "unique": 21,
+            "uniqueCorrect": 5
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 13,
+            "wrong": 21,
+            "refused": 990,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 5,
+            "unfilteredCorrect": 233,
+            "unfilteredTiesOrEmpty": 122,
+            "unique": 21,
+            "uniqueCorrect": 5
+          }
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "seed": 211,
+      "pool": 29166,
+      "splitHash": "a05742c026515c35dee781cb8d5f35ed867e4760f851e112ae7c038fc51f44fb",
+      "sharedEdges": 1788,
+      "codeBytes": {
+        "dictionary": 71351,
+        "grams": 536260,
+        "dense": 4489216,
+        "fly": 524288,
+        "shuffle": 524288
+      },
+      "gramVocabulary": 3395,
+      "duplicates": {
+        "dictionary": 0,
+        "grams": 4,
+        "dense": 4,
+        "fly": 4,
+        "shuffle": 4
+      },
+      "missedEdits": {
+        "dictionary": 0,
+        "grams": 1,
+        "dense": 1,
+        "fly": 1,
+        "shuffle": 1
+      },
+      "thresholds": {
+        "dictionary": 0,
+        "grams": 0.2793497,
+        "dense": 0.2587323,
+        "fly": 0.25,
+        "shuffle": 0.234375
+      },
+      "tuneFalse": {
+        "dictionary": 0,
+        "grams": 10,
+        "dense": 10,
+        "fly": 10,
+        "shuffle": 10
+      },
+      "falsePos": {
+        "dictionary": 0,
+        "grams": 15,
+        "dense": 20,
+        "fly": 10,
+        "shuffle": 15
+      },
+      "tests": {
+        "clean": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 1024,
+            "wrong": 0,
+            "refused": 0,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 256,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 918,
+            "wrong": 0,
+            "refused": 106,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 227,
+            "unfilteredCorrect": 1021,
+            "unfilteredTiesOrEmpty": 3,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 933,
+            "wrong": 0,
+            "refused": 91,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 231,
+            "unfilteredCorrect": 1021,
+            "unfilteredTiesOrEmpty": 3,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 1021,
+            "wrong": 0,
+            "refused": 3,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 255,
+            "unfilteredCorrect": 1021,
+            "unfilteredTiesOrEmpty": 3,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 1021,
+            "wrong": 0,
+            "refused": 3,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 255,
+            "unfilteredCorrect": 1021,
+            "unfilteredTiesOrEmpty": 3,
+            "unique": 0,
+            "uniqueCorrect": 0
+          }
+        },
+        "typo": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 776,
+            "wrong": 0,
+            "refused": 248,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 194,
+            "unfilteredCorrect": 1020,
+            "unfilteredTiesOrEmpty": 3,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 790,
+            "wrong": 0,
+            "refused": 234,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 198,
+            "unfilteredCorrect": 1021,
+            "unfilteredTiesOrEmpty": 3,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 481,
+            "wrong": 0,
+            "refused": 543,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 119,
+            "unfilteredCorrect": 1008,
+            "unfilteredTiesOrEmpty": 9,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 557,
+            "wrong": 0,
+            "refused": 467,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 128,
+            "unfilteredCorrect": 1016,
+            "unfilteredTiesOrEmpty": 2,
+            "unique": 0,
+            "uniqueCorrect": 0
+          }
+        },
+        "cut": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 1008,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 413,
+            "wrong": 0,
+            "refused": 611,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 113,
+            "unfilteredCorrect": 983,
+            "unfilteredTiesOrEmpty": 8,
+            "unique": 1008,
+            "uniqueCorrect": 413
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 430,
+            "wrong": 0,
+            "refused": 594,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 104,
+            "unfilteredCorrect": 986,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 1008,
+            "uniqueCorrect": 430
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 178,
+            "wrong": 1,
+            "refused": 845,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 40,
+            "unfilteredCorrect": 900,
+            "unfilteredTiesOrEmpty": 31,
+            "unique": 1008,
+            "uniqueCorrect": 178
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 231,
+            "wrong": 1,
+            "refused": 792,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 58,
+            "unfilteredCorrect": 911,
+            "unfilteredTiesOrEmpty": 30,
+            "unique": 1008,
+            "uniqueCorrect": 231
+          }
+        },
+        "missing": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 950,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 385,
+            "wrong": 0,
+            "refused": 639,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 96,
+            "unfilteredCorrect": 913,
+            "unfilteredTiesOrEmpty": 33,
+            "unique": 950,
+            "uniqueCorrect": 385
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 395,
+            "wrong": 0,
+            "refused": 629,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 98,
+            "unfilteredCorrect": 907,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 950,
+            "uniqueCorrect": 395
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 272,
+            "wrong": 1,
+            "refused": 751,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 72,
+            "unfilteredCorrect": 828,
+            "unfilteredTiesOrEmpty": 45,
+            "unique": 950,
+            "uniqueCorrect": 271
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 327,
+            "wrong": 2,
+            "refused": 695,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 80,
+            "unfilteredCorrect": 824,
+            "unfilteredTiesOrEmpty": 44,
+            "unique": 950,
+            "uniqueCorrect": 325
+          }
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "seed": 307,
+      "pool": 29166,
+      "splitHash": "eab3720081399254423e7198f326882361d3243275c04dff0e6583095250023a",
+      "sharedEdges": 1796,
+      "codeBytes": {
+        "dictionary": 71167,
+        "grams": 534920,
+        "dense": 4489216,
+        "fly": 524288,
+        "shuffle": 524288
+      },
+      "gramVocabulary": 3376,
+      "duplicates": {
+        "dictionary": 0,
+        "grams": 3,
+        "dense": 3,
+        "fly": 3,
+        "shuffle": 3
+      },
+      "missedEdits": {
+        "dictionary": 0,
+        "grams": 1,
+        "dense": 1,
+        "fly": 1,
+        "shuffle": 1
+      },
+      "thresholds": {
+        "dictionary": 0,
+        "grams": 0.2782732,
+        "dense": 0.2668937,
+        "fly": 0.171875,
+        "shuffle": 0.234375
+      },
+      "tuneFalse": {
+        "dictionary": 0,
+        "grams": 10,
+        "dense": 10,
+        "fly": 9,
+        "shuffle": 7
+      },
+      "falsePos": {
+        "dictionary": 0,
+        "grams": 14,
+        "dense": 9,
+        "fly": 36,
+        "shuffle": 14
+      },
+      "tests": {
+        "clean": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 1024,
+            "wrong": 0,
+            "refused": 0,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 256,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 892,
+            "wrong": 0,
+            "refused": 132,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 229,
+            "unfilteredCorrect": 1023,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 892,
+            "wrong": 0,
+            "refused": 132,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 230,
+            "unfilteredCorrect": 1023,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 1023,
+            "wrong": 0,
+            "refused": 1,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 256,
+            "unfilteredCorrect": 1023,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 1023,
+            "wrong": 0,
+            "refused": 1,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 256,
+            "unfilteredCorrect": 1023,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 0,
+            "uniqueCorrect": 0
+          }
+        },
+        "typo": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 743,
+            "wrong": 0,
+            "refused": 281,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 188,
+            "unfilteredCorrect": 1022,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 733,
+            "wrong": 0,
+            "refused": 291,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 184,
+            "unfilteredCorrect": 1022,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 780,
+            "wrong": 0,
+            "refused": 244,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 196,
+            "unfilteredCorrect": 1012,
+            "unfilteredTiesOrEmpty": 6,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 518,
+            "wrong": 0,
+            "refused": 506,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 122,
+            "unfilteredCorrect": 1016,
+            "unfilteredTiesOrEmpty": 3,
+            "unique": 0,
+            "uniqueCorrect": 0
+          }
+        },
+        "cut": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 1006,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 406,
+            "wrong": 0,
+            "refused": 618,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 98,
+            "unfilteredCorrect": 975,
+            "unfilteredTiesOrEmpty": 13,
+            "unique": 1006,
+            "uniqueCorrect": 406
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 400,
+            "wrong": 0,
+            "refused": 624,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 95,
+            "unfilteredCorrect": 977,
+            "unfilteredTiesOrEmpty": 2,
+            "unique": 1006,
+            "uniqueCorrect": 400
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 456,
+            "wrong": 6,
+            "refused": 562,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 113,
+            "unfilteredCorrect": 906,
+            "unfilteredTiesOrEmpty": 30,
+            "unique": 1006,
+            "uniqueCorrect": 455
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 226,
+            "wrong": 1,
+            "refused": 797,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 46,
+            "unfilteredCorrect": 899,
+            "unfilteredTiesOrEmpty": 29,
+            "unique": 1006,
+            "uniqueCorrect": 225
+          }
+        },
+        "missing": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 936,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 377,
+            "wrong": 0,
+            "refused": 647,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 105,
+            "unfilteredCorrect": 912,
+            "unfilteredTiesOrEmpty": 22,
+            "unique": 936,
+            "uniqueCorrect": 377
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 369,
+            "wrong": 0,
+            "refused": 655,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 99,
+            "unfilteredCorrect": 914,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 936,
+            "uniqueCorrect": 369
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 456,
+            "wrong": 8,
+            "refused": 560,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 119,
+            "unfilteredCorrect": 808,
+            "unfilteredTiesOrEmpty": 44,
+            "unique": 936,
+            "uniqueCorrect": 455
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 327,
+            "wrong": 3,
+            "refused": 694,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 79,
+            "unfilteredCorrect": 815,
+            "unfilteredTiesOrEmpty": 44,
+            "unique": 936,
+            "uniqueCorrect": 327
+          }
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "seed": 401,
+      "pool": 29166,
+      "splitHash": "b2c0f2b49bf253c8e6d752aee84f0d8b083f65275ac5764f63440b41def7e3e4",
+      "sharedEdges": 1860,
+      "codeBytes": {
+        "dictionary": 71015,
+        "grams": 533600,
+        "dense": 4489216,
+        "fly": 524288,
+        "shuffle": 524288
+      },
+      "gramVocabulary": 3423,
+      "duplicates": {
+        "dictionary": 0,
+        "grams": 1,
+        "dense": 1,
+        "fly": 1,
+        "shuffle": 1
+      },
+      "missedEdits": {
+        "dictionary": 0,
+        "grams": 1,
+        "dense": 1,
+        "fly": 1,
+        "shuffle": 1
+      },
+      "thresholds": {
+        "dictionary": 0,
+        "grams": 0.2895406,
+        "dense": 0.2560536,
+        "fly": 0.234375,
+        "shuffle": 0.171875
+      },
+      "tuneFalse": {
+        "dictionary": 0,
+        "grams": 10,
+        "dense": 10,
+        "fly": 8,
+        "shuffle": 10
+      },
+      "falsePos": {
+        "dictionary": 0,
+        "grams": 14,
+        "dense": 16,
+        "fly": 10,
+        "shuffle": 36
+      },
+      "tests": {
+        "clean": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 1024,
+            "wrong": 0,
+            "refused": 0,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 256,
+            "unfilteredCorrect": 1024,
+            "unfilteredTiesOrEmpty": 0,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 908,
+            "wrong": 0,
+            "refused": 116,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 225,
+            "unfilteredCorrect": 1023,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 945,
+            "wrong": 0,
+            "refused": 79,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 229,
+            "unfilteredCorrect": 1023,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 1023,
+            "wrong": 0,
+            "refused": 1,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 256,
+            "unfilteredCorrect": 1023,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 1023,
+            "wrong": 0,
+            "refused": 1,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 256,
+            "unfilteredCorrect": 1023,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 0,
+            "uniqueCorrect": 0
+          }
+        },
+        "typo": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 753,
+            "wrong": 0,
+            "refused": 271,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 182,
+            "unfilteredCorrect": 1022,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 811,
+            "wrong": 0,
+            "refused": 213,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 193,
+            "unfilteredCorrect": 1021,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 518,
+            "wrong": 0,
+            "refused": 506,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 117,
+            "unfilteredCorrect": 1014,
+            "unfilteredTiesOrEmpty": 4,
+            "unique": 0,
+            "uniqueCorrect": 0
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 799,
+            "wrong": 0,
+            "refused": 225,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 187,
+            "unfilteredCorrect": 1020,
+            "unfilteredTiesOrEmpty": 3,
+            "unique": 0,
+            "uniqueCorrect": 0
+          }
+        },
+        "cut": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 1006,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 392,
+            "wrong": 0,
+            "refused": 632,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 95,
+            "unfilteredCorrect": 979,
+            "unfilteredTiesOrEmpty": 14,
+            "unique": 1006,
+            "uniqueCorrect": 392
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 453,
+            "wrong": 0,
+            "refused": 571,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 110,
+            "unfilteredCorrect": 976,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 1006,
+            "uniqueCorrect": 453
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 207,
+            "wrong": 2,
+            "refused": 815,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 51,
+            "unfilteredCorrect": 904,
+            "unfilteredTiesOrEmpty": 40,
+            "unique": 1006,
+            "uniqueCorrect": 207
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 417,
+            "wrong": 3,
+            "refused": 604,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 106,
+            "unfilteredCorrect": 910,
+            "unfilteredTiesOrEmpty": 36,
+            "unique": 1006,
+            "uniqueCorrect": 417
+          }
+        },
+        "missing": {
+          "dictionary": {
+            "n": 1024,
+            "correct": 0,
+            "wrong": 0,
+            "refused": 1024,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 0,
+            "unfilteredCorrect": 0,
+            "unfilteredTiesOrEmpty": 1024,
+            "unique": 957,
+            "uniqueCorrect": 0
+          },
+          "grams": {
+            "n": 1024,
+            "correct": 334,
+            "wrong": 0,
+            "refused": 690,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 83,
+            "unfilteredCorrect": 917,
+            "unfilteredTiesOrEmpty": 19,
+            "unique": 957,
+            "uniqueCorrect": 334
+          },
+          "dense": {
+            "n": 1024,
+            "correct": 389,
+            "wrong": 0,
+            "refused": 635,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 98,
+            "unfilteredCorrect": 916,
+            "unfilteredTiesOrEmpty": 1,
+            "unique": 957,
+            "uniqueCorrect": 389
+          },
+          "fly": {
+            "n": 1024,
+            "correct": 286,
+            "wrong": 6,
+            "refused": 732,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 71,
+            "unfilteredCorrect": 828,
+            "unfilteredTiesOrEmpty": 38,
+            "unique": 957,
+            "uniqueCorrect": 286
+          },
+          "shuffle": {
+            "n": 1024,
+            "correct": 445,
+            "wrong": 8,
+            "refused": 571,
+            "stale": 0,
+            "edited": 256,
+            "editedCorrect": 111,
+            "unfilteredCorrect": 820,
+            "unfilteredTiesOrEmpty": 49,
+            "unique": 957,
+            "uniqueCorrect": 444
+          }
+        }
+      }
+    }
+  ]
+}
