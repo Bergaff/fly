@@ -1,0 +1,53 @@
+{
+  "15": {
+    "n": 8,
+    "direct": 5,
+    "full": 4,
+    "fewer_full": 1
+  },
+  "20": {
+    "n": 8,
+    "direct": 11,
+    "full": 4,
+    "fewer_full": 4
+  },
+  "25": {
+    "n": 7,
+    "direct": 23,
+    "full": 4,
+    "fewer_full": 7
+  },
+  "35": {
+    "n": 4,
+    "direct": 12,
+    "full": 4,
+    "fewer_full": 4
+  },
+  "45": {
+    "n": 7,
+    "direct": 28,
+    "full": 3,
+    "fewer_full": 7
+  },
+  "55": {
+    "n": 5,
+    "direct": 26,
+    "full": 2,
+    "fewer_full": 5
+  },
+  "65": {
+    "n": 3,
+    "direct": 23,
+    "full": 1,
+    "fewer_full": 3
+  },
+  "75": {
+    "n": 0
+  },
+  "85": {
+    "n": 0
+  },
+  "95": {
+    "n": 0
+  }
+}

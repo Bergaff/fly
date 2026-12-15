@@ -1,0 +1,488 @@
+{
+  "config": {
+    "index": 378,
+    "scale": 0.0908924803419081
+  },
+  "rows": [
+    {
+      "ipi": 15,
+      "repeat": 0,
+      "visits": 20000128,
+      "complete": false
+    },
+    {
+      "ipi": 15,
+      "repeat": 1,
+      "visits": 20001832,
+      "complete": false
+    },
+    {
+      "ipi": 15,
+      "repeat": 2,
+      "visits": 20000630,
+      "complete": false
+    },
+    {
+      "ipi": 15,
+      "repeat": 3,
+      "visits": 20001609,
+      "complete": false
+    },
+    {
+      "ipi": 15,
+      "repeat": 4,
+      "visits": 20000048,
+      "complete": false
+    },
+    {
+      "ipi": 15,
+      "repeat": 5,
+      "visits": 20000911,
+      "complete": false
+    },
+    {
+      "ipi": 15,
+      "repeat": 6,
+      "visits": 20000184,
+      "complete": false
+    },
+    {
+      "ipi": 15,
+      "repeat": 7,
+      "visits": 20000137,
+      "complete": false
+    },
+    {
+      "ipi": 20,
+      "repeat": 0,
+      "visits": 20000353,
+      "complete": false
+    },
+    {
+      "ipi": 20,
+      "repeat": 1,
+      "visits": 20000153,
+      "complete": false
+    },
+    {
+      "ipi": 20,
+      "repeat": 2,
+      "visits": 20000203,
+      "complete": false
+    },
+    {
+      "ipi": 20,
+      "repeat": 3,
+      "visits": 20002582,
+      "complete": false
+    },
+    {
+      "ipi": 20,
+      "repeat": 4,
+      "visits": 20000053,
+      "complete": false
+    },
+    {
+      "ipi": 20,
+      "repeat": 5,
+      "visits": 20004514,
+      "complete": false
+    },
+    {
+      "ipi": 20,
+      "repeat": 6,
+      "visits": 20001387,
+      "complete": false
+    },
+    {
+      "ipi": 20,
+      "repeat": 7,
+      "visits": 20000484,
+      "complete": false
+    },
+    {
+      "ipi": 25,
+      "repeat": 0,
+      "visits": 20000335,
+      "complete": false
+    },
+    {
+      "ipi": 25,
+      "repeat": 1,
+      "visits": 20000388,
+      "complete": false
+    },
+    {
+      "ipi": 25,
+      "repeat": 2,
+      "visits": 20000013,
+      "complete": false
+    },
+    {
+      "ipi": 25,
+      "repeat": 3,
+      "visits": 20000098,
+      "complete": false
+    },
+    {
+      "ipi": 25,
+      "repeat": 4,
+      "visits": 20000026,
+      "complete": false
+    },
+    {
+      "ipi": 25,
+      "repeat": 5,
+      "visits": 20000838,
+      "complete": false
+    },
+    {
+      "ipi": 25,
+      "repeat": 6,
+      "visits": 20000073,
+      "complete": false
+    },
+    {
+      "ipi": 25,
+      "repeat": 7,
+      "visits": 20000825,
+      "complete": false
+    },
+    {
+      "ipi": 35,
+      "repeat": 0,
+      "visits": 20002801,
+      "complete": false
+    },
+    {
+      "ipi": 35,
+      "repeat": 1,
+      "visits": 20000113,
+      "complete": false
+    },
+    {
+      "ipi": 35,
+      "repeat": 2,
+      "visits": 20000170,
+      "complete": false
+    },
+    {
+      "ipi": 35,
+      "repeat": 3,
+      "visits": 20000013,
+      "complete": false
+    },
+    {
+      "ipi": 35,
+      "repeat": 4,
+      "visits": 20000448,
+      "complete": false
+    },
+    {
+      "ipi": 35,
+      "repeat": 5,
+      "visits": 20000370,
+      "complete": false
+    },
+    {
+      "ipi": 35,
+      "repeat": 6,
+      "visits": 20000176,
+      "complete": false
+    },
+    {
+      "ipi": 35,
+      "repeat": 7,
+      "visits": 20000214,
+      "complete": false
+    },
+    {
+      "ipi": 45,
+      "repeat": 0,
+      "visits": 20000447,
+      "complete": false
+    },
+    {
+      "ipi": 45,
+      "repeat": 1,
+      "visits": 20000187,
+      "complete": false
+    },
+    {
+      "ipi": 45,
+      "repeat": 2,
+      "visits": 20000758,
+      "complete": false
+    },
+    {
+      "ipi": 45,
+      "repeat": 3,
+      "visits": 20000209,
+      "complete": false
+    },
+    {
+      "ipi": 45,
+      "repeat": 4,
+      "visits": 20000776,
+      "complete": false
+    },
+    {
+      "ipi": 45,
+      "repeat": 5,
+      "visits": 20000675,
+      "complete": false
+    },
+    {
+      "ipi": 45,
+      "repeat": 6,
+      "visits": 20000270,
+      "complete": false
+    },
+    {
+      "ipi": 45,
+      "repeat": 7,
+      "visits": 20000351,
+      "complete": false
+    },
+    {
+      "ipi": 55,
+      "repeat": 0,
+      "visits": 20000280,
+      "complete": false
+    },
+    {
+      "ipi": 55,
+      "repeat": 1,
+      "visits": 20001720,
+      "complete": false
+    },
+    {
+      "ipi": 55,
+      "repeat": 2,
+      "visits": 20000571,
+      "complete": false
+    },
+    {
+      "ipi": 55,
+      "repeat": 3,
+      "visits": 20000014,
+      "complete": false
+    },
+    {
+      "ipi": 55,
+      "repeat": 4,
+      "visits": 20000300,
+      "complete": false
+    },
+    {
+      "ipi": 55,
+      "repeat": 5,
+      "visits": 20000099,
+      "complete": false
+    },
+    {
+      "ipi": 55,
+      "repeat": 6,
+      "visits": 20000530,
+      "complete": false
+    },
+    {
+      "ipi": 55,
+      "repeat": 7,
+      "visits": 20001720,
+      "complete": false
+    },
+    {
+      "ipi": 65,
+      "repeat": 0,
+      "visits": 20000343,
+      "complete": false
+    },
+    {
+      "ipi": 65,
+      "repeat": 1,
+      "visits": 20000315,
+      "complete": false
+    },
+    {
+      "ipi": 65,
+      "repeat": 2,
+      "visits": 20000970,
+      "complete": false
+    },
+    {
+      "ipi": 65,
+      "repeat": 3,
+      "visits": 20000056,
+      "complete": false
+    },
+    {
+      "ipi": 65,
+      "repeat": 4,
+      "visits": 20000497,
+      "complete": false
+    },
+    {
+      "ipi": 65,
+      "repeat": 5,
+      "visits": 20000205,
+      "complete": false
+    },
+    {
+      "ipi": 65,
+      "repeat": 6,
+      "visits": 20000686,
+      "complete": false
+    },
+    {
+      "ipi": 65,
+      "repeat": 7,
+      "visits": 20000069,
+      "complete": false
+    },
+    {
+      "ipi": 75,
+      "repeat": 0,
+      "visits": 20000058,
+      "complete": false
+    },
+    {
+      "ipi": 75,
+      "repeat": 1,
+      "visits": 20001079,
+      "complete": false
+    },
+    {
+      "ipi": 75,
+      "repeat": 2,
+      "visits": 20000028,
+      "complete": false
+    },
+    {
+      "ipi": 75,
+      "repeat": 3,
+      "visits": 20000154,
+      "complete": false
+    },
+    {
+      "ipi": 75,
+      "repeat": 4,
+      "visits": 20001174,
+      "complete": false
+    },
+    {
+      "ipi": 75,
+      "repeat": 5,
+      "visits": 20000628,
+      "complete": false
+    },
+    {
+      "ipi": 75,
+      "repeat": 6,
+      "visits": 20000046,
+      "complete": false
+    },
+    {
+      "ipi": 75,
+      "repeat": 7,
+      "visits": 20000563,
+      "complete": false
+    },
+    {
+      "ipi": 85,
+      "repeat": 0,
+      "visits": 20000050,
+      "complete": false
+    },
+    {
+      "ipi": 85,
+      "repeat": 1,
+      "visits": 20000630,
+      "complete": false
+    },
+    {
+      "ipi": 85,
+      "repeat": 2,
+      "visits": 20001556,
+      "complete": false
+    },
+    {
+      "ipi": 85,
+      "repeat": 3,
+      "visits": 20001666,
+      "complete": false
+    },
+    {
+      "ipi": 85,
+      "repeat": 4,
+      "visits": 20000526,
+      "complete": false
+    },
+    {
+      "ipi": 85,
+      "repeat": 5,
+      "visits": 20000095,
+      "complete": false
+    },
+    {
+      "ipi": 85,
+      "repeat": 6,
+      "visits": 20000462,
+      "complete": false
+    },
+    {
+      "ipi": 85,
+      "repeat": 7,
+      "visits": 20001024,
+      "complete": false
+    },
+    {
+      "ipi": 95,
+      "repeat": 0,
+      "visits": 20000256,
+      "complete": false
+    },
+    {
+      "ipi": 95,
+      "repeat": 1,
+      "visits": 20000579,
+      "complete": false
+    },
+    {
+      "ipi": 95,
+      "repeat": 2,
+      "visits": 20000064,
+      "complete": false
+    },
+    {
+      "ipi": 95,
+      "repeat": 3,
+      "visits": 20000148,
+      "complete": false
+    },
+    {
+      "ipi": 95,
+      "repeat": 4,
+      "visits": 20000104,
+      "complete": false
+    },
+    {
+      "ipi": 95,
+      "repeat": 5,
+      "visits": 20000652,
+      "complete": false
+    },
+    {
+      "ipi": 95,
+      "repeat": 6,
+      "visits": 20000672,
+      "complete": false
+    },
+    {
+      "ipi": 95,
+      "repeat": 7,
+      "visits": 20000002,
+      "complete": false
+    }
+  ]
+}
