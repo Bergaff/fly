@@ -1,0 +1,15 @@
+{
+  "name": "fly-discord-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env --import tsx bot.mjs",
+    "register": "node --env-file-if-exists=.env --import tsx register.mjs",
+    "test": "node --import tsx --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "discord.js": "^14.25.1",
+    "tsx": "^4.21.0"
+  }
+}

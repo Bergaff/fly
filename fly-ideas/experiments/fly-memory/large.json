@@ -1,0 +1,46 @@
+{
+  "torch": "2.8.0+cpu",
+  "smoke": true,
+  "steps": 8,
+  "batch": 8,
+  "context": 64,
+  "learning_rate": 0.0003,
+  "runs": [
+    {
+      "kind": "fly",
+      "seed": 17,
+      "params": 26113924,
+      "steps": 8,
+      "train_s": 39.05829237199987,
+      "signature": "89342ff02155a79e7283d3b8ea9691e293411e80bd36c6d1f4938a854b1d4c42",
+      "checkpoint_verified": true
+    },
+    {
+      "kind": "shuffle",
+      "seed": 17,
+      "params": 26113924,
+      "steps": 8,
+      "train_s": 31.918529950999755,
+      "signature": "89342ff02155a79e7283d3b8ea9691e293411e80bd36c6d1f4938a854b1d4c42",
+      "checkpoint_verified": true
+    },
+    {
+      "kind": "gru",
+      "seed": 17,
+      "params": 25841345,
+      "steps": 8,
+      "train_s": 30.94821590899994,
+      "signature": "89342ff02155a79e7283d3b8ea9691e293411e80bd36c6d1f4938a854b1d4c42",
+      "checkpoint_verified": true
+    },
+    {
+      "kind": "transformer",
+      "seed": 17,
+      "params": 26084465,
+      "steps": 8,
+      "train_s": 7.863578099000165,
+      "signature": "89342ff02155a79e7283d3b8ea9691e293411e80bd36c6d1f4938a854b1d4c42",
+      "checkpoint_verified": true
+    }
+  ]
+}

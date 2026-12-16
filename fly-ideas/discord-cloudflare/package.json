@@ -1,0 +1,17 @@
+{
+  "name": "fly-discord-cloudflare",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run check && node --import tsx --test test/*.test.mjs",
+    "check": "wrangler deploy --dry-run --outdir .wrangler-build",
+    "deploy": "wrangler deploy",
+    "register": "node --env-file-if-exists=.env register.mjs"
+  },
+  "devDependencies": {
+    "miniflare": "^5.20261207.0",
+    "tsx": "^4.21.0",
+    "wrangler": "^4.70.0"
+  }
+}

@@ -1,0 +1,1145 @@
+{
+  "local": {
+    "prediction": [
+      0.17058493935208935,
+      0.3166349627922563,
+      0.48176195631688495,
+      0.5566752357962322,
+      0.6121614687607796,
+      0.6627550961257846,
+      0.7689911848527072,
+      0.8664580802123256,
+      0.9184487670827727,
+      0.9081301383776428
+    ],
+    "mae": 0.12750626880121801,
+    "by_fly": [
+      0.1763413526902088,
+      0.1353413526902088,
+      0.1507213526902088,
+      0.08322262374257483,
+      0.0919046621928887
+    ],
+    "train": 0.19384612206620794,
+    "wins": 1,
+    "advances": false
+  },
+  "full": {
+    "config": {
+      "index": 1138,
+      "scale": 0.2954629821432407
+    },
+    "rows": [
+      {
+        "ipi": 15,
+        "repeat": 0,
+        "visits": 3198789,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 15,
+        "repeat": 1,
+        "visits": 1951554,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 15,
+        "repeat": 2,
+        "visits": 2196149,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 15,
+        "repeat": 3,
+        "visits": 2515613,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 15,
+        "repeat": 4,
+        "visits": 1316360,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 0
+      },
+      {
+        "ipi": 15,
+        "repeat": 5,
+        "visits": 1426433,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 0
+      },
+      {
+        "ipi": 15,
+        "repeat": 6,
+        "visits": 1610612,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 15,
+        "repeat": 7,
+        "visits": 2148172,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 20,
+        "repeat": 0,
+        "visits": 2003540,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 20,
+        "repeat": 1,
+        "visits": 1863557,
+        "complete": true,
+        "peak": 2.0,
+        "vPN1": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 20,
+        "repeat": 2,
+        "visits": 1964272,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 20,
+        "repeat": 3,
+        "visits": 2320394,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 20,
+        "repeat": 4,
+        "visits": 2614447,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 20,
+        "repeat": 5,
+        "visits": 1667634,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 20,
+        "repeat": 6,
+        "visits": 4010296,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 4
+      },
+      {
+        "ipi": 20,
+        "repeat": 7,
+        "visits": 1648634,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 25,
+        "repeat": 0,
+        "visits": 3168426,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 25,
+        "repeat": 1,
+        "visits": 3147113,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 25,
+        "repeat": 2,
+        "visits": 2992098,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 25,
+        "repeat": 3,
+        "visits": 4403519,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 25,
+        "repeat": 4,
+        "visits": 20001350,
+        "complete": false
+      },
+      {
+        "ipi": 25,
+        "repeat": 5,
+        "visits": 4156274,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 25,
+        "repeat": 6,
+        "visits": 3440862,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 25,
+        "repeat": 7,
+        "visits": 5105034,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 2
+      },
+      {
+        "ipi": 35,
+        "repeat": 0,
+        "visits": 6867417,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 35,
+        "repeat": 1,
+        "visits": 5945823,
+        "complete": true,
+        "peak": 2.0,
+        "vPN1": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 2
+      },
+      {
+        "ipi": 35,
+        "repeat": 2,
+        "visits": 20000063,
+        "complete": false
+      },
+      {
+        "ipi": 35,
+        "repeat": 3,
+        "visits": 7616327,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 2
+      },
+      {
+        "ipi": 35,
+        "repeat": 4,
+        "visits": 20000429,
+        "complete": false
+      },
+      {
+        "ipi": 35,
+        "repeat": 5,
+        "visits": 20000870,
+        "complete": false
+      },
+      {
+        "ipi": 35,
+        "repeat": 6,
+        "visits": 15618172,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 3
+      },
+      {
+        "ipi": 35,
+        "repeat": 7,
+        "visits": 20000088,
+        "complete": false
+      },
+      {
+        "ipi": 45,
+        "repeat": 0,
+        "visits": 7484912,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 2
+      },
+      {
+        "ipi": 45,
+        "repeat": 1,
+        "visits": 20000706,
+        "complete": false
+      },
+      {
+        "ipi": 45,
+        "repeat": 2,
+        "visits": 10255844,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 2
+      },
+      {
+        "ipi": 45,
+        "repeat": 3,
+        "visits": 12376074,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 2
+      },
+      {
+        "ipi": 45,
+        "repeat": 4,
+        "visits": 14788246,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 45,
+        "repeat": 5,
+        "visits": 8430157,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 45,
+        "repeat": 6,
+        "visits": 11079349,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 45,
+        "repeat": 7,
+        "visits": 10921266,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 55,
+        "repeat": 0,
+        "visits": 14098190,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 2
+      },
+      {
+        "ipi": 55,
+        "repeat": 1,
+        "visits": 20000148,
+        "complete": false
+      },
+      {
+        "ipi": 55,
+        "repeat": 2,
+        "visits": 13121522,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 55,
+        "repeat": 3,
+        "visits": 20000994,
+        "complete": false
+      },
+      {
+        "ipi": 55,
+        "repeat": 4,
+        "visits": 20000082,
+        "complete": false
+      },
+      {
+        "ipi": 55,
+        "repeat": 5,
+        "visits": 12801887,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 2
+      },
+      {
+        "ipi": 55,
+        "repeat": 6,
+        "visits": 17606564,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 5
+      },
+      {
+        "ipi": 55,
+        "repeat": 7,
+        "visits": 17352088,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 1
+      },
+      {
+        "ipi": 65,
+        "repeat": 0,
+        "visits": 20000095,
+        "complete": false
+      },
+      {
+        "ipi": 65,
+        "repeat": 1,
+        "visits": 20000293,
+        "complete": false
+      },
+      {
+        "ipi": 65,
+        "repeat": 2,
+        "visits": 20000599,
+        "complete": false
+      },
+      {
+        "ipi": 65,
+        "repeat": 3,
+        "visits": 20001248,
+        "complete": false
+      },
+      {
+        "ipi": 65,
+        "repeat": 4,
+        "visits": 17662283,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 0
+      },
+      {
+        "ipi": 65,
+        "repeat": 5,
+        "visits": 18580020,
+        "complete": true,
+        "peak": 1.0,
+        "vPN1": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 2
+      },
+      {
+        "ipi": 65,
+        "repeat": 6,
+        "visits": 18446182,
+        "complete": true,
+        "peak": 0.0,
+        "vPN1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pC2l": 3
+      },
+      {
+        "ipi": 65,
+        "repeat": 7,
+        "visits": 20000139,
+        "complete": false
+      },
+      {
+        "ipi": 75,
+        "repeat": 0,
+        "visits": 20000550,
+        "complete": false
+      },
+      {
+        "ipi": 75,
+        "repeat": 1,
+        "visits": 20000361,
+        "complete": false
+      },
+      {
+        "ipi": 75,
+        "repeat": 2,
+        "visits": 20000844,
+        "complete": false
+      },
+      {
+        "ipi": 75,
+        "repeat": 3,
+        "visits": 20000010,
+        "complete": false
+      },
+      {
+        "ipi": 75,
+        "repeat": 4,
+        "visits": 20005820,
+        "complete": false
+      },
+      {
+        "ipi": 75,
+        "repeat": 5,
+        "visits": 20000325,
+        "complete": false
+      },
+      {
+        "ipi": 75,
+        "repeat": 6,
+        "visits": 20002994,
+        "complete": false
+      },
+      {
+        "ipi": 75,
+        "repeat": 7,
+        "visits": 20000297,
+        "complete": false
+      },
+      {
+        "ipi": 85,
+        "repeat": 0,
+        "visits": 20000287,
+        "complete": false
+      },
+      {
+        "ipi": 85,
+        "repeat": 1,
+        "visits": 20000015,
+        "complete": false
+      },
+      {
+        "ipi": 85,
+        "repeat": 2,
+        "visits": 20000376,
+        "complete": false
+      },
+      {
+        "ipi": 85,
+        "repeat": 3,
+        "visits": 20000535,
+        "complete": false
+      },
+      {
+        "ipi": 85,
+        "repeat": 4,
+        "visits": 20000303,
+        "complete": false
+      },
+      {
+        "ipi": 85,
+        "repeat": 5,
+        "visits": 20001787,
+        "complete": false
+      },
+      {
+        "ipi": 85,
+        "repeat": 6,
+        "visits": 20000120,
+        "complete": false
+      },
+      {
+        "ipi": 85,
+        "repeat": 7,
+        "visits": 20000019,
+        "complete": false
+      },
+      {
+        "ipi": 95,
+        "repeat": 0,
+        "visits": 20001519,
+        "complete": false
+      },
+      {
+        "ipi": 95,
+        "repeat": 1,
+        "visits": 20000357,
+        "complete": false
+      },
+      {
+        "ipi": 95,
+        "repeat": 2,
+        "visits": 20000426,
+        "complete": false
+      },
+      {
+        "ipi": 95,
+        "repeat": 3,
+        "visits": 20000026,
+        "complete": false
+      },
+      {
+        "ipi": 95,
+        "repeat": 4,
+        "visits": 20002541,
+        "complete": false
+      },
+      {
+        "ipi": 95,
+        "repeat": 5,
+        "visits": 20004831,
+        "complete": false
+      },
+      {
+        "ipi": 95,
+        "repeat": 6,
+        "visits": 20002762,
+        "complete": false
+      },
+      {
+        "ipi": 95,
+        "repeat": 7,
+        "visits": 20000648,
+        "complete": false
+      }
+    ]
+  }
+}

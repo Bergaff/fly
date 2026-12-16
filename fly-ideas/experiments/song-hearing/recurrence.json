@@ -1,0 +1,629 @@
+{
+  "eligible": 164553,
+  "complete": 90,
+  "dPR1": [
+    38,
+    0
+  ],
+  "matched": [
+    {
+      "repeat": 69,
+      "hits": [
+        {
+          "id": 22356,
+          "type": "dMS9",
+          "spikes": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            2,
+            24,
+            0
+          ]
+        },
+        {
+          "id": 800859,
+          "type": "IN06B017",
+          "spikes": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            4,
+            0
+          ]
+        },
+        {
+          "id": 800892,
+          "type": "IN06B013",
+          "spikes": [
+            3,
+            1,
+            2,
+            1,
+            2,
+            2,
+            5,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "id": 513054,
+      "type": "PS164",
+      "strict": 11,
+      "extended": 5
+    },
+    {
+      "id": 14951,
+      "type": "PS164",
+      "strict": 11,
+      "extended": 5
+    },
+    {
+      "id": 803013,
+      "type": "DLMn c-f",
+      "strict": 10,
+      "extended": 3
+    },
+    {
+      "id": 800743,
+      "type": "ps1 MN",
+      "strict": 10,
+      "extended": 4
+    },
+    {
+      "id": 27975,
+      "type": "GNG005",
+      "strict": 9,
+      "extended": 3
+    },
+    {
+      "id": 800928,
+      "type": "ps1 MN",
+      "strict": 8,
+      "extended": 3
+    },
+    {
+      "id": 802544,
+      "type": "DLMn c-f",
+      "strict": 8,
+      "extended": 3
+    },
+    {
+      "id": 801974,
+      "type": "IN03B005",
+      "strict": 8,
+      "extended": 3
+    },
+    {
+      "id": 800890,
+      "type": "DLMn c-f",
+      "strict": 8,
+      "extended": 2
+    },
+    {
+      "id": 800718,
+      "type": "DLMn c-f",
+      "strict": 8,
+      "extended": 4
+    },
+    {
+      "id": 801998,
+      "type": "DLMn c-f",
+      "strict": 7,
+      "extended": 4
+    },
+    {
+      "id": 801292,
+      "type": "b3 MN",
+      "strict": 7,
+      "extended": 2
+    },
+    {
+      "id": 1050014552,
+      "type": "DLMn c-f",
+      "strict": 7,
+      "extended": 4
+    },
+    {
+      "id": 805137,
+      "type": "hi1 MN",
+      "strict": 7,
+      "extended": 2
+    },
+    {
+      "id": 801970,
+      "type": "DLMn a, b",
+      "strict": 7,
+      "extended": 4
+    },
+    {
+      "id": 801895,
+      "type": "DLMn c-f",
+      "strict": 7,
+      "extended": 4
+    },
+    {
+      "id": 800892,
+      "type": "IN06B013",
+      "strict": 7,
+      "extended": 4
+    },
+    {
+      "id": 39446,
+      "type": "PS164",
+      "strict": 7,
+      "extended": 3
+    },
+    {
+      "id": 801295,
+      "type": "DLMn a, b",
+      "strict": 7,
+      "extended": 4
+    },
+    {
+      "id": 801350,
+      "type": "b2 MN",
+      "strict": 7,
+      "extended": 7
+    },
+    {
+      "id": 800949,
+      "type": "IN06B013",
+      "strict": 6,
+      "extended": 3
+    },
+    {
+      "id": 800906,
+      "type": "hg4 MN",
+      "strict": 6,
+      "extended": 5
+    },
+    {
+      "id": 804132,
+      "type": "IN06A003",
+      "strict": 6,
+      "extended": 1
+    },
+    {
+      "id": 803048,
+      "type": "DLMn c-f",
+      "strict": 6,
+      "extended": 2
+    },
+    {
+      "id": 801137,
+      "type": "b2 MN",
+      "strict": 6,
+      "extended": 4
+    },
+    {
+      "id": 802399,
+      "type": "IN03B008",
+      "strict": 6,
+      "extended": 4
+    },
+    {
+      "id": 802039,
+      "type": "IN03B024",
+      "strict": 5,
+      "extended": 1
+    },
+    {
+      "id": 801848,
+      "type": "IN03B024",
+      "strict": 5,
+      "extended": 1
+    },
+    {
+      "id": 903852,
+      "type": "hg3 MN",
+      "strict": 5,
+      "extended": 1
+    },
+    {
+      "id": 906378,
+      "type": "vMS12_c",
+      "strict": 5,
+      "extended": 3
+    },
+    {
+      "id": 904043,
+      "type": "IN11B024_c",
+      "strict": 5,
+      "extended": 3
+    },
+    {
+      "id": 800397,
+      "type": "IN11B004",
+      "strict": 5,
+      "extended": 2
+    },
+    {
+      "id": 11377,
+      "type": "GNG299",
+      "strict": 5,
+      "extended": 2
+    },
+    {
+      "id": 800496,
+      "type": "IN11B004",
+      "strict": 5,
+      "extended": 2
+    },
+    {
+      "id": 529811,
+      "type": "AVLP476",
+      "strict": 5,
+      "extended": 2
+    },
+    {
+      "id": 800145,
+      "type": "IN11A001",
+      "strict": 4,
+      "extended": 2
+    },
+    {
+      "id": 800847,
+      "type": "hg4 MN",
+      "strict": 4,
+      "extended": 3
+    },
+    {
+      "id": 117817,
+      "type": "AN08B047",
+      "strict": 4,
+      "extended": 1
+    },
+    {
+      "id": 800178,
+      "type": "IN11A001",
+      "strict": 4,
+      "extended": 2
+    },
+    {
+      "id": 906635,
+      "type": "IN11B024_c",
+      "strict": 4,
+      "extended": 1
+    },
+    {
+      "id": 805632,
+      "type": "dMS2",
+      "strict": 4,
+      "extended": 2
+    },
+    {
+      "id": 806623,
+      "type": "dMS2",
+      "strict": 4,
+      "extended": 3
+    },
+    {
+      "id": 804840,
+      "type": "vMS12_c",
+      "strict": 4,
+      "extended": 2
+    },
+    {
+      "id": 805335,
+      "type": "vMS12_c",
+      "strict": 4,
+      "extended": 2
+    },
+    {
+      "id": 801100,
+      "type": "dMS2",
+      "strict": 4,
+      "extended": 2
+    },
+    {
+      "id": 126727,
+      "type": "AN08B047",
+      "strict": 4,
+      "extended": 1
+    },
+    {
+      "id": 21929,
+      "type": "AN12B005",
+      "strict": 4,
+      "extended": 3
+    },
+    {
+      "id": 22356,
+      "type": "dMS9",
+      "strict": 4,
+      "extended": 2
+    },
+    {
+      "id": 801021,
+      "type": "hg3 MN",
+      "strict": 4,
+      "extended": 3
+    },
+    {
+      "id": 801304,
+      "type": "MNad42",
+      "strict": 4,
+      "extended": 4
+    },
+    {
+      "id": 935000,
+      "type": "dMS2",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 801994,
+      "type": "vMS12_b",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 802252,
+      "type": "MNad34",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 906717,
+      "type": "vPR9_a",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 903455,
+      "type": "dMS9",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 804003,
+      "type": "vMS12_a",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 804770,
+      "type": "vMS12_a",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 804850,
+      "type": "vMS12_c",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 908951,
+      "type": "AN08B047",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 804327,
+      "type": "vPR9_a",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 804588,
+      "type": "vMS12_a",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 802500,
+      "type": "MNad40",
+      "strict": 3,
+      "extended": 3
+    },
+    {
+      "id": 804154,
+      "type": "vPR9_a",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 903086,
+      "type": "vMS12_a",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 804559,
+      "type": "dMS2",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 804644,
+      "type": "vPR9_a",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 804524,
+      "type": "vMS12_b",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 184114,
+      "type": "AN08B061",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 800606,
+      "type": "MNwm35",
+      "strict": 3,
+      "extended": 2
+    },
+    {
+      "id": 800752,
+      "type": "IN19B008",
+      "strict": 3,
+      "extended": 3
+    },
+    {
+      "id": 167019,
+      "type": "AN08B047",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 800084,
+      "type": "IN19B008",
+      "strict": 3,
+      "extended": 3
+    },
+    {
+      "id": 166368,
+      "type": "AN08B035",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 148994,
+      "type": "AN08B047",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 801310,
+      "type": "b1 MN",
+      "strict": 3,
+      "extended": 2
+    },
+    {
+      "id": 802120,
+      "type": "b3 MN",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 802554,
+      "type": "vMS12_a",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 801899,
+      "type": "MNad42",
+      "strict": 3,
+      "extended": 3
+    },
+    {
+      "id": 801071,
+      "type": "vMS12_a",
+      "strict": 3,
+      "extended": 1
+    },
+    {
+      "id": 907468,
+      "type": "IN11B024_b",
+      "strict": 2,
+      "extended": 2
+    },
+    {
+      "id": 802251,
+      "type": "MNad34",
+      "strict": 2,
+      "extended": 2
+    },
+    {
+      "id": 906520,
+      "type": "MNad40",
+      "strict": 2,
+      "extended": 2
+    },
+    {
+      "id": 800241,
+      "type": "hg1 MN",
+      "strict": 2,
+      "extended": 1
+    },
+    {
+      "id": 800190,
+      "type": "MNwm35",
+      "strict": 2,
+      "extended": 2
+    },
+    {
+      "id": 10898,
+      "type": "AVLP476",
+      "strict": 2,
+      "extended": 2
+    },
+    {
+      "id": 800917,
+      "type": "hg1 MN",
+      "strict": 2,
+      "extended": 0
+    },
+    {
+      "id": 905174,
+      "type": "IN06A117",
+      "strict": 1,
+      "extended": 1
+    },
+    {
+      "id": 902445,
+      "type": "IN18B009",
+      "strict": 1,
+      "extended": 0
+    },
+    {
+      "id": 801140,
+      "type": "IN18B009",
+      "strict": 1,
+      "extended": 1
+    },
+    {
+      "id": 801815,
+      "type": "tpn MN",
+      "strict": 1,
+      "extended": 1
+    },
+    {
+      "id": 802731,
+      "type": "MNhl59",
+      "strict": 1,
+      "extended": 1
+    },
+    {
+      "id": 803683,
+      "type": "IN06A003",
+      "strict": 1,
+      "extended": 0
+    },
+    {
+      "id": 807318,
+      "type": "IN06A117",
+      "strict": 1,
+      "extended": 1
+    },
+    {
+      "id": 800859,
+      "type": "IN06B017",
+      "strict": 1,
+      "extended": 1
+    },
+    {
+      "id": 512002,
+      "type": "AN12B005",
+      "strict": 1,
+      "extended": 1
+    }
+  ]
+}

@@ -1,0 +1,1239 @@
+{
+  "male_sha256": [
+    "2177e246113e4cfbf1e7772ec37c6da1955ff22e8063d0b1f833101f99a9a3b2",
+    "9b3beab17bad5f618be3f2c02d3139a8d07b822565919c013f1e5506d93e604b"
+  ],
+  "male_annotations": 211577,
+  "edge_rows": 25563197,
+  "female_pC2l_labels": {
+    "potentially female-specific": 24,
+    "female-specific": 10,
+    "sexually dimorphic": 4
+  },
+  "group_sizes": {
+    "aPN1": 17,
+    "vPN1": 11,
+    "pC2l": 37,
+    "pC2m": 78,
+    "pIP10": 2,
+    "LC10a": 275
+  },
+  "counts_at_group_weight_cutoffs": {
+    "pC2l": {
+      "1": {
+        "from_aPN1": 5,
+        "from_vPN1": 25,
+        "from_LC10a": 0,
+        "from_pIP10": 10,
+        "to_pIP10": 21,
+        "auditory_in_and_pIP10_out": 13,
+        "auditory_in_and_pIP10_in": 5,
+        "LC10a_in_and_pIP10_out": 0
+      },
+      "5": {
+        "from_aPN1": 1,
+        "from_vPN1": 11,
+        "from_LC10a": 0,
+        "from_pIP10": 4,
+        "to_pIP10": 11,
+        "auditory_in_and_pIP10_out": 3,
+        "auditory_in_and_pIP10_in": 1,
+        "LC10a_in_and_pIP10_out": 0
+      },
+      "10": {
+        "from_aPN1": 1,
+        "from_vPN1": 9,
+        "from_LC10a": 0,
+        "from_pIP10": 2,
+        "to_pIP10": 7,
+        "auditory_in_and_pIP10_out": 0,
+        "auditory_in_and_pIP10_in": 0,
+        "LC10a_in_and_pIP10_out": 0
+      }
+    },
+    "pC2m": {
+      "1": {
+        "from_aPN1": 0,
+        "from_vPN1": 26,
+        "from_LC10a": 7,
+        "from_pIP10": 2,
+        "to_pIP10": 31,
+        "auditory_in_and_pIP10_out": 16,
+        "auditory_in_and_pIP10_in": 0,
+        "LC10a_in_and_pIP10_out": 0
+      },
+      "5": {
+        "from_aPN1": 0,
+        "from_vPN1": 9,
+        "from_LC10a": 7,
+        "from_pIP10": 0,
+        "to_pIP10": 25,
+        "auditory_in_and_pIP10_out": 9,
+        "auditory_in_and_pIP10_in": 0,
+        "LC10a_in_and_pIP10_out": 0
+      },
+      "10": {
+        "from_aPN1": 0,
+        "from_vPN1": 4,
+        "from_LC10a": 6,
+        "from_pIP10": 0,
+        "to_pIP10": 23,
+        "auditory_in_and_pIP10_out": 4,
+        "auditory_in_and_pIP10_in": 0,
+        "LC10a_in_and_pIP10_out": 0
+      }
+    }
+  },
+  "cells": [
+    {
+      "body_id": "11799",
+      "group": "pC2l",
+      "cell_type": "AVLP715m",
+      "from_aPN1": 0,
+      "from_vPN1": 3,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "12922",
+      "group": "pC2l",
+      "cell_type": "AVLP716m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 5,
+      "to_pIP10": 2
+    },
+    {
+      "body_id": "13050",
+      "group": "pC2l",
+      "cell_type": "SIP137m_a",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 8
+    },
+    {
+      "body_id": "13340",
+      "group": "pC2l",
+      "cell_type": "AVLP713m",
+      "from_aPN1": 3,
+      "from_vPN1": 129,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 1
+    },
+    {
+      "body_id": "13723",
+      "group": "pC2l",
+      "cell_type": "AVLP716m",
+      "from_aPN1": 0,
+      "from_vPN1": 4,
+      "from_LC10a": 0,
+      "from_pIP10": 1,
+      "to_pIP10": 3
+    },
+    {
+      "body_id": "14407",
+      "group": "pC2l",
+      "cell_type": "SIP137m_a",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 2
+    },
+    {
+      "body_id": "14782",
+      "group": "pC2l",
+      "cell_type": "SIP137m_b",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "15252",
+      "group": "pC2l",
+      "cell_type": "AVLP735m",
+      "from_aPN1": 3,
+      "from_vPN1": 15,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "15384",
+      "group": "pC2l",
+      "cell_type": "SIP108m",
+      "from_aPN1": 0,
+      "from_vPN1": 75,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 6
+    },
+    {
+      "body_id": "15493",
+      "group": "pC2l",
+      "cell_type": "AVLP715m",
+      "from_aPN1": 0,
+      "from_vPN1": 3,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 2
+    },
+    {
+      "body_id": "15676",
+      "group": "pC2l",
+      "cell_type": "AVLP713m",
+      "from_aPN1": 0,
+      "from_vPN1": 108,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "15724",
+      "group": "pC2l",
+      "cell_type": "PVLP204m",
+      "from_aPN1": 0,
+      "from_vPN1": 4,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 1
+    },
+    {
+      "body_id": "15784",
+      "group": "pC2l",
+      "cell_type": "AVLP567",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "15907",
+      "group": "pC2l",
+      "cell_type": "PVLP204m",
+      "from_aPN1": 0,
+      "from_vPN1": 12,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "16404",
+      "group": "pC2l",
+      "cell_type": "AVLP735m",
+      "from_aPN1": 16,
+      "from_vPN1": 44,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 3
+    },
+    {
+      "body_id": "16744",
+      "group": "pC2l",
+      "cell_type": "AVLP737m",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "16767",
+      "group": "pC2l",
+      "cell_type": "AVLP718m",
+      "from_aPN1": 0,
+      "from_vPN1": 5,
+      "from_LC10a": 0,
+      "from_pIP10": 10,
+      "to_pIP10": 125
+    },
+    {
+      "body_id": "16960",
+      "group": "pC2l",
+      "cell_type": "SIP137m_b",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "17193",
+      "group": "pC2l",
+      "cell_type": "AVLP737m",
+      "from_aPN1": 0,
+      "from_vPN1": 3,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "17279",
+      "group": "pC2l",
+      "cell_type": "AVLP567",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "18034",
+      "group": "pC2l",
+      "cell_type": "PVLP210m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 1,
+      "to_pIP10": 91
+    },
+    {
+      "body_id": "18066",
+      "group": "pC2l",
+      "cell_type": "AVLP718m",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 11,
+      "to_pIP10": 154
+    },
+    {
+      "body_id": "19020",
+      "group": "pC2l",
+      "cell_type": "AVLP718m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 2,
+      "to_pIP10": 143
+    },
+    {
+      "body_id": "19567",
+      "group": "pC2l",
+      "cell_type": "PVLP210m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 3,
+      "to_pIP10": 37
+    },
+    {
+      "body_id": "19984",
+      "group": "pC2l",
+      "cell_type": "AVLP567",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "20296",
+      "group": "pC2l",
+      "cell_type": "SIP109m",
+      "from_aPN1": 0,
+      "from_vPN1": 7,
+      "from_LC10a": 0,
+      "from_pIP10": 1,
+      "to_pIP10": 4
+    },
+    {
+      "body_id": "23752",
+      "group": "pC2l",
+      "cell_type": "AVLP738m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "23794",
+      "group": "pC2l",
+      "cell_type": "AVLP738m",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "23978",
+      "group": "pC2l",
+      "cell_type": "PVLP209m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 5
+    },
+    {
+      "body_id": "24995",
+      "group": "pC2l",
+      "cell_type": "AVLP736m",
+      "from_aPN1": 1,
+      "from_vPN1": 13,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 6
+    },
+    {
+      "body_id": "28690",
+      "group": "pC2l",
+      "cell_type": "AVLP736m",
+      "from_aPN1": 1,
+      "from_vPN1": 27,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 4
+    },
+    {
+      "body_id": "31321",
+      "group": "pC2l",
+      "cell_type": "PVLP209m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 1,
+      "to_pIP10": 4
+    },
+    {
+      "body_id": "74500",
+      "group": "pC2l",
+      "cell_type": "PVLP204m",
+      "from_aPN1": 0,
+      "from_vPN1": 3,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "513029",
+      "group": "pC2l",
+      "cell_type": "PVLP204m",
+      "from_aPN1": 0,
+      "from_vPN1": 16,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "513415",
+      "group": "pC2l",
+      "cell_type": "PVLP210m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 29
+    },
+    {
+      "body_id": "514881",
+      "group": "pC2l",
+      "cell_type": "AVLP567",
+      "from_aPN1": 0,
+      "from_vPN1": 2,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "523648",
+      "group": "pC2l",
+      "cell_type": "AVLP718m",
+      "from_aPN1": 0,
+      "from_vPN1": 2,
+      "from_LC10a": 0,
+      "from_pIP10": 6,
+      "to_pIP10": 183
+    },
+    {
+      "body_id": "12437",
+      "group": "pC2m",
+      "cell_type": "LAL303m",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "13420",
+      "group": "pC2m",
+      "cell_type": "AVLP702m",
+      "from_aPN1": 0,
+      "from_vPN1": 18,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 26
+    },
+    {
+      "body_id": "13713",
+      "group": "pC2m",
+      "cell_type": "AVLP702m",
+      "from_aPN1": 0,
+      "from_vPN1": 4,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 44
+    },
+    {
+      "body_id": "14072",
+      "group": "pC2m",
+      "cell_type": "VES204m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 59
+    },
+    {
+      "body_id": "14435",
+      "group": "pC2m",
+      "cell_type": "LAL144",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "14439",
+      "group": "pC2m",
+      "cell_type": "AVLP705m",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "15557",
+      "group": "pC2m",
+      "cell_type": "AVLP705m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "15694",
+      "group": "pC2m",
+      "cell_type": "VES203m",
+      "from_aPN1": 0,
+      "from_vPN1": 9,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 27
+    },
+    {
+      "body_id": "16449",
+      "group": "pC2m",
+      "cell_type": "AVLP705m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "16496",
+      "group": "pC2m",
+      "cell_type": "SIP135m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "16710",
+      "group": "pC2m",
+      "cell_type": "VES203m",
+      "from_aPN1": 0,
+      "from_vPN1": 12,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 18
+    },
+    {
+      "body_id": "17069",
+      "group": "pC2m",
+      "cell_type": "AVLP702m",
+      "from_aPN1": 0,
+      "from_vPN1": 6,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 31
+    },
+    {
+      "body_id": "17288",
+      "group": "pC2m",
+      "cell_type": "PVLP200m_b",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 1
+    },
+    {
+      "body_id": "17441",
+      "group": "pC2m",
+      "cell_type": "VES203m",
+      "from_aPN1": 0,
+      "from_vPN1": 17,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 12
+    },
+    {
+      "body_id": "17685",
+      "group": "pC2m",
+      "cell_type": "LAL300m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "17690",
+      "group": "pC2m",
+      "cell_type": "AVLP705m",
+      "from_aPN1": 0,
+      "from_vPN1": 2,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "17736",
+      "group": "pC2m",
+      "cell_type": "PVLP200m_a",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "17770",
+      "group": "pC2m",
+      "cell_type": "AVLP705m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "18005",
+      "group": "pC2m",
+      "cell_type": "VES203m",
+      "from_aPN1": 0,
+      "from_vPN1": 12,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 16
+    },
+    {
+      "body_id": "18378",
+      "group": "pC2m",
+      "cell_type": "PVLP200m_b",
+      "from_aPN1": 0,
+      "from_vPN1": 4,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "18382",
+      "group": "pC2m",
+      "cell_type": "VES203m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 52
+    },
+    {
+      "body_id": "18745",
+      "group": "pC2m",
+      "cell_type": "LAL300m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 218,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "18802",
+      "group": "pC2m",
+      "cell_type": "PVLP202m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 32
+    },
+    {
+      "body_id": "18817",
+      "group": "pC2m",
+      "cell_type": "LAL301m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 68,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "19112",
+      "group": "pC2m",
+      "cell_type": "LAL303m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "19163",
+      "group": "pC2m",
+      "cell_type": "LAL302m",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 7
+    },
+    {
+      "body_id": "19283",
+      "group": "pC2m",
+      "cell_type": "LAL300m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 52,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "19309",
+      "group": "pC2m",
+      "cell_type": "LAL302m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "19445",
+      "group": "pC2m",
+      "cell_type": "LAL302m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 2
+    },
+    {
+      "body_id": "19816",
+      "group": "pC2m",
+      "cell_type": "LAL302m",
+      "from_aPN1": 0,
+      "from_vPN1": 2,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 6
+    },
+    {
+      "body_id": "19838",
+      "group": "pC2m",
+      "cell_type": "VES204m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 2,
+      "to_pIP10": 18
+    },
+    {
+      "body_id": "20199",
+      "group": "pC2m",
+      "cell_type": "LAL302m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "20251",
+      "group": "pC2m",
+      "cell_type": "PVLP200m_a",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "20360",
+      "group": "pC2m",
+      "cell_type": "PVLP202m",
+      "from_aPN1": 0,
+      "from_vPN1": 2,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 22
+    },
+    {
+      "body_id": "20365",
+      "group": "pC2m",
+      "cell_type": "AVLP705m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "20461",
+      "group": "pC2m",
+      "cell_type": "AVLP705m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "20755",
+      "group": "pC2m",
+      "cell_type": "LAL300m",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 151,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "20757",
+      "group": "pC2m",
+      "cell_type": "VES203m",
+      "from_aPN1": 0,
+      "from_vPN1": 5,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 64
+    },
+    {
+      "body_id": "20798",
+      "group": "pC2m",
+      "cell_type": "LAL302m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "20814",
+      "group": "pC2m",
+      "cell_type": "PVLP202m",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 39
+    },
+    {
+      "body_id": "21090",
+      "group": "pC2m",
+      "cell_type": "AVLP705m",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "21237",
+      "group": "pC2m",
+      "cell_type": "PVLP202m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 35
+    },
+    {
+      "body_id": "21605",
+      "group": "pC2m",
+      "cell_type": "VES204m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 64
+    },
+    {
+      "body_id": "21688",
+      "group": "pC2m",
+      "cell_type": "LAL144",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "21711",
+      "group": "pC2m",
+      "cell_type": "AVLP705m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "21739",
+      "group": "pC2m",
+      "cell_type": "AVLP752m",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "22126",
+      "group": "pC2m",
+      "cell_type": "LAL301m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 32,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "22219",
+      "group": "pC2m",
+      "cell_type": "SIP135m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "22421",
+      "group": "pC2m",
+      "cell_type": "AVLP752m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "22524",
+      "group": "pC2m",
+      "cell_type": "LAL302m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 1
+    },
+    {
+      "body_id": "23028",
+      "group": "pC2m",
+      "cell_type": "SIP135m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 3
+    },
+    {
+      "body_id": "23212",
+      "group": "pC2m",
+      "cell_type": "LAL144",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "23479",
+      "group": "pC2m",
+      "cell_type": "LAL303m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "23898",
+      "group": "pC2m",
+      "cell_type": "PVLP202m",
+      "from_aPN1": 0,
+      "from_vPN1": 8,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 38
+    },
+    {
+      "body_id": "24000",
+      "group": "pC2m",
+      "cell_type": "PVLP202m",
+      "from_aPN1": 0,
+      "from_vPN1": 8,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 42
+    },
+    {
+      "body_id": "25552",
+      "group": "pC2m",
+      "cell_type": "LAL144",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "25734",
+      "group": "pC2m",
+      "cell_type": "SIP135m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 2
+    },
+    {
+      "body_id": "26003",
+      "group": "pC2m",
+      "cell_type": "SIP135m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "26255",
+      "group": "pC2m",
+      "cell_type": "VES204m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 1,
+      "to_pIP10": 44
+    },
+    {
+      "body_id": "26539",
+      "group": "pC2m",
+      "cell_type": "SIP135m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "27372",
+      "group": "pC2m",
+      "cell_type": "LAL303m",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "27522",
+      "group": "pC2m",
+      "cell_type": "LAL303m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "27893",
+      "group": "pC2m",
+      "cell_type": "LAL144",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "28784",
+      "group": "pC2m",
+      "cell_type": "SIP135m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "28891",
+      "group": "pC2m",
+      "cell_type": "AVLP752m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 5,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "30327",
+      "group": "pC2m",
+      "cell_type": "AVLP752m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "30448",
+      "group": "pC2m",
+      "cell_type": "SIP135m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "56646",
+      "group": "pC2m",
+      "cell_type": "AVLP752m",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "62207",
+      "group": "pC2m",
+      "cell_type": "LAL144",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "79407",
+      "group": "pC2m",
+      "cell_type": "LAL302m",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 11
+    },
+    {
+      "body_id": "89545",
+      "group": "pC2m",
+      "cell_type": "LAL301m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 131,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "511872",
+      "group": "pC2m",
+      "cell_type": "AVLP752m",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "512072",
+      "group": "pC2m",
+      "cell_type": "SIP135m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "512520",
+      "group": "pC2m",
+      "cell_type": "LAL301m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 1
+    },
+    {
+      "body_id": "515445",
+      "group": "pC2m",
+      "cell_type": "VES204m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 15
+    },
+    {
+      "body_id": "530120",
+      "group": "pC2m",
+      "cell_type": "SIP135m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 0
+    },
+    {
+      "body_id": "534654",
+      "group": "pC2m",
+      "cell_type": "VES204m",
+      "from_aPN1": 0,
+      "from_vPN1": 0,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 17
+    },
+    {
+      "body_id": "563481",
+      "group": "pC2m",
+      "cell_type": "AVLP702m",
+      "from_aPN1": 0,
+      "from_vPN1": 1,
+      "from_LC10a": 0,
+      "from_pIP10": 0,
+      "to_pIP10": 24
+    }
+  ]
+}
