@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>Fly · Проверка источников</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#50686b;--green:#006554;--rule:#b6c8c0;--paper:#f6f7f1;--rust:#a74620;--tint:#e4ede6}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:auto}
+header,footer,.line,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.apart{justify-content:space-between}
+header,footer{padding:16px 0;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);border-bottom:0;font-size:13px;margin-top:24px}
+.tag,small,.count,.num{font:13px/1.5 'Courier New',monospace;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.tag{color:var(--green);font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(29px,4vw,47px);font-weight:550;letter-spacing:-.04em;margin:28px 0 10px;line-height:1.13}
+h2{font-size:21px;font-weight:600;margin:0}
+p{margin:6px 0 18px;max-width:85ch;color:var(--muted)}
+section{padding:20px 0;border-top:1px solid var(--rule)}
+input,button,select{font:inherit;color:inherit;border:1px solid #8da49e;border-radius:2px;background:transparent;padding:9px 12px;min-width:0}
+button,select,summary{cursor:pointer;font-size:15px;font-weight:550}
+button:hover{background:#e2ebe5}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c67036;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.primary{background:var(--green);border-color:var(--green);color:var(--paper)}
+.primary:hover{background:#004d41}
+nav{gap:7px;margin:12px 0}
+nav button,.small{padding:6px 11px;font-size:14px}
+nav button[aria-pressed=true]{background:var(--tint);border-color:var(--green);color:var(--green)}
+label{display:block;font-weight:550;margin-bottom:12px}
+input{display:block;width:100%;margin-top:5px;background:#fcfcf8;font-weight:400}
+.note{font-size:14px;color:var(--muted);margin:10px 0;max-width:100%}
+a,summary{color:var(--green)}
+details{padding:10px 0}
+.hint{background:var(--tint);padding:11px 16px;font-size:15px;margin-top:10px;overflow-wrap:anywhere}
+.columns{display:grid;grid-template-columns:41% 1fr;gap:5%;margin-top:18px}
+.columns>div{min-width:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{padding:10px;text-align:right;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+th{font-size:13px;color:var(--muted);font-weight:500;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+#study td:nth-child(2){font-weight:650;background:var(--tint)}
+#study td{white-space:nowrap}
+#demo td:nth-child(2){font-weight:650;color:var(--green)}
+#demo th:first-child{width:37%}
+#log{padding-left:24px;color:var(--muted);max-height:210px;overflow:auto;overflow-wrap:anywhere}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields label{min-width:0;font-size:14px}
+.fields select{display:block;width:100%;margin-top:5px}
+#track{display:flex;align-items:end;gap:8px;height:112px;margin:12px 0}
+#track button{flex:1;display:grid;justify-items:center;align-content:end;padding:0;border:none;font-size:13px;font-weight:400}
+#track i{display:block;background:#9fb9ae;width:100%;margin:3px 0}
+#track [aria-pressed=true] i{background:var(--green)}
+#track [aria-pressed=true]{color:var(--green);font-weight:bold}
+@media(max-width:760px){.columns{display:block}.columns>div+div{margin-top:22px}td,th{padding:7px 5px}#demo{font-size:14px}select{max-width:100%}#study{min-width:780px}}
+</style>
+<main>
+<header><span class="tag">Fly / Память и обучение</span><small>MaleCNS · 128 вариантов ответа</small></header>
+<h1>Когда стоит менять ответ?</h1>
+<p>Три человека могут повторить одну ошибку. Посмотрите, когда память примет поправку и как изменится результат, если знать, кто у кого переписал сообщение.</p>
+<section>
+<div class="line apart"><h2>Одна запись в памяти</h2><button class="small" id="example">Показать пример с перепечатками</button></div>
+<div class="columns">
+<div>
+<label>Что запоминаем<input id="key" value="Место встречи" maxlength="80"></label>
+<div class="fields">
+<label>Исходный ответ<input id="old" value="Вокзал" maxlength="40"></label>
+<label>Второй вариант<input id="alt" value="Парк" maxlength="40"></label>
+<label>Автор сообщения<select id="author"></select></label>
+<label>Происхождение<select id="origin"></select></label>
+</div>
+<div class="line"><button class="primary" id="newVote"></button><button id="oldVote"></button><button id="reset">Сбросить</button></div>
+<div class="note">У автора указано число верных сообщений из 80 прошлых проверок. Повторный голос заменяет предыдущий. Смена текста начинает опыт заново.</div>
+</div>
+<div>
+<table id="demo"><thead><tr><th>Правило</th><th>Ответ сети</th><th>Последнее решение</th></tr></thead><tbody></tbody></table>
+<div id="status" class="hint" role="status"></div>
+<ol id="log"></ol>
+</div>
+</div>
+<details><summary>Как устроена проверка</summary>
+<p>Каждому правилу соответствует отдельная копия сети. Заморозка сохраняет начальные веса. Последнее сообщение принимается сразу. Два автора должны дать одинаковый ответ и составить строгое большинство. При взвешивании требуются два голоса за вариант и перевес по сумме логарифмов шансов не менее ln(4). Последнее правило дополнительно исключает пересказы.</p>
+<p>В примере автор А ошибается, Б и В его цитируют, Г и Д подтверждают исходный ответ. Ссылка на первоисточник указана явно. Метки назначены вручную. Сеть не читает новости и не определяет, кто говорит правду. Это отдельная демонстрация с одной записью без помех от других ключей.</p>
+</details>
+</section>
+<section>
+<h2>Результаты расчёта на 2 048 записях за прогон</h2>
+<p>У половины из 1 024 обсуждаемых записей ответ изменился. Остальные 1 024 записи не получили сообщений. Выберите раунд на диаграмме, чтобы сравнить правила после каждого сообщения.</p>
+<div class="line">
+<select id="scenario" aria-label="Сценарий"><option value="independent">Независимые сообщения</option><option value="copies">Две перепечатки</option><option value="falseCopies">Общая ошибка трёх авторов</option><option value="drift">Смена надёжности авторов</option></select>
+<select id="layout" aria-label="Связи"><option value="real">Связи MaleCNS</option><option value="shuffle">Перемешанные связи</option></select>
+<select id="lang" aria-label="Язык"><option value="all">Оба языка</option><option value="ru">Русский</option><option value="en">Английский</option></select>
+</div>
+<p class="note" id="context"></p>
+<div class="line apart"><strong>Точность по раундам</strong><select id="focusRule" aria-label="Правило на диаграмме"></select></div>
+<div id="track"></div>
+<div class="tag" id="round"></div>
+<div class="scroll"><table id="study"><thead><tr><th>Правило</th><th>Все обсуждаемые</th><th>Без смены</th><th>Изменились</th><th>Потеряны¹</th><th>Устарели²</th><th>Без сообщений</th><th>Словарь³</th><th>Записей в сеть</th></tr></thead><tbody></tbody></table></div>
+<p class="note">¹ Доля потерь среди изначально верных стабильных ответов. ² Доля старых ответов на изменённых ключах. ³ Точность словаря на обсуждаемых записях с тем же отбором сообщений. Число обновлений сети указано суммарно с начала обсуждения.</p>
+<div id="outcome" class="hint"></div>
+<p class="note">Здесь показаны сохранённые результаты. Слова служат ключами для случайных меток. Качество авторов, события и ссылки смоделированы. Биологический граф задаёт часть связей. Правила доверия реализованы отдельно в программе.</p>
+</section>
+<footer><span>Связи ALPN → KC из <a href="https://male-cns.janelia.org/download/">Janelia MaleCNS v1.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span>Локальный опыт · без отправки данных</span></footer>
+</main>
+<script>
+/*LIB*/
+const parts=/*GRAPH*/;
+const report=/*REPORT*/;
+const {Corrected}=makeCorrections(Plastic);
+const $=id=>document.getElementById(id);
+const names=['Заморозка','Последнее сообщение','Два автора','По надёжности','По первоисточникам'];
+const people='АБВГД',past=[60,68,76,68,76];
+const layer=new Layer(topology(parts)),features=new Features(2011,274);
+const cell=(row,v)=>{row.insertCell().textContent=v;};
+let models,answers,code;
+function drawDemo(){
+  const body=$('demo').tBodies[0];
+  body.replaceChildren();
+  for(const [i,{net,action}] of models.entries()){
+    const row=body.insertRow(),id=net.read(code).id;
+    cell(row,names[i]);cell(row,answers[id]??(id<0?'Нет ответа':'Другая метка'));cell(row,action);
+  }
+  $('status').textContent='Сообщений получено '+$('log').children.length+'. '+($('log').children.length?'Сравните ответы пяти сетей.':'Выберите автора и отправьте один из двух ответов.');
+}
+function origins(){
+  $('origin').replaceChildren(new Option('Свой ответ','self'));
+  for(const [i,name] of [...people].entries())if(i!==+$('author').value)$('origin').add(new Option('Копия от '+name,i));
+}
+function resetDemo(){
+  answers=[$('old').value.trim(),$('alt').value.trim()];
+  const ready=!!$('key').value.trim()&&answers.every(Boolean)&&normalize(answers[0])!==normalize(answers[1]);
+  $('newVote').textContent='«'+answers[1]+'»';
+  $('oldVote').textContent='«'+answers[0]+'»';
+  $('newVote').disabled=$('oldVote').disabled=!ready;
+  $('author').value='0';origins();$('log').replaceChildren();
+  if(!ready){
+    $('demo').tBodies[0].replaceChildren();
+    $('status').textContent='Введите ключ и два разных ответа.';
+    return;
+  }
+  code=layer.encode(features.encode(grams($('key').value)));
+  models=trustMethods.map(method=>{
+    const net=new Corrected(128,'suppress');
+    net.write(code,0);
+    return {net,ballot:new Ballot(method,past),action:'Начало'};
+  });
+  drawDemo();
+}
+function sendVote(author,origin,value){
+  for(const m of models){
+    const target=m.ballot.report({author,origin,value});
+    if(target===null)m.action=m.ballot.method==='freeze'?'Заморожено':'Нет решения';
+    else if(m.net.read(code).id===target)m.action='Уже записано';
+    else {m.net.write(code,target,true);m.action='Изменены веса';}
+  }
+  const item=document.createElement('li');
+  item.textContent=people[author]+' → '+answers[value]+(author===origin?' · свой ответ':' · копия от '+people[origin]);
+  $('log').prepend(item);$('log').reversed=true;
+  $('author').value=String((author+1)%5);origins();drawDemo();
+}
+past.forEach((v,i)=>$('author').add(new Option(people[i]+' · '+v+'/80',i)));
+$('author').onchange=origins;
+for(const id of ['key','old','alt'])$(id).oninput=resetDemo;
+['oldVote','newVote'].forEach((id,value)=>$(id).onclick=()=>{
+  const a=+$('author').value;
+  sendVote(a,$('origin').value==='self'?a:+$('origin').value,value);
+});
+$('reset').onclick=resetDemo;
+$('example').onclick=()=>{
+  for(const id of ['key','old','alt'])$(id).value=$(id).defaultValue;
+  resetDemo();
+  for(let i=0;i<5;i++)sendVote(i,i<3?0:i,+(i<3));
+};
+resetDemo();
+const descriptions={
+  independent:'Авторы сообщают свои ответы независимо. Их надёжность остаётся прежней.',
+  copies:'Второй и третий авторы копируют первого по каждому ключу. Четвёртый и пятый отвечают независимо.',
+  falseCopies:'Первый автор всегда ошибается, ещё двое его цитируют. Это искусственная проверка на крайний случай.',
+  drift:'У авторов поменялись местами вероятности успеха. Веса рассчитаны по прежней истории.'
+};
+const fmt=(x,n)=>(100*x/n).toFixed(2).replace('.',',')+'%';
+names.forEach((v,i)=>$('focusRule').add(new Option(v,trustMethods[i])));
+$('focusRule').value='origin';
+let step=5;
+function study(){
+  const sc=$('scenario').value,l=$('layout').value,lang=$('lang').value,focus=$('focusRule').value;
+  const runs=report.runs.filter(r=>lang==='all'||r.lang===lang);
+  $('context').textContent=descriptions[sc];
+  $('round').textContent='Раунд '+step+' из 5 · прогонов '+runs.length+' · обсуждаемых записей '+1024*runs.length;
+  const body=$('study').tBodies[0];
+  body.replaceChildren();
+  for(const [i,m] of trustMethods.entries()){
+    const s=pooled(runs,sc,l,m,step),n=s.n;
+    const row=body.insertRow();
+    for(const v of [names[i],fmt(s.correct,n),fmt(s.stable,n/2),fmt(s.changed,n/2),fmt(s.lost,s.initialGood),
+      fmt(s.stale,n/2),fmt(s.quiet,n),fmt(s.dict,n),s.writes])cell(row,v);
+  }
+  $('track').replaceChildren();
+  for(let j=1;j<=5;j++){
+    const s=pooled(runs,sc,l,focus,j);
+    const b=document.createElement('button'),bar=document.createElement('i');
+    b.setAttribute('aria-pressed',j===step);
+    b.setAttribute('aria-label','Раунд '+j+' · '+fmt(s.correct,s.n));
+    b.onclick=()=>{step=j;study();$('track').children[j-1].focus({preventScroll:true});};
+    bar.style.height=(s.correct/s.n*68)+'px';
+    b.append(fmt(s.correct,s.n),bar,String(j));
+    $('track').append(b);
+  }
+  const s=pooled(runs,sc,l,focus,step);
+  $('outcome').textContent='Правило «'+names[trustMethods.indexOf(focus)]+'». Из '+s.falseN+' верных стабильных записей, которые получили ложное сообщение в первом раунде, к концу выбранного раунда неверных ответов '+s.falseLost+'. Правильных ответов на всех обсуждаемых ключах '+s.correct+' из '+s.n+'.';
+}
+for(const id of ['scenario','layout','lang','focusRule'])$(id).onchange=study;
+study();
+</script>
+</html>
