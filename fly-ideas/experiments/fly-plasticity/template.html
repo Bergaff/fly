@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>Fly · Память в процессе обучения</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#50686b;--green:#006554;--rule:#b6c8c0;--paper:#f6f7f1;--rust:#a74620;--tint:#e4ede6}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:auto}
+header,footer,.line,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.apart{justify-content:space-between}
+header,footer{padding:16px 0;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);border-bottom:0;font-size:13px;margin-top:24px}
+.tag,small,.count,.num{font:13px/1.5 'Courier New',monospace;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.tag{color:var(--green);font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(29px,4vw,47px);font-weight:550;letter-spacing:-.04em;margin:28px 0 10px;line-height:1.13}
+h2{font-size:21px;font-weight:600;margin:0}
+p{margin:6px 0 18px;max-width:85ch;color:var(--muted)}
+section{padding:20px 0;border-top:1px solid var(--rule)}
+input,button,select{font:inherit;color:inherit;border:1px solid #8da49e;border-radius:2px;background:transparent;padding:9px 12px;min-width:0}
+button,select,summary{cursor:pointer;font-size:15px;font-weight:550}
+button:hover{background:#e2ebe5}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c67036;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.primary{background:var(--green);border-color:var(--green);color:var(--paper)}
+.primary:hover{background:#004d41}
+nav{gap:7px;margin:12px 0}
+nav button,.small{padding:6px 11px;font-size:14px}
+nav button[aria-pressed=true]{background:var(--tint);border-color:var(--green);color:var(--green)}
+label{display:block;font-weight:550;margin-bottom:12px}
+input{display:block;width:100%;margin-top:5px;background:#fcfcf8;font-weight:400}
+.note{font-size:14px;color:var(--muted);margin:10px 0;max-width:100%}
+a,summary{color:var(--green)}
+details{padding:10px 0}
+.hint{background:var(--tint);padding:11px 16px;font-size:15px;margin-top:10px;overflow-wrap:anywhere}
+.columns{display:grid;grid-template-columns:41% 1fr;gap:5%;margin-top:18px}
+.columns>div{min-width:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{padding:10px;text-align:right;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+th{font-size:13px;color:var(--muted);font-weight:500;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+#study td:nth-child(5){font-weight:650;background:var(--tint)}
+#study td:last-child{color:var(--rust)}
+#study td{white-space:nowrap}
+#practice{table-layout:fixed}
+#practice td:first-child,#practice th:first-child{width:44%}
+#practice td:nth-child(2){font-weight:600}
+#practice th:nth-child(2){width:29%}
+#practice td:last-child{font-family:monospace}
+#practice tr:last-child{background:var(--tint)}
+td small{display:block;color:var(--muted);font-size:11px}
+#changes{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin:18px 0}
+.track{display:flex;height:12px;background:#d7dfdc;margin:7px 0}
+.track i{height:100%;display:block;background:var(--green)}
+.track b{height:100%;display:block;background:var(--rust)}
+#changes .count{display:block}
+.num{color:var(--muted);display:block}
+#log{font-size:14px;max-height:172px;overflow:auto;padding-left:22px;overflow-wrap:anywhere}
+@media(max-width:740px){.line{gap:6px}header{gap:4px}select,nav button,button{font-size:13px;padding:7px}.tag{font-size:12px}
+.columns,#changes{grid-template-columns:1fr;gap:16px}td,th{padding:7px 5px}table{font-size:14px}#practice th{font-size:12px}
+}
+</style>
+<main>
+<header><span class="tag">FLY &nbsp; / &nbsp; Лаборатория памяти</span><small>MaleCNS v1.0 · Локальное обучение</small></header>
+<h1>Как заменить старое воспоминание?</h1>
+<p>Запишите факт, подтвердите его несколько раз, а затем сообщите, что он изменился. Все сети получают одинаковые события и меняют веса прямо в этом окне. При перезагрузке ваши записи исчезнут.</p>
+<section>
+<div class="line apart"><h2>Проверить на своём примере</h2><button class="small" id="reset">Сбросить опыт</button></div>
+<div class="columns"><div>
+<label>Ключ<input id="key" maxlength="120" value="мой рыжий кот" autocomplete="off"></label>
+<label>Верный ответ<input id="value" maxlength="80" value="Барсик" autocomplete="off"></label>
+<div class="line"><button class="primary" id="write">Записать</button><button id="confirm">Подтвердить</button><button id="edit">Заменить</button></div>
+<div class="line" style="margin-top:10px"><button id="read">Вспомнить</button><button id="noise">+ 256 других записей</button></div>
+<div class="hint" id="state" role="status"></div>
+<p class="note">Запишите «Барсик», дважды подтвердите. Введите «Марсик» и нажмите «Заменить». Добавьте другие записи и проверьте, остался ли новый ответ.</p>
+<details><summary>Как устроена проверка</summary><p class="note">«Записать» добавляет связь. «Подтвердить» сверяет ответ каждой модели с полем выше. Сеть получает один бит обратной связи, правильное предсказание укрепляют только варианты с подкреплением. «Заменить» явно сообщает новый ответ. «Вспомнить» читает без обучения, поле ответа при этом не используется.</p>
+<p class="note">В опыте 128 выходов, 94 заняты служебными метками для других записей. Доступно 34 имени, включая два готовых. Сеть выбирает среди знакомых меток, может ответить и на незнакомый ключ. Отказ означает отсутствие единственного лидера. Словарь хранит полные строки отдельно для сравнения.</p></details>
+</div><div>
+<table id="practice"><thead><tr><th>Правило</th><th>Ответ</th><th>Отрыв лидера</th></tr></thead><tbody id="live"></tbody></table>
+<p class="note">Отрыв показывает разницу между двумя наибольшими средними весами. У разных правил шкалы различаются. Это не вероятность.</p>
+<details><summary>Журнал действий</summary><ol id="log"></ol></details>
+</div></div>
+</section>
+<section>
+<h2>Результаты расчётов</h2>
+<p class="note">Сводка сохранённых прогонов. Ваши записи сверху на неё не влияют. Каждая серия включает три потока на язык и два размера словаря ответов.</p>
+<nav id="series"><button data-set="results">01 · Правила обучения</button><button data-set="followup">02 · Поправки к softmax</button><button data-set="holdout">03 · Новые ключи</button></nav>
+<div class="line">
+<select id="size" aria-label="Число возможных ответов"><option value="128">128 ответов</option><option value="32">32 ответа</option></select>
+<select id="lang" aria-label="Набор"><option value="all">Оба набора</option><option value="ru">Русские описания</option><option value="en">Английские фрагменты</option></select>
+<select id="stage" aria-label="Момент проверки"><option value="main">После первой замены</option><option value="again">После второй замены</option><option value="typo">С опечаткой после первой</option></select>
+</div>
+<p class="note" id="desc"></p>
+<div id="changes"></div>
+<div class="scroll"><table id="study"><thead><tr><th>Метод</th><th>Неизменные</th><th>Заменённые</th><th>Новые</th><th>Среднее трёх</th><th>Старый ответ</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p class="note">Первые три показателя означают долю верных ответов, включая отказы в знаменателе. В среднем каждая из трёх групп весит одинаково. Последний столбец показывает, как часто вместо нового ответа вернулся предыдущий. Чем меньше, тем лучше.</p>
+<details><summary>Обозначения и границы опыта</summary><p class="note">В память записали 1 024 ключа. Для половины провели две проверки с сигналом о верности. Затем за четыре раунда заменили 512 исходных значений и добавили 1 024 новых. При второй замене те же 512 ключей получили третьи значения. Модели видят только текущую операцию. Перемешивание меняет партнёров клеток при сохранении числа связей. Отдельная метка «перемешано» относится к этому графу.</p>
+<p class="note">Softmax обучает выходной слой по ошибке предсказания. Поправки применяются только при явной замене, когда лидер отличается от новой метки. Ослабление уменьшает его активные веса на 0,5. Усиление прибавляет 0,5 верному ответу. Разделённая поправка вычитает 0,25 из одного и добавляет 0,25 другому. Это искусственная схема обучения.</p></details>
+</section>
+<footer><span>Граф <a href="https://male-cns.janelia.org/download/" target="_blank" rel="noopener">Janelia MaleCNS v1.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span><span>ALPN → KC · 64 активные клетки</span></footer>
+</main>
+<script>
+/*LIB*/
+const report=/*REPORT*/;
+const keys=/*KEYS*/;
+const parts=/*GRAPH*/;
+const {Corrected}=makeCorrections(Plastic);
+const $=id=>document.getElementById(id);
+function el(tag,txt='',cls=''){const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e;}
+const labels={write:'Простая запись',reward:'Подкрепление',forget:'Ослабление',both:'Оба механизма',shuffle:'Оба · перемешано',perceptron:'Перцептрон',softmax:'Softmax',dictionary:'Точный словарь',correction:'Softmax + ослабление'};
+const more={plain:'Softmax',boost:'Усиление нового',suppress:'Ослабление старого',split:'Разделённая поправка'};
+const fmt=x=>x.toFixed(2).replace('.',',')+'%';
+let series='holdout';
+function drawSummary() {
+  const size=$('size').value,lang=$('lang').value,stage=$('stage').value;
+  const data=report[[series,size,lang,stage]];
+  for(const b of $('series').children)b.setAttribute('aria-pressed',String(b.dataset.set===series));
+  $('desc').textContent=({results:'Исходная проверка четырёх сочетаний подкрепления и ослабления с контрольными моделями.',
+    followup:'Те же ключи, другие метки и порядок событий. Проверка трёх поправок к softmax.',
+    holdout:'Новые ключи. Проверка выбранного ослабления прежнего ответа без изменения величины поправки.'})[series];
+  $('changes').replaceChildren();$('summary').replaceChildren();
+  const focus=series==='results'?['write','both']:['real_plain','real_suppress'];
+  function name(k){return labels[k]??more[k.split('_')[1]];}
+  for(const k of focus) {
+    const row=data[k],box=el('div'),bar=el('div','','track');
+    const hit=el('i'),stale=el('b');
+    hit.style.width=row[1]+'%';stale.style.width=row[4]+'%';
+    bar.append(hit,stale);
+    box.append(el('strong',name(k)),bar,el('div','Новое '+fmt(row[1])+' · Старое '+fmt(row[4]),'count'));
+    $('changes').append(box);
+  }
+  for(const [k,v] of Object.entries(data)) {
+    const tr=el('tr'),cell=el('td',name(k));
+    if(k.startsWith('shuffle_'))cell.append(el('small','перемешано'));
+    tr.append(cell);
+    for(const n of v.slice(0,5))tr.append(el('td',fmt(n)));
+    $('summary').append(tr);
+  }
+}
+for(const b of $('series').children)b.onclick=()=>{series=b.dataset.set;drawSummary();};
+for(const id of ['size','lang','stage'])$(id).onchange=drawSummary;
+drawSummary();
+const seed=1117,input=new Features(seed,274),layer=new Layer(topology(parts)),mixed=new Layer(topology(parts,seed));
+let names,models,fill,step;
+function encodeKey(key){
+  const vector=input.encode(grams(key));
+  const code=layer.encode(vector),shuffle=mixed.encode(vector);
+  return m=>m==='dictionary'?key:m==='shuffle'?shuffle:code;
+}
+function status(text){
+  $('state').textContent=text;
+  if(step) $('log').prepend(el('li',text));
+}
+function refresh(){
+  const key=normalize($('key').value);
+  $('live').replaceChildren();
+  if(!key)return;
+  const get=encodeKey(key);
+  for(const [m,model] of Object.entries(models)) {
+    const r=model.read(get(m)),row=el('tr');row.dataset.method=m;
+    row.append(el('td',labels[m]),el('td',r.id<0?'Отказ':names[r.id]),
+        el('td',m==='dictionary'?'·':(r.top-r.next).toFixed(3).replace('.',',')));
+    $('live').append(row);
+  }
+}
+function reset() {
+  names=['Барсик','Марсик',...Array.from({length:94},(_,i)=>'метка '+(i+1))];
+  models=Object.fromEntries(rules.map(k=>[k,k==='dictionary'?new Dictionary():new Plastic(k,128)]));
+  models.correction=new Corrected(128,'suppress');
+  fill=0;step=0;
+  $('noise').disabled=false;$('log').replaceChildren();
+  $('key').value='мой рыжий кот';$('value').value='Барсик';
+  status('Память пуста. Нажмите «Записать».');refresh();
+}
+function act(mode) {
+  const key=normalize($('key').value),v=$('value').value.trim();
+  if(!key||(!v&&mode!=='read')){status('Проверьте поля ввода.');return;}
+  const get=encodeKey(key);
+  let id=names.indexOf(v);
+  if(['write','edit'].includes(mode)&&id<0) {
+    if(names.length>=128){status('Достигнут предел ответов.');return;}
+    id=names.push(v)-1;
+  }
+  let rewarded=0;
+  for(const [m,model] of Object.entries(models)) {
+    const code=get(m);
+    if(mode==='confirm'){
+      const pred=model.read(code).id;
+      rewarded+=model.confirm(code,pred,pred>=0&&pred===id);
+    }else if(mode!=='read')model.write(code,id,mode==='edit');
+  }
+  step++;refresh();
+  const title={write:'Запись',edit:'Замена',read:'Чтение',confirm:'Проверка'}[mode];
+  status(step+'. '+title+' «'+key+'»'+(mode==='confirm'?'. Подкреплений у трёх сетей: '+rewarded:mode==='read'?'':' → '+v));
+}
+for(const mode of ['write','edit','confirm','read'])$(mode).onclick=()=>act(mode);
+$('key').oninput=()=>{$('live').replaceChildren();$('state').textContent='Ключ изменён. Нажмите «Вспомнить».';};
+$('noise').onclick=()=>{
+  const end=Math.min(fill+256,keys.length);
+  for(;fill<end;fill++) {
+    const get=encodeKey(keys[fill]);
+    for(const [m,model] of Object.entries(models))model.write(get(m),2+(fill%94));
+  }
+  $('noise').disabled=fill>=keys.length;step++;refresh();
+  status(step+'. Всего добавлено других записей: '+fill+'.');
+};
+$('reset').onclick=()=>{if(!step||confirm('Стереть все записи в этом окне?'))reset();};
+reset();
+</script>
+</html>
