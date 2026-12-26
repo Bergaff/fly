@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>Fly · 128 байт на ключ</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#50686b;--green:#006554;--rule:#b6c8c0;--paper:#f6f7f1;--rust:#a74620;--tint:#e4ede6}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1060px,93%);margin:auto}
+header,footer,.line,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.apart{justify-content:space-between}
+header,footer{padding:16px 0;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);border-bottom:0;font-size:13px;margin-top:24px}
+.tag,small,.count,.num{font:13px/1.5 'Courier New',monospace;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.tag{color:var(--green);font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(30px,4vw,47px);font-weight:550;letter-spacing:-.04em;margin:28px 0 10px;line-height:1.13}
+h2{font-size:21px;font-weight:600;margin:0}
+p{margin:6px 0 18px;max-width:85ch;color:var(--muted)}
+section{padding:20px 0;border-top:1px solid var(--rule)}
+input,button,select{font:inherit;color:inherit;border:1px solid #8da49e;border-radius:2px;background:transparent;padding:9px 12px;min-width:0}
+button,select,summary{cursor:pointer;font-size:15px;font-weight:550}
+button:hover{background:#e2ebe5}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c67036;outline-offset:3px}
+button:disabled{opacity:.55;cursor:wait}
+.primary{background:var(--green);border-color:var(--green);color:var(--paper)}
+.primary:hover{background:#004d41}
+nav{gap:7px;margin:12px 0}
+nav button,.small{padding:6px 11px;font-size:14px}
+nav button[aria-pressed=true]{background:var(--tint);border-color:var(--green);color:var(--green)}
+input{width:100%;background:#fcfcf8;font-weight:400}
+.note{font-size:14px;color:var(--muted);margin:10px 0;max-width:100%}
+.search{display:grid;grid-template-columns:1fr auto;gap:8px}
+a,summary{color:var(--green)}
+details{padding:10px 0}
+.hint{background:var(--tint);padding:11px 16px;font-size:15px;margin-top:10px;overflow-wrap:anywhere}
+.hint:empty{display:none}
+.row{display:grid;grid-template-columns:23% 1fr 12% 10% 12%;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ced9d1}
+.row div{min-width:0;overflow-wrap:anywhere}
+.head{font-size:13px;color:var(--muted);padding-bottom:6px;border-bottom-color:#94aba0}
+.row>div:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+.track{display:flex;height:14px;overflow:hidden;background:#d7dfdc}
+.track span{background:var(--green)}
+.track i{background:var(--rust)}
+.legend{font-size:13px;color:var(--muted);margin:15px 0 5px}
+.legend span:before{display:inline-block;width:10px;height:10px;background:var(--green);content:'';margin-right:5px}
+.legend span:nth-child(2):before{background:var(--rust)}
+.legend span:nth-child(3):before{background:#d7dfdc}
+.num{color:var(--muted);display:block}
+.ok{color:var(--green);font-weight:bold}
+.err{color:var(--rust)}
+.read{grid-template-columns:23% 24% 1fr 21%}
+.read>div:nth-child(3){text-align:left}
+canvas{display:block;width:100%;height:28px;image-rendering:pixelated}
+@media(max-width:740px){.line{gap:6px}header{gap:4px}select,nav button,button{font-size:13px;padding:7px}.tag{font-size:12px}
+.row{grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:14px}.row>div:first-child{grid-column:span 3;font-weight:600}
+.row>div:nth-child(2){grid-column:span 3}
+.row>div:nth-child(3){text-align:left}
+.head{display:none}
+.row:not(.read)>div:nth-child(n+3):before{display:block;font-size:11px;color:var(--muted);content:'Верно'}
+.row:not(.read)>div:nth-child(4):before{content:'Отказы'}
+.row:not(.read)>div:nth-child(5):before{content:'Ложные'}
+.read>div:nth-child(3){grid-column:span 2}
+.read>div:nth-child(4){font-size:12px}.num{font-size:12px}
+}
+</style>
+<main>
+<header><span class="tag">FLY &nbsp; / &nbsp; Лаборатория памяти</span><small>MaleCNS v1.0 · Офлайн</small></header>
+<h1>128 байт на ключ</h1>
+<p>Четыре способа запомнить, как выглядит строка. У каждого одинаковые 512 КиБ для кодов 4 096 ключей. Как часто получится найти нужную запись, если строку повредить?</p>
+<section>
+<div class="line apart"><h2>Сравнение методов</h2>
+<div class="line"><select id="lang" aria-label="Набор"><option value="all">Оба набора</option><option value="ru">Русские описания</option><option value="en">Английские фрагменты</option></select>
+<select id="seed" aria-label="Повтор"><option value="0">Три повтора</option><option>601</option><option>701</option><option>809</option></select></div></div>
+<nav id="metric"><button data-kind="all">Все искажения</button><button data-kind="typo">Опечатка</button><button data-kind="cut">Обрезан конец</button><button data-kind="missing">Без первого слова</button><button data-kind="clean">Полный ключ</button></nav>
+<label class="note"><input id="extra" type="checkbox" style="width:auto"> Добавить проверку с 85 клетками на тех же данных</label>
+<div class="line legend"><span>Правильно</span><span>Ошибка</span><span>Отказ</span><small id="n"></small></div>
+<div class="row head"><div>Формат кода</div><div>Доля исходов</div><div>Верно</div><div>Отказы</div><div>Ложные</div></div>
+<div id="table" aria-live="polite"></div>
+<p class="note">«Ложные» показывает долю ответов на отдельные незнакомые ключи. Для известных запросов сумма правильных, ошибочных ответов и отказов равна 100%. В повторах менялось кодирование одних и тех же строк.</p>
+<details><summary>Что входит в 128 байт</summary>
+<p class="note">Схема мухи и её перемешанный вариант хранят 64 индекса активных клеток по 2 байта. При более плотной упаковке помещаются 85 индексов по 12 бит, последние 4 бита нулевые. Эту проверку добавили после основной серии. Квантование хранит 256 координат по 4 бита, а случайная проекция хранит 1 024 знака скалярных произведений. Поиск сравнивает только коды. Общие параметры, справочник названий, идентификаторы значений и временные массивы в лимит не входят.</p></details>
+</section>
+<section>
+<div class="line apart"><h2>Заглянуть в код записи</h2><button class="small" id="next">Другой пример →</button></div>
+<p class="note">Здесь показаны четыре основных метода на русской выборке 601. Измените запрос вручную или выберите искажение. Каждая полоска из 128 ячеек показывает байты запроса. Чем темнее ячейка, тем больше число от 0 до 255.</p>
+<nav id="variant"><button data-kind="clean">Целиком</button><button data-kind="typo">Опечатка</button><button data-kind="cut">Обрезать</button><button data-kind="missing">Убрать слово</button><button data-kind="unknown">Незнакомый</button></nav>
+<form id="search" class="search"><input id="key" maxlength="100" aria-label="Ключ" required autocomplete="off"><button class="primary" id="submit" disabled>Найти</button></form>
+<div id="truth" class="hint"></div><p id="progress" class="note" role="status">Кодирую записи в браузере…</p>
+<div class="row read head"><div>Метод</div><div>128 байт</div><div>Ответ</div><div>Отрыв / порог</div></div>
+<div id="answers" aria-live="polite"></div>
+<p class="note">Когда отрыв лучшего кандидата от следующего не превышает порог, метод отказывается отвечать. Порог настроен для каждого метода отдельно. Яркость байтов не означает уверенность.</p>
+</section>
+<footer><span>Адаптация <a href="https://male-cns.janelia.org/download/" target="_blank" rel="noopener">Janelia MaleCNS</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span><span>Поиск по сходству написания</span></footer>
+</main>
+<script>
+/*LIB*/
+const report=/*DATA*/;
+const parts=/*GRAPH*/;
+const toolkit=codecs({Features,grams,Layer,threshold},{topology,random32},parts);
+const $=id=>document.getElementById(id);
+const names={fly85:'Схема мухи · 85',shuffle85:'Перемешанная · 85',fly:'Схема мухи',shuffle:'Перемешанная',quant:'Квантование',bits:'Случайные знаки'};
+const formats={fly85:'85 × 12 бит',shuffle85:'85 × 12 бит',fly:'64 × uint16',shuffle:'64 × uint16',quant:'256 × 4 бита',bits:'1 024 × 1 бит'};
+const pct=(x,n)=>(100*x/n).toFixed(2).replace('.',',')+'%';
+const dec=x=>x.toFixed(3).replace('.',',');
+const num=n=>n.toLocaleString('ru-RU');
+const make=(tag,txt='',cls='')=>{
+  const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e;
+};
+function mark(id,kind) {
+  for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.kind===kind));
+}
+let metric='all',variant='typo',current=0,ready=false;
+function drawTable() {
+  const t=report.groups[$('lang').value+$('seed').value];
+  $('table').replaceChildren();mark('metric',metric);
+  $('n').textContent=num(t.fly[metric][0])+' проверок · '+num(t.fly.unseen[0])+' незнакомых';
+  const list=$('extra').checked?[...toolkit.methods,'fly85','shuffle85']:toolkit.methods;
+  for(const m of list) {
+    const row=make('div','','row'),[n,hit,wrong,no]=t[m][metric];
+    const label=make('div',names[m]);label.append(make('small',formats[m],'num'));
+    const bar=make('div','','track'),yes=make('span'),bad=make('i');
+    yes.style.width=hit*100/n+'%';bad.style.width=wrong*100/n+'%';bar.append(yes,bad);
+    const cell=make('div');cell.append(bar,make('span',num(hit)+' верно · '+num(wrong)+' ошибок','num'));
+    row.append(label,cell,make('div',pct(hit,n),'ok'),make('div',pct(no,n)),make('div',pct(t[m].unseen[1],t[m].unseen[0]),'err'));
+    $('table').append(row);
+  }
+}
+$('extra').onchange=$('lang').onchange=$('seed').onchange=drawTable;
+for(const b of $('metric').children)b.onclick=()=>{metric=b.dataset.kind;drawTable();};
+drawTable();
+const encoder=new toolkit.Encoder128(601),banks={};
+for(const m of toolkit.methods) banks[m]=new toolkit.Packed(m,report.keys.length);
+function show(){
+  if(!ready||!$('key').value.trim())return;
+  const codes=encoder.codes($('key').value),q=report.examples[current];
+  $('answers').replaceChildren();
+  for(const m of toolkit.methods) {
+    const code=codes[m],r=banks[m].match(code),limit=report.thresholds[m];
+    const accepted=r.gap>limit, row=make('div','','row read');
+    row.dataset.method=m;
+    const c=make('canvas');c.width=128;c.height=1;
+    const ctx=c.getContext('2d'),bytes=new Uint8Array(code.buffer);
+    bytes.forEach((v,i)=>{ctx.fillStyle='rgba(0,84,76,'+(.07+.93*v/255)+')';ctx.fillRect(i,0,1,1);});
+    const box=make('div');box.append(c);
+    const correct=variant&&variant!=='unknown'&&r.id===q.i;
+    const answer=make('div',accepted?report.keys[r.id]:'Отказ',!accepted||!variant?'':correct?'ok':'err');
+    if(accepted)answer.append(make('small','Запись №'+(r.value+1),'num'));
+    row.append(make('div',names[m]),box,answer,make('div',dec(r.gap)+' / '+dec(limit),'count'));
+    $('answers').append(row);
+  }
+}
+function select(k){
+  variant=k;mark('variant',k);
+  const q=report.examples[current];
+  $('key').value=k==='unknown'?report.newKey:q[k];
+  $('truth').textContent=k==='unknown'?'В памяти нет этой строки.':'Исходный ключ «'+q.clean+'» · Запись №'+(report.labels[q.i]+1);
+  show();
+}
+for(const b of $('variant').children)b.onclick=()=>select(b.dataset.kind);
+$('next').onclick=()=>{current=(current+1)%report.examples.length;select(variant&&variant!=='unknown'?variant:'typo');};
+$('key').oninput=()=>{variant=null;mark('variant',null);$('truth').textContent='';$('answers').replaceChildren();};
+$('search').onsubmit=e=>{e.preventDefault();show();};
+select('typo');
+async function loadBank(){
+  for(let i=0;i<report.keys.length;i++){
+    const codes=encoder.codes(report.keys[i]);
+    for(const m of toolkit.methods) banks[m].add(codes[m],report.labels[i]);
+    if(i%128===0){
+      $('progress').textContent='Кодирую записи в браузере · '+num(i)+' / 4 096';
+      await new Promise(resolve=>setTimeout(resolve,1));
+    }
+  }
+  ready=true;$('submit').disabled=false;
+  $('progress').textContent='Готово · 4 096 ключей в каждом формате';
+  show();
+}
+loadBank();
+</script>
+</html>
