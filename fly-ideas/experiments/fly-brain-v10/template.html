@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>FlyBrain AI · 1.0 · Итоговая проверка</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#50686b;--green:#006554;--rule:#b6c8c0;--paper:#f6f7f1;--rust:#a74620;--tint:#e4ede6}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:auto}
+header,footer,.line,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.apart{justify-content:space-between}
+header,footer{padding:16px 0;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);border-bottom:0;font-size:13px;margin-top:24px}
+.tag,small,.count,.num{font:13px/1.5 'Courier New',monospace;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.tag{color:var(--green);font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(29px,4vw,47px);font-weight:550;letter-spacing:-.04em;margin:28px 0 10px;line-height:1.13}
+h2{font-size:21px;font-weight:600;margin:0}
+p{margin:6px 0 18px;max-width:85ch;color:var(--muted)}
+section{padding:20px 0;border-top:1px solid var(--rule)}
+input,button,select{font:inherit;color:inherit;border:1px solid #8da49e;border-radius:2px;background:transparent;padding:9px 12px;min-width:0}
+button,select,summary{cursor:pointer;font-size:15px;font-weight:550}
+button:hover{background:#e2ebe5}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c67036;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.primary{background:var(--green);border-color:var(--green);color:var(--paper)}
+.primary:hover{background:#004d41}
+nav{gap:7px;margin:12px 0}
+nav button,.small{padding:6px 11px;font-size:14px}
+nav button[aria-pressed=true]{background:var(--tint);border-color:var(--green);color:var(--green)}
+label{display:block;font-weight:550;margin-bottom:12px}
+input{display:block;width:100%;margin-top:5px;background:#fcfcf8;font-weight:400}
+.note{font-size:14px;color:var(--muted);margin:10px 0;max-width:100%}
+a,summary{color:var(--green)}
+details{padding:10px 0}
+.hint{background:var(--tint);padding:11px 16px;font-size:15px;margin-top:10px;overflow-wrap:anywhere}
+.columns{display:grid;grid-template-columns:41% 1fr;gap:5%;margin-top:18px}
+.columns>div{min-width:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{padding:10px;text-align:right;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+th{font-size:13px;color:var(--muted);font-weight:500;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+select{max-width:100%;width:100%;margin-top:4px;background:#fcfcf8}
+label{font-size:14px;min-width:0}
+h3{margin:8px 0;font-size:16px}
+.columns{grid-template-columns:40% 56%;gap:4%}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#incoming{font-size:clamp(20px,3vw,27px);line-height:1.15;letter-spacing:-.03em;font-weight:600;margin:6px 0 12px}
+#cells{width:100%;display:block;background:var(--tint)}
+#live{min-width:432px}
+#live td{padding:7px 4px;font-size:14px}
+#live tr:first-child{background:var(--tint);font-weight:bold}
+#live td:not(:first-child){color:var(--green)}
+#live td.error:not(:first-child){color:var(--rust);font-weight:600}
+#live td.tie:not(:first-child){color:var(--muted);font-style:italic}
+.legend{font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.legend:before{content:'';display:inline-block;background:var(--ink);height:9px;width:9px}
+.bio:before{background:var(--green)}
+.line select{width:auto;margin:0}
+#bars{margin:18px 0}
+.barRow{display:grid;grid-template-columns:240px minmax(0,1fr) 80px;gap:16px;align-items:center;font-size:14px;padding:5px 0}
+.barRow b{font-variant-numeric:tabular-nums;text-align:right}
+.rail{height:12px;background:#dfe6de}
+.bar{height:100%;background:#445967}
+.barRow.fly .bar{background:var(--green)}
+#errors,#costs{min-width:720px}
+#joint{min-width:640px}
+#costs td:nth-child(3),#joint td:nth-child(3){background:var(--tint);font-weight:600}
+@media(max-width:850px){.columns{display:block}.columns>div+div{margin-top:22px}#cells{max-width:540px}header{gap:4px}}
+.barRow{grid-template-columns:235px minmax(0,1fr) 120px}
+h1{max-width:920px}
+#headline{max-width:890px;font-size:18px}
+#versus{font-variant-numeric:tabular-nums;font-weight:600}
+#trace{min-height:44px}
+#matrix{display:flex;gap:4px;height:24px;margin-top:12px}
+#matrix div:first-child{background:var(--green)}
+#matrix div:nth-child(2){background:#566a79}
+#matrix div:nth-child(3){background:#aebfb7}
+#matrix div:last-child{background:#dce4db}
+#legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}
+#legend b{font-size:20px;margin-right:4px;font-variant-numeric:tabular-nums}
+#pickers{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:end}
+#pickers label{flex:1 1 124px}
+#pickers label:nth-child(4){flex-basis:185px}
+input[type=range]{accent-color:var(--green);padding:0}
+#live{min-width:420px}
+#live tr:first-child td{color:var(--ink)}
+#bars{margin:12px 0}
+#scores{min-width:385px}
+#steps{max-height:255px;overflow:auto}
+#steps td{font-size:13px;padding:5px}
+#steps tr:last-child{background:var(--tint)}
+@media(max-width:590px){.line{gap:8px}.line select{width:100%}.barRow{grid-template-columns:1fr 116px;gap:3px;font-size:13px}.rail{grid-row:2;grid-column:span 2;height:8px}td,th{padding:6px}select,button,input{padding:8px}.controls{gap:7px}#trace{min-height:0}}
+</style>
+<main>
+<header><span class="tag">FlyBrain AI / 1.0</span><small>MaleCNS · 15 методов · 3 словаря · 6 запусков</small></header>
+<h1>Помогают ли связи мухи запоминать расписание?</h1>
+<p id="headline"></p>
+<nav><a href="#stories">Разобрать историю</a> · <a href="#drift">Данил и Даниил</a> · <a href="#ranking">Все методы</a> · <a href="#noise">Шум</a> · <a href="#resources">Ресурсы</a></nav>
+<section>
+<div class="line apart"><h2>На одних и тех же историях</h2><select id="condition" aria-label="Условия сравнения"></select></div>
+<p class="note">Зачёт требует 54 правильных ответов из 54. В каждой паре меняется автор отмены. Все шесть условий используют одни и те же 432 пары. Выбор условий меняет также таблицу всех методов ниже.</p>
+<div class="line"><select id="pair" aria-label="Сравнить методы"></select><span id="versus"></span></div>
+<div id="matrix" aria-hidden="true"></div><div id="legend"></div>
+<div class="hint" id="difference"></div>
+<details><summary>Посмотреть разницу по запускам и словарям</summary><div id="deltas"></div></details>
+</section>
+<section id="stories">
+<div class="line apart"><h2>Разбор одной истории</h2><span class="tag">Локальный расчёт</span></div>
+<p class="note">Гость не может снять назначение, помощник может. Передвигайте ползунок между девятью проверками или меняйте автора отмены. Ответы пересчитываются в браузере с сохранёнными весами.</p>
+<nav id="examples"></nav>
+<div id="pickers">
+<label>Словарь<select id="dict"></select></label><label>Запуск<select id="seed"></select></label>
+<label>Пара<select id="sample"></select></label><label>Вход<select id="damage"></select></label>
+<label>Отмена<select id="who"><option value="1">Помощник</option><option value="0">Гость</option></select></label>
+</div>
+<div class="note" id="names"></div>
+<div class="columns"><div>
+<div class="line apart"><span id="stage" class="tag"></span><small id="step"></small></div>
+<div id="incoming"></div><div class="note" id="trace"></div>
+<input type="range" min="0" max="8" value="3" id="time" aria-label="Контрольная точка">
+<div class="line apart"><button id="back">Назад</button><button id="next">Вперёд</button></div>
+<h3 id="focus"></h3><canvas width="702" height="192" id="cells"></canvas><div class="note" id="mass"></div>
+</div><div>
+<div class="scroll"><table id="live"><thead><tr><th>Метод</th><th>Утро</th><th>День</th><th>Вечер</th></tr></thead><tbody></tbody></table></div>
+<p class="note">«Никто» означает свободную смену. Ошибочные назначения выделены рыжим. Отказ считается ошибкой.</p>
+<details id="manual"><summary>Изменить последнее полученное имя</summary>
+<label>Новое написание<input id="word" maxlength="24" autocomplete="off"></label>
+<div class="note" id="override"></div><button id="reset">Вернуть исходный ввод</button></details>
+</div></div>
+<details id="events"><summary>Все сообщения до выбранной точки</summary><div id="steps"><table id="log"><thead><tr><th>№</th><th>Автор</th><th>Смена</th><th>Действие</th><th>Исходное имя</th><th>Получено</th></tr></thead><tbody></tbody></table></div></details>
+</section>
+<section id="drift">
+<h2>Когда Данил стал Даниилом?</h2>
+<p class="note">Во всех четырёх ошибочных парах на чистом входе FlyBrain спутала эти два имени. Здесь показана дневная смена из пары 4 второго словаря, запуск 8111, отмена помощником. С шага 13 до шага 40 назначение на день остаётся прежним. На шаге 35 меняется лидер по оценке сети.</p>
+<div class="columns"><div>
+<h3>Оценки FlyBrain, шаги 28–40</h3>
+<svg id="plot" viewBox="0 0 400 180" role="img" aria-label="На шаге 35 оценка имени Даниил превышает оценку имени Данил" style="width:100%;display:block"></svg>
+<div class="line"><b style="color:var(--green)">Данил</b><b style="color:var(--rust)">Даниил</b></div>
+</div><div>
+<label>Шаг <span id="tickLabel"></span><input id="tick" type="range" min="28" max="40" value="35"></label>
+<div class="scroll"><table id="scores"><thead><tr><th>Метод</th><th>Данил</th><th>Даниил</th><th>Ответ</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Показаны баллы сходства, их нельзя читать как вероятности. При отключённых связях KC обе оценки падают, но порядок сохраняется.</p>
+<button id="goTrace">Открыть эту историю</button>
+</div></div></section>
+<section id="ranking">
+<div class="line apart"><h2>Полностью решённые пары</h2><select id="filter" aria-label="Условия рейтинга"></select></div>
+<p class="note">Сохранённые результаты. Ручной ввод выше на них не влияет.</p>
+<span class="legend bio">Использует граф или его перестановку</span> &nbsp; <span class="legend">Без коннектома</span>
+<div id="bars"></div>
+<details><summary>Ошибки по отдельным ответам</summary><div class="scroll"><table id="errors"><thead><tr><th>Метод</th><th>Верно</th><th>Чужое имя</th><th>Имя при пустой смене</th><th>Ложное «Никто»</th><th>Отказ</th><th>Имя после отмены</th><th>Через 24 шага</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Последние две колонки относятся только к отмене помощником и входят в число имён на свободных сменах.</p></details>
+</section>
+<section id="noise">
+<div class="line apart"><h2>Сохранилась ли пустая смена?</h2><select id="amp" aria-label="Амплитуда шума"><option value="noise05">Шум до 0,05</option><option value="noise001">Шум до 0,001</option><option value="clean">Без шума</option></select></div>
+<p class="note">Другие 432 пары. Вероятность опечатки 50%. После каждого шага добавляем положительный сигнал в одну координату каждой строки памяти. Сравниваем проверку точного нуля и защищённый байт занятости на смену.</p>
+<div class="scroll"><table id="joint"><thead><tr><th>Метод</th><th>Без защиты</th><th>С защитой</th><th>Ложные имена без защиты</th><th>С защитой</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Первые два числа показывают полные пары из 432, последние два показывают ложные имена из 10 368 вопросов о свободных сменах. Флаг не восстанавливает потерянные команды.</p>
+</section>
+<section id="resources">
+<div class="line apart"><h2>Цена одной истории на CPU</h2><select id="load" aria-label="Число записей"><option value="3">3 записи</option><option value="12">12 записей</option><option value="48">48 записей</option></select></div>
+<p class="note">Медиана пяти блоков после прогрева с кодированием имён. Первый словарь и запуск. При 12 и 48 записях веса разделяют несколько расписаний. Учтены полезные данные и основные буферы. Расход памяти браузера сюда не входит.</p>
+<div class="scroll"><table id="costs"><thead><tr><th>Метод</th><th>Подготовка, мс</th><th>История, мс</th><th>Данные, байт</th><th>Буферы, байт</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section><h2>Границы вывода</h2>
+<p class="note">Три независимых состояния используют один граф. Преобразование букв, управление записью и динамика созданы для этой задачи. Критерий требовал прироста от 5 процентных пунктов, устойчивости, ограничения ошибок и расходов. Ни один кандидат с графом не прошёл все условия. Испытание проверяет готовые команды с известным словарём. Оно не оценивает языковые модели и поведение живой мухи.</p></section>
+<footer><span>Графы адаптированы из <a href="https://male-cns.janelia.org/download/">Janelia MaleCNS v1.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span>Работает без сети</span></footer>
+</main>
+<script>
+/*LIB*/
+const parts=/*GRAPH*/, projection=/*RECURRENT*/;
+const banks=makeBanks({topology,random32,grams},parts);
+const api=makeNetwork({...banks,random32},projection);
+const prior=makeTask(api,random32,[]), previous=makeMemory(api,prior,projection);
+const base=makeLifecycle(prior,random32);
+const services={random32,topology,grams,banks,parts,graph:projection,api,mem:makeMemory8(api,previous,base,projection),winner:previous.winner};
+startFinal(/*MODELS*/,/*LISTS*/,/*REPORT*/,/*COST*/,/*TRACE*/);
+</script>
+</html>

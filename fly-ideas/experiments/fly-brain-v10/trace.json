@@ -1,0 +1,682 @@
+{
+  "errors": [
+    {
+      "d": 1,
+      "seed": 8111,
+      "pair": 4,
+      "mistakes": [
+        {
+          "copy": 0,
+          "point": 6,
+          "slot": 0,
+          "expected": 3,
+          "answer": 4
+        },
+        {
+          "copy": 0,
+          "point": 6,
+          "slot": 1,
+          "expected": 3,
+          "answer": 4
+        },
+        {
+          "copy": 0,
+          "point": 7,
+          "slot": 1,
+          "expected": 3,
+          "answer": 4
+        },
+        {
+          "copy": 1,
+          "point": 6,
+          "slot": 1,
+          "expected": 3,
+          "answer": 4
+        },
+        {
+          "copy": 1,
+          "point": 7,
+          "slot": 1,
+          "expected": 3,
+          "answer": 4
+        }
+      ]
+    },
+    {
+      "d": 1,
+      "seed": 8111,
+      "pair": 5,
+      "mistakes": [
+        {
+          "copy": 0,
+          "point": 6,
+          "slot": 1,
+          "expected": 3,
+          "answer": 4
+        },
+        {
+          "copy": 0,
+          "point": 6,
+          "slot": 2,
+          "expected": 3,
+          "answer": 4
+        },
+        {
+          "copy": 0,
+          "point": 7,
+          "slot": 2,
+          "expected": 3,
+          "answer": 4
+        },
+        {
+          "copy": 1,
+          "point": 6,
+          "slot": 2,
+          "expected": 3,
+          "answer": 4
+        },
+        {
+          "copy": 1,
+          "point": 7,
+          "slot": 2,
+          "expected": 3,
+          "answer": 4
+        }
+      ]
+    },
+    {
+      "d": 1,
+      "seed": 8111,
+      "pair": 16,
+      "mistakes": [
+        {
+          "copy": 0,
+          "point": 6,
+          "slot": 0,
+          "expected": 3,
+          "answer": 4
+        },
+        {
+          "copy": 0,
+          "point": 6,
+          "slot": 2,
+          "expected": 3,
+          "answer": 4
+        },
+        {
+          "copy": 0,
+          "point": 7,
+          "slot": 2,
+          "expected": 3,
+          "answer": 4
+        },
+        {
+          "copy": 1,
+          "point": 6,
+          "slot": 2,
+          "expected": 3,
+          "answer": 4
+        },
+        {
+          "copy": 1,
+          "point": 7,
+          "slot": 2,
+          "expected": 3,
+          "answer": 4
+        }
+      ]
+    },
+    {
+      "d": 1,
+      "seed": 8111,
+      "pair": 17,
+      "mistakes": [
+        {
+          "copy": 0,
+          "point": 6,
+          "slot": 0,
+          "expected": 3,
+          "answer": 4
+        },
+        {
+          "copy": 0,
+          "point": 6,
+          "slot": 1,
+          "expected": 3,
+          "answer": 4
+        },
+        {
+          "copy": 0,
+          "point": 7,
+          "slot": 0,
+          "expected": 3,
+          "answer": 4
+        },
+        {
+          "copy": 1,
+          "point": 6,
+          "slot": 0,
+          "expected": 3,
+          "answer": 4
+        },
+        {
+          "copy": 1,
+          "point": 7,
+          "slot": 0,
+          "expected": 3,
+          "answer": 4
+        }
+      ]
+    }
+  ],
+  "series": {
+    "full": [
+      {
+        "tick": 13,
+        "point": 4,
+        "answer": 3,
+        "scores": [
+          10,
+          5
+        ]
+      },
+      {
+        "tick": 14,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          8.10991133432539,
+          4.018142361111113
+        ]
+      },
+      {
+        "tick": 15,
+        "point": 5,
+        "answer": 3,
+        "scores": [
+          6.73620864335318,
+          3.341913845486112
+        ]
+      },
+      {
+        "tick": 16,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          5.717699345414637,
+          2.866827409146965
+        ]
+      },
+      {
+        "tick": 17,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          4.945376586072856,
+          2.5226974593183096
+        ]
+      },
+      {
+        "tick": 18,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          4.340219534671623,
+          2.2578262795486266
+        ]
+      },
+      {
+        "tick": 19,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          3.867029689851526,
+          2.0567407563816458
+        ]
+      },
+      {
+        "tick": 20,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          3.433171698475067,
+          1.9069048058830176
+        ]
+      },
+      {
+        "tick": 21,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          3.0492491181391874,
+          1.7965670980988038
+        ]
+      },
+      {
+        "tick": 22,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          2.5743014278207843,
+          1.585986280350327
+        ]
+      },
+      {
+        "tick": 23,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          2.2059244427206193,
+          1.4111291674783084
+        ]
+      },
+      {
+        "tick": 24,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          2.1263694083711564,
+          1.412349792453623
+        ]
+      },
+      {
+        "tick": 25,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          2.017171321708356,
+          1.3919475231551766
+        ]
+      },
+      {
+        "tick": 26,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          1.9940287839417905,
+          1.397060604428546
+        ]
+      },
+      {
+        "tick": 27,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          1.9383743783772054,
+          1.408644000096191
+        ]
+      },
+      {
+        "tick": 28,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          1.8705587272025495,
+          1.4297402972426427
+        ]
+      },
+      {
+        "tick": 29,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          1.8856172634408084,
+          1.5100843367830261
+        ]
+      },
+      {
+        "tick": 30,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          1.8549634068994236,
+          1.5428279209208482
+        ]
+      },
+      {
+        "tick": 31,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          1.8490619097744678,
+          1.5824040563520576
+        ]
+      },
+      {
+        "tick": 32,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          1.8357657485418464,
+          1.669328816314665
+        ]
+      },
+      {
+        "tick": 33,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          1.8514588026019754,
+          1.7436584863399966
+        ]
+      },
+      {
+        "tick": 34,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          1.870980237497704,
+          1.802261876122377
+        ]
+      },
+      {
+        "tick": 35,
+        "point": null,
+        "answer": 4,
+        "scores": [
+          1.8365286097527047,
+          1.8389114886678088
+        ]
+      },
+      {
+        "tick": 36,
+        "point": null,
+        "answer": 4,
+        "scores": [
+          1.8024397417429983,
+          1.863911344642103
+        ]
+      },
+      {
+        "tick": 37,
+        "point": null,
+        "answer": 4,
+        "scores": [
+          1.8113058793040384,
+          1.8737959878484753
+        ]
+      },
+      {
+        "tick": 38,
+        "point": null,
+        "answer": 4,
+        "scores": [
+          1.818636338027826,
+          1.8739731121391547
+        ]
+      },
+      {
+        "tick": 39,
+        "point": 6,
+        "answer": 4,
+        "scores": [
+          1.8245760154970525,
+          1.8741774126297739
+        ]
+      },
+      {
+        "tick": 40,
+        "point": 7,
+        "answer": 4,
+        "scores": [
+          1.8293943923703873,
+          1.8743999621907428
+        ]
+      }
+    ],
+    "passive": [
+      {
+        "tick": 13,
+        "point": 4,
+        "answer": 3,
+        "scores": [
+          10,
+          5
+        ]
+      },
+      {
+        "tick": 14,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          7.999999999999991,
+          4.000000000000002
+        ]
+      },
+      {
+        "tick": 15,
+        "point": 5,
+        "answer": 3,
+        "scores": [
+          6.400000000000005,
+          3.2000000000000024
+        ]
+      },
+      {
+        "tick": 16,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          5.120000000000004,
+          2.560000000000002
+        ]
+      },
+      {
+        "tick": 17,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          4.096000000000003,
+          2.047999999999999
+        ]
+      },
+      {
+        "tick": 18,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          3.276800000000005,
+          1.6384000000000012
+        ]
+      },
+      {
+        "tick": 19,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          2.621439999999997,
+          1.3107200000000006
+        ]
+      },
+      {
+        "tick": 20,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          2.097151999999999,
+          1.0485760000000002
+        ]
+      },
+      {
+        "tick": 21,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          1.6777216000000015,
+          0.8388608000000007
+        ]
+      },
+      {
+        "tick": 22,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          1.342177280000001,
+          0.67108864
+        ]
+      },
+      {
+        "tick": 23,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          1.0737418240000005,
+          0.5368709120000003
+        ]
+      },
+      {
+        "tick": 24,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          0.8589934592000001,
+          0.4294967296000005
+        ]
+      },
+      {
+        "tick": 25,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          0.6871947673600007,
+          0.34359738368000003
+        ]
+      },
+      {
+        "tick": 26,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          0.549755813888,
+          0.274877906944
+        ]
+      },
+      {
+        "tick": 27,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          0.4398046511103998,
+          0.21990232555520017
+        ]
+      },
+      {
+        "tick": 28,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          0.3518437208883203,
+          0.17592186044416022
+        ]
+      },
+      {
+        "tick": 29,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          0.2814749767106562,
+          0.1407374883553281
+        ]
+      },
+      {
+        "tick": 30,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          0.2251799813685248,
+          0.11258999068426255
+        ]
+      },
+      {
+        "tick": 31,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          0.1801439850948203,
+          0.09007199254741005
+        ]
+      },
+      {
+        "tick": 32,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          0.14411518807585616,
+          0.07205759403792805
+        ]
+      },
+      {
+        "tick": 33,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          0.1152921504606849,
+          0.057646075230342396
+        ]
+      },
+      {
+        "tick": 34,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          0.09223372036854788,
+          0.046116860184273925
+        ]
+      },
+      {
+        "tick": 35,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          0.07378697629483841,
+          0.03689348814741918
+        ]
+      },
+      {
+        "tick": 36,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          0.05902958103587059,
+          0.029514790517935333
+        ]
+      },
+      {
+        "tick": 37,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          0.04722366482869649,
+          0.02361183241434825
+        ]
+      },
+      {
+        "tick": 38,
+        "point": null,
+        "answer": 3,
+        "scores": [
+          0.03777893186295726,
+          0.0188894659314786
+        ]
+      },
+      {
+        "tick": 39,
+        "point": 6,
+        "answer": 3,
+        "scores": [
+          0.03022314549036573,
+          0.01511157274518289
+        ]
+      },
+      {
+        "tick": 40,
+        "point": 7,
+        "answer": 3,
+        "scores": [
+          0.02417851639229262,
+          0.01208925819614632
+        ]
+      }
+    ]
+  }
+}
