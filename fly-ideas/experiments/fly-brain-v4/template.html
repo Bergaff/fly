@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>FlyBrain AI · Поиск по описанию</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#50686b;--green:#006554;--rule:#b6c8c0;--paper:#f6f7f1;--rust:#a74620;--tint:#e4ede6}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:auto}
+header,footer,.line,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.apart{justify-content:space-between}
+header,footer{padding:16px 0;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);border-bottom:0;font-size:13px;margin-top:24px}
+.tag,small,.count,.num{font:13px/1.5 'Courier New',monospace;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.tag{color:var(--green);font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(29px,4vw,47px);font-weight:550;letter-spacing:-.04em;margin:28px 0 10px;line-height:1.13}
+h2{font-size:21px;font-weight:600;margin:0}
+p{margin:6px 0 18px;max-width:85ch;color:var(--muted)}
+section{padding:20px 0;border-top:1px solid var(--rule)}
+input,button,select{font:inherit;color:inherit;border:1px solid #8da49e;border-radius:2px;background:transparent;padding:9px 12px;min-width:0}
+button,select,summary{cursor:pointer;font-size:15px;font-weight:550}
+button:hover{background:#e2ebe5}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c67036;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.primary{background:var(--green);border-color:var(--green);color:var(--paper)}
+.primary:hover{background:#004d41}
+nav{gap:7px;margin:12px 0}
+nav button,.small{padding:6px 11px;font-size:14px}
+nav button[aria-pressed=true]{background:var(--tint);border-color:var(--green);color:var(--green)}
+label{display:block;font-weight:550;margin-bottom:12px}
+input{display:block;width:100%;margin-top:5px;background:#fcfcf8;font-weight:400}
+.note{font-size:14px;color:var(--muted);margin:10px 0;max-width:100%}
+a,summary{color:var(--green)}
+details{padding:10px 0}
+.hint{background:var(--tint);padding:11px 16px;font-size:15px;margin-top:10px;overflow-wrap:anywhere}
+.columns{display:grid;grid-template-columns:41% 1fr;gap:5%;margin-top:18px}
+.columns>div{min-width:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{padding:10px;text-align:right;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+th{font-size:13px;color:var(--muted);font-weight:500;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+.columns{grid-template-columns:55% 41%;gap:4%}
+#answer{font-size:clamp(23px,3vw,34px);line-height:1.15;color:var(--green);font-weight:550;letter-spacing:-.03em;margin:8px 0}
+#reply{border-block:1px solid var(--rule);padding:16px 0;margin:16px 0;overflow-wrap:anywhere}
+#last,#explain{overflow-wrap:anywhere}
+#quick{counter-reset:example;display:grid;grid-template-columns:1fr;gap:0}
+#quick button{border:0;border-bottom:1px solid var(--rule);text-align:left;padding:9px 0;color:var(--green);font-weight:450}
+#quick button::before{counter-increment:example;content:counter(example,decimal-leading-zero);margin-right:12px;font:13px monospace}
+#examples{padding:10px 0}
+#answers td{padding:8px 4px;max-width:210px}
+#records{padding-left:0;margin:8px 0 16px;list-style:none;overflow:auto;max-height:162px}
+#records li{padding:8px 4px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+#choices button{overflow-wrap:anywhere;max-width:100%}
+#records b{color:var(--green);font-weight:600}
+#answers tr:first-child td{color:var(--green);font-weight:650}
+#study{min-width:740px}
+#study td:nth-child(2){font-weight:600;background:var(--tint)}
+#hist{display:grid;gap:12px;margin:12px 0 18px}
+.barrow{display:grid;grid-template-columns:190px 1fr 72px;gap:8px;align-items:center;font-size:15px}
+.track{height:12px;background:#dfe9e2}
+.bar{height:100%;background:var(--green)}
+.barrow small{text-align:right}
+#context{overflow-wrap:anywhere}
+#summary{max-width:100%}
+@media(max-width:760px){.columns{display:block}.columns>div+div{margin-top:22px}#answers td{font-size:14px}td,th{padding:6px}select{max-width:100%}.barrow{grid-template-columns:125px 1fr 60px;font-size:13px}.barrow small{font-size:12px}#answer{font-size:23px}header{gap:4px}}
+</style>
+<main>
+<header><span class="tag">FlyBrain AI / 0.4</span><small>MaleCNS · поиск по описанию</small></header>
+<h1>Чей зонт в шкафу?</h1>
+<p>Память уже хранит место синего зонта Анны. Пропустите цвет, сделайте опечатку или смените владельца. Сравните, как меняются ответы.</p>
+<section class="columns">
+<div>
+<form id="prompt">
+<label>Вопрос или новая запись<input id="message" maxlength="160" placeholder="Где зонт Анны?" autocomplete="off" required></label>
+<div class="line"><button class="primary">Отправить</button><button type="button" class="small" id="forget">Забыть контекст</button><button type="button" class="small" id="reset">Начать заново</button></div>
+</form>
+<div id="reply" aria-live="polite">
+<div class="tag">Диалог с подтверждением</div>
+<div class="note" id="last"></div>
+<div id="answer"></div>
+<div id="explain" class="note"></div>
+<div class="line" id="choices"></div>
+</div>
+<div class="line apart"><span class="tag">Попробуйте по порядку</span><small id="context"></small></div>
+<div id="quick"></div>
+<details><summary>Как задать свою фразу</summary>
+<p>Напишите «Жёлтый чемодан Анны лежит на диване». Для исправления места введите «Жёлтый чемодан Анны теперь в машине». Спросите «Где чемодан Анны?».</p>
+<p>Для записи нужны три слова в названии, по одному для цвета, вещи и владельца. Место начинается с «в», «на», «у» или «под». Вопросы начинайте с «где» или «куда». Набор оборотов ограничен. После успешной записи или ответа с явным владельцем можно один раз спросить о его или её вещи. Род определяется по небольшому списку имён.</p>
+</details>
+</div>
+<div>
+<div class="line apart"><span class="tag">Ваши записи</span><small id="count"></small></div>
+<ul id="records"></ul>
+<div class="line" id="examples">
+<button id="green" class="small">Добавить второй цвет</button><button class="small" id="maria">Добавить зонт Марии</button>
+</div>
+<p class="note">После добавления второго цвета спросите «Где зонт Анны?». Выберите нужную вещь из вариантов или напишите цвет.</p>
+<h2>Сравнение ответов</h2>
+<table id="answers"><thead><tr><th>Правило</th><th>Последняя реплика</th></tr></thead><tbody></tbody></table>
+<p class="note">Каждое правило получает одну и ту же историю. Контекст может различаться, если один из способов не нашёл вещь. Ответ «да» или «нет» относится только к диалогу с подтверждением.</p>
+</div>
+</section>
+<section>
+<div class="line apart"><h2>Испытания поиска</h2><select id="group" aria-label="Группа вопросов"></select></div>
+<p id="summary" class="note"></p>
+<div id="hist"></div>
+<div class="hint" id="finding"></div>
+<p class="note">График показывает долю полностью правильных решений за одну реплику. Для известной вещи должны совпасть и полное название, и место. При неоднозначности засчитывается просьба уточнить, для незаписанной вещи нужен отказ. Данные синтетические.</p>
+</section>
+<section>
+<h2>Сколько раз нужно переспросить?</h2>
+<p class="note">Дополнительный опыт на четырёх других потоках. В последнем столбце смоделирован пользователь, который безошибочно подтверждает нужную вещь или отвергает чужую. Первый ответ оценён отдельно.</p>
+<div class="scroll"><table id="study"><thead><tr><th>Вопросы</th><th>Верно сразу</th><th>Просьбы подтвердить</th><th>Ошибочно названо место</th><th>Верно с ответом пользователя</th></tr></thead><tbody></tbody></table></div>
+<details><summary>Как устроена эта сборка</summary>
+<p>Небольшая GRU извлекает описание из русской фразы. Программа разделяет цвет, предмет и владельца. Факты хранятся в таблице. Один из способов поиска сопоставляет слова по 64 активным клеткам слоя MaleCNS. Другие используют правки, фрагменты слов или случайные коды. Диалог по умолчанию использует правило одной правки с подтверждением. Лишняя удвоенная буква исправляется сразу.</p>
+<p>Верхний опыт работает в браузере. Перезагрузка сбрасывает записи. Внизу показаны заранее сохранённые результаты. Проверка не оценивает свободный разговор или свойства живой мухи.</p>
+</details>
+</section>
+<footer><span>Связи ALPN → KC из <a href="https://male-cns.janelia.org/download/">Janelia MaleCNS v1.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span>Работает без подключения к сети</span></footer>
+</main>
+<script>
+/*LIB*/
+const parts=/*GRAPH*/;
+const model=/*READER*/;
+const reports=/*REPORT*/;
+const limits=/*LIMITS*/;
+const {PhraseReader}=makeMemory(Reader,class {},random32);
+const api=makeRecall({...makeBanks({topology,random32,grams},parts),random32,grams,PhraseReader},model);
+startDemo({...api,...makeDialogue(api)},limits,reports);
+</script>
+</html>

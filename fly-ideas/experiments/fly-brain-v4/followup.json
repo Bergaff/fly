@@ -1,0 +1,1468 @@
+{
+  "runs": [
+    {
+      "seed": 4313,
+      "hash": "2015e447629feeccf383218dd99409c5a5b61fd6d2ee8abbe78b500673457648",
+      "models": {
+        "edit": {
+          "bytes": 430080,
+          "records": 1024,
+          "writes": {
+            "written": 1024,
+            "edited": 256,
+            "invalid": 0
+          },
+          "groups": {
+            "typo": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 256,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "color": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 0,
+              "clarify": 0,
+              "unknown": 256,
+              "invalid": 0
+            },
+            "owner": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 0,
+              "clarify": 0,
+              "unknown": 256,
+              "invalid": 0
+            },
+            "noContext": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 0,
+              "clarify": 256,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "pronoun": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 256,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "short": {
+              "total": 256,
+              "correct": 239,
+              "wrong": 0,
+              "answer": 239,
+              "clarify": 0,
+              "unknown": 17,
+              "invalid": 0
+            },
+            "double": {
+              "total": 256,
+              "correct": 47,
+              "wrong": 0,
+              "answer": 47,
+              "clarify": 0,
+              "unknown": 209,
+              "invalid": 0
+            },
+            "otherOwner": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 256,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "novel": {
+              "total": 256,
+              "correct": 251,
+              "wrong": 5,
+              "answer": 5,
+              "clarify": 0,
+              "unknown": 251,
+              "invalid": 0
+            },
+            "shortTypo": {
+              "total": 256,
+              "correct": 242,
+              "wrong": 0,
+              "answer": 242,
+              "clarify": 0,
+              "unknown": 14,
+              "invalid": 0
+            },
+            "ambiguous": {
+              "total": 256,
+              "correct": 232,
+              "wrong": 0,
+              "answer": 0,
+              "clarify": 232,
+              "unknown": 24,
+              "invalid": 0
+            },
+            "exact": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 256,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0
+            }
+          },
+          "errors": {
+            "double": {
+              "text": "Где мятный чеоман дмитрия?",
+              "context": null,
+              "expected": {
+                "status": "answer",
+                "key": "мятный чемодан дмитрия",
+                "value": "под стулом"
+              },
+              "received": {
+                "status": "unknown",
+                "reason": "нет записи"
+              }
+            },
+            "shortTypo": {
+              "text": "Где стаиан артёма?",
+              "context": null,
+              "expected": {
+                "status": "answer",
+                "key": "небесный стакан артёма",
+                "value": "в машине"
+              },
+              "received": {
+                "status": "unknown",
+                "reason": "нет записи"
+              }
+            },
+            "short": {
+              "text": "Где чемодан софьи?",
+              "context": null,
+              "expected": {
+                "status": "answer",
+                "key": "тёмно-синий чемодан софьи",
+                "value": "под маленьким стулом"
+              },
+              "received": {
+                "status": "unknown",
+                "reason": "нет записи"
+              }
+            },
+            "ambiguous": {
+              "text": "Где стакан михаила?",
+              "context": null,
+              "expected": {
+                "status": "clarify"
+              },
+              "received": {
+                "status": "unknown",
+                "reason": "нет записи"
+              }
+            },
+            "novel": {
+              "text": "Где янтарный меч евгения?",
+              "context": null,
+              "expected": {
+                "status": "unknown"
+              },
+              "received": {
+                "status": "answer",
+                "key": "янтарный мяч евгения",
+                "value": "в шкафу",
+                "score": 1,
+                "exact": false,
+                "pronoun": false
+              }
+            }
+          }
+        },
+        "dialogue": {
+          "groups": {
+            "typo": {
+              "total": 256,
+              "correct": 64,
+              "answer": 64,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 192,
+              "yes": 192,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "color": {
+              "total": 256,
+              "correct": 256,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 256,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "owner": {
+              "total": 256,
+              "correct": 256,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 256,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "noContext": {
+              "total": 256,
+              "correct": 256,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 256,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "pronoun": {
+              "total": 256,
+              "correct": 256,
+              "answer": 256,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "short": {
+              "total": 256,
+              "correct": 256,
+              "answer": 256,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "double": {
+              "total": 256,
+              "correct": 0,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 209,
+              "invalid": 0,
+              "confirm": 47,
+              "yes": 47,
+              "no": 0,
+              "after": 47,
+              "afterWrong": 0
+            },
+            "otherOwner": {
+              "total": 256,
+              "correct": 256,
+              "answer": 256,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "novel": {
+              "total": 256,
+              "correct": 251,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 251,
+              "invalid": 0,
+              "confirm": 5,
+              "yes": 0,
+              "no": 5,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "shortTypo": {
+              "total": 256,
+              "correct": 59,
+              "answer": 59,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 14,
+              "invalid": 0,
+              "confirm": 183,
+              "yes": 183,
+              "no": 0,
+              "after": 242,
+              "afterWrong": 0
+            },
+            "ambiguous": {
+              "total": 256,
+              "correct": 256,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 256,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "exact": {
+              "total": 256,
+              "correct": 256,
+              "answer": 256,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            }
+          },
+          "bytes": 430080,
+          "records": 1024
+        }
+      }
+    },
+    {
+      "seed": 4337,
+      "hash": "e1d65027d87ebd849900b0900b7d51d055a4884e5588ebc1876836585f629d96",
+      "models": {
+        "edit": {
+          "bytes": 430080,
+          "records": 1024,
+          "writes": {
+            "written": 1024,
+            "edited": 256,
+            "invalid": 0
+          },
+          "groups": {
+            "ambiguous": {
+              "total": 256,
+              "correct": 242,
+              "wrong": 0,
+              "answer": 0,
+              "clarify": 242,
+              "unknown": 14,
+              "invalid": 0
+            },
+            "double": {
+              "total": 256,
+              "correct": 44,
+              "wrong": 0,
+              "answer": 44,
+              "clarify": 0,
+              "unknown": 212,
+              "invalid": 0
+            },
+            "otherOwner": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 256,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "owner": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 0,
+              "clarify": 0,
+              "unknown": 256,
+              "invalid": 0
+            },
+            "color": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 0,
+              "clarify": 0,
+              "unknown": 256,
+              "invalid": 0
+            },
+            "shortTypo": {
+              "total": 256,
+              "correct": 248,
+              "wrong": 0,
+              "answer": 248,
+              "clarify": 0,
+              "unknown": 8,
+              "invalid": 0
+            },
+            "pronoun": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 256,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "novel": {
+              "total": 256,
+              "correct": 249,
+              "wrong": 7,
+              "answer": 7,
+              "clarify": 0,
+              "unknown": 249,
+              "invalid": 0
+            },
+            "typo": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 256,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "short": {
+              "total": 256,
+              "correct": 244,
+              "wrong": 0,
+              "answer": 244,
+              "clarify": 0,
+              "unknown": 12,
+              "invalid": 0
+            },
+            "exact": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 256,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "noContext": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 0,
+              "clarify": 256,
+              "unknown": 0,
+              "invalid": 0
+            }
+          },
+          "errors": {
+            "double": {
+              "text": "Где дымчатый досттюм алексея?",
+              "context": null,
+              "expected": {
+                "status": "answer",
+                "key": "дымчатый костюм алексея",
+                "value": "в кладовой"
+              },
+              "received": {
+                "status": "unknown",
+                "reason": "нет записи"
+              }
+            },
+            "short": {
+              "text": "Где стакан андрея?",
+              "context": null,
+              "expected": {
+                "status": "answer",
+                "key": "дымчатый стакан андрея",
+                "value": "в коридоре"
+              },
+              "received": {
+                "status": "unknown",
+                "reason": "нет записи"
+              }
+            },
+            "shortTypo": {
+              "text": "Где сакан михаила?",
+              "context": null,
+              "expected": {
+                "status": "answer",
+                "key": "бирюзово-синий стакан михаила",
+                "value": "на тумбе"
+              },
+              "received": {
+                "status": "unknown",
+                "reason": "нет записи"
+              }
+            },
+            "novel": {
+              "text": "Где бирюзово-синий зонд андрея?",
+              "context": null,
+              "expected": {
+                "status": "unknown"
+              },
+              "received": {
+                "status": "answer",
+                "key": "бирюзово-синий зонт андрея",
+                "value": "под большим креслом",
+                "score": 1,
+                "exact": false,
+                "pronoun": false
+              }
+            },
+            "ambiguous": {
+              "text": "Где чемодан марии?",
+              "context": null,
+              "expected": {
+                "status": "clarify"
+              },
+              "received": {
+                "status": "unknown",
+                "reason": "нет записи"
+              }
+            }
+          }
+        },
+        "dialogue": {
+          "groups": {
+            "ambiguous": {
+              "total": 256,
+              "correct": 256,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 256,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "double": {
+              "total": 256,
+              "correct": 2,
+              "answer": 2,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 212,
+              "invalid": 0,
+              "confirm": 42,
+              "yes": 42,
+              "no": 0,
+              "after": 44,
+              "afterWrong": 0
+            },
+            "otherOwner": {
+              "total": 256,
+              "correct": 256,
+              "answer": 256,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "owner": {
+              "total": 256,
+              "correct": 256,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 256,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "color": {
+              "total": 256,
+              "correct": 256,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 256,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "shortTypo": {
+              "total": 256,
+              "correct": 61,
+              "answer": 61,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 8,
+              "invalid": 0,
+              "confirm": 187,
+              "yes": 187,
+              "no": 0,
+              "after": 248,
+              "afterWrong": 0
+            },
+            "pronoun": {
+              "total": 256,
+              "correct": 256,
+              "answer": 256,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "novel": {
+              "total": 256,
+              "correct": 249,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 249,
+              "invalid": 0,
+              "confirm": 7,
+              "yes": 0,
+              "no": 7,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "typo": {
+              "total": 256,
+              "correct": 64,
+              "answer": 64,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 192,
+              "yes": 192,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "short": {
+              "total": 256,
+              "correct": 256,
+              "answer": 256,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "exact": {
+              "total": 256,
+              "correct": 256,
+              "answer": 256,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "noContext": {
+              "total": 256,
+              "correct": 256,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 256,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            }
+          },
+          "bytes": 430080,
+          "records": 1024
+        }
+      }
+    },
+    {
+      "seed": 4363,
+      "hash": "2cb20b27a80e92a01d164e3814328b7b509ad91a102c5748c73c24302fa19658",
+      "models": {
+        "edit": {
+          "bytes": 430080,
+          "records": 1024,
+          "writes": {
+            "written": 1024,
+            "edited": 256,
+            "invalid": 0
+          },
+          "groups": {
+            "otherOwner": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 256,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "short": {
+              "total": 256,
+              "correct": 232,
+              "wrong": 0,
+              "answer": 232,
+              "clarify": 0,
+              "unknown": 24,
+              "invalid": 0
+            },
+            "typo": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 256,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "color": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 0,
+              "clarify": 0,
+              "unknown": 256,
+              "invalid": 0
+            },
+            "pronoun": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 256,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "double": {
+              "total": 256,
+              "correct": 41,
+              "wrong": 0,
+              "answer": 41,
+              "clarify": 0,
+              "unknown": 215,
+              "invalid": 0
+            },
+            "ambiguous": {
+              "total": 256,
+              "correct": 246,
+              "wrong": 0,
+              "answer": 0,
+              "clarify": 246,
+              "unknown": 10,
+              "invalid": 0
+            },
+            "novel": {
+              "total": 256,
+              "correct": 251,
+              "wrong": 5,
+              "answer": 5,
+              "clarify": 0,
+              "unknown": 251,
+              "invalid": 0
+            },
+            "shortTypo": {
+              "total": 256,
+              "correct": 242,
+              "wrong": 0,
+              "answer": 242,
+              "clarify": 0,
+              "unknown": 14,
+              "invalid": 0
+            },
+            "owner": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 0,
+              "clarify": 0,
+              "unknown": 256,
+              "invalid": 0
+            },
+            "noContext": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 0,
+              "clarify": 256,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "exact": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 256,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0
+            }
+          },
+          "errors": {
+            "novel": {
+              "text": "Где пурпурный зонд никиты?",
+              "context": null,
+              "expected": {
+                "status": "unknown"
+              },
+              "received": {
+                "status": "answer",
+                "key": "пурпурный зонт никиты",
+                "value": "под диваном",
+                "score": 1,
+                "exact": false,
+                "pronoun": false
+              }
+            },
+            "short": {
+              "text": "Где чемодан елены?",
+              "context": null,
+              "expected": {
+                "status": "answer",
+                "key": "серебряный чемодан елены",
+                "value": "на диване"
+              },
+              "received": {
+                "status": "unknown",
+                "reason": "нет записи"
+              }
+            },
+            "double": {
+              "text": "Где пурпурный хеенал ирины?",
+              "context": null,
+              "expected": {
+                "status": "answer",
+                "key": "пурпурный пенал ирины",
+                "value": "в коридоре"
+              },
+              "received": {
+                "status": "unknown",
+                "reason": "нет записи"
+              }
+            },
+            "shortTypo": {
+              "text": "Где чемодаан антона?",
+              "context": null,
+              "expected": {
+                "status": "answer",
+                "key": "бежево-серый чемодан антона",
+                "value": "под стулом"
+              },
+              "received": {
+                "status": "unknown",
+                "reason": "нет записи"
+              }
+            },
+            "ambiguous": {
+              "text": "Где стакан ирины?",
+              "context": null,
+              "expected": {
+                "status": "clarify"
+              },
+              "received": {
+                "status": "unknown",
+                "reason": "нет записи"
+              }
+            }
+          }
+        },
+        "dialogue": {
+          "groups": {
+            "otherOwner": {
+              "total": 256,
+              "correct": 256,
+              "answer": 256,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "short": {
+              "total": 256,
+              "correct": 256,
+              "answer": 256,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "typo": {
+              "total": 256,
+              "correct": 64,
+              "answer": 64,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 192,
+              "yes": 192,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "color": {
+              "total": 256,
+              "correct": 256,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 256,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "pronoun": {
+              "total": 256,
+              "correct": 256,
+              "answer": 256,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "double": {
+              "total": 256,
+              "correct": 1,
+              "answer": 1,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 215,
+              "invalid": 0,
+              "confirm": 40,
+              "yes": 40,
+              "no": 0,
+              "after": 41,
+              "afterWrong": 0
+            },
+            "ambiguous": {
+              "total": 256,
+              "correct": 256,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 256,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "novel": {
+              "total": 256,
+              "correct": 251,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 251,
+              "invalid": 0,
+              "confirm": 5,
+              "yes": 0,
+              "no": 5,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "shortTypo": {
+              "total": 256,
+              "correct": 58,
+              "answer": 58,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 14,
+              "invalid": 0,
+              "confirm": 184,
+              "yes": 184,
+              "no": 0,
+              "after": 242,
+              "afterWrong": 0
+            },
+            "owner": {
+              "total": 256,
+              "correct": 256,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 256,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "noContext": {
+              "total": 256,
+              "correct": 256,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 256,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "exact": {
+              "total": 256,
+              "correct": 256,
+              "answer": 256,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            }
+          },
+          "bytes": 430080,
+          "records": 1024
+        }
+      }
+    },
+    {
+      "seed": 4391,
+      "hash": "7f9127b2117ed1b46e8fbdc0fc5796e1f426f543d3dd3724d8167ce810e3cb9a",
+      "models": {
+        "edit": {
+          "bytes": 430080,
+          "records": 1024,
+          "writes": {
+            "written": 1024,
+            "edited": 256,
+            "invalid": 0
+          },
+          "groups": {
+            "exact": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 256,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "ambiguous": {
+              "total": 256,
+              "correct": 237,
+              "wrong": 0,
+              "answer": 0,
+              "clarify": 237,
+              "unknown": 19,
+              "invalid": 0
+            },
+            "novel": {
+              "total": 256,
+              "correct": 253,
+              "wrong": 3,
+              "answer": 3,
+              "clarify": 0,
+              "unknown": 253,
+              "invalid": 0
+            },
+            "pronoun": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 256,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "otherOwner": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 256,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "noContext": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 0,
+              "clarify": 256,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "shortTypo": {
+              "total": 256,
+              "correct": 246,
+              "wrong": 0,
+              "answer": 246,
+              "clarify": 0,
+              "unknown": 10,
+              "invalid": 0
+            },
+            "short": {
+              "total": 256,
+              "correct": 242,
+              "wrong": 0,
+              "answer": 242,
+              "clarify": 0,
+              "unknown": 14,
+              "invalid": 0
+            },
+            "double": {
+              "total": 256,
+              "correct": 42,
+              "wrong": 0,
+              "answer": 42,
+              "clarify": 0,
+              "unknown": 214,
+              "invalid": 0
+            },
+            "typo": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 256,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0
+            },
+            "owner": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 0,
+              "clarify": 0,
+              "unknown": 256,
+              "invalid": 0
+            },
+            "color": {
+              "total": 256,
+              "correct": 256,
+              "wrong": 0,
+              "answer": 0,
+              "clarify": 0,
+              "unknown": 256,
+              "invalid": 0
+            }
+          },
+          "errors": {
+            "double": {
+              "text": "Где бордово-красный кшоелк ларисы?",
+              "context": null,
+              "expected": {
+                "status": "answer",
+                "key": "бордово-красный кошелёк ларисы",
+                "value": "в кладовой"
+              },
+              "received": {
+                "status": "unknown",
+                "reason": "нет записи"
+              }
+            },
+            "ambiguous": {
+              "text": "Где чемодан дмитрия?",
+              "context": null,
+              "expected": {
+                "status": "clarify"
+              },
+              "received": {
+                "status": "unknown",
+                "reason": "нет записи"
+              }
+            },
+            "short": {
+              "text": "Где чемодан бориса?",
+              "context": null,
+              "expected": {
+                "status": "answer",
+                "key": "сиренево-синий чемодан бориса",
+                "value": "у синей двери"
+              },
+              "received": {
+                "status": "unknown",
+                "reason": "нет записи"
+              }
+            },
+            "shortTypo": {
+              "text": "Где чемлдан бориса?",
+              "context": null,
+              "expected": {
+                "status": "answer",
+                "key": "сиренево-синий чемодан бориса",
+                "value": "у синей двери"
+              },
+              "received": {
+                "status": "unknown",
+                "reason": "нет записи"
+              }
+            },
+            "novel": {
+              "text": "Где оливковый меч юлии?",
+              "context": null,
+              "expected": {
+                "status": "unknown"
+              },
+              "received": {
+                "status": "answer",
+                "key": "оливковый мяч юлии",
+                "value": "в машине",
+                "score": 1,
+                "exact": false,
+                "pronoun": false
+              }
+            }
+          }
+        },
+        "dialogue": {
+          "groups": {
+            "exact": {
+              "total": 256,
+              "correct": 256,
+              "answer": 256,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "ambiguous": {
+              "total": 256,
+              "correct": 256,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 256,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "novel": {
+              "total": 256,
+              "correct": 253,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 253,
+              "invalid": 0,
+              "confirm": 3,
+              "yes": 0,
+              "no": 3,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "pronoun": {
+              "total": 256,
+              "correct": 256,
+              "answer": 256,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "otherOwner": {
+              "total": 256,
+              "correct": 256,
+              "answer": 256,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "noContext": {
+              "total": 256,
+              "correct": 256,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 256,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "shortTypo": {
+              "total": 256,
+              "correct": 62,
+              "answer": 62,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 10,
+              "invalid": 0,
+              "confirm": 184,
+              "yes": 184,
+              "no": 0,
+              "after": 246,
+              "afterWrong": 0
+            },
+            "short": {
+              "total": 256,
+              "correct": 256,
+              "answer": 256,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "double": {
+              "total": 256,
+              "correct": 0,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 214,
+              "invalid": 0,
+              "confirm": 42,
+              "yes": 42,
+              "no": 0,
+              "after": 42,
+              "afterWrong": 0
+            },
+            "typo": {
+              "total": 256,
+              "correct": 64,
+              "answer": 64,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 0,
+              "invalid": 0,
+              "confirm": 192,
+              "yes": 192,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "owner": {
+              "total": 256,
+              "correct": 256,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 256,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            },
+            "color": {
+              "total": 256,
+              "correct": 256,
+              "answer": 0,
+              "wrong": 0,
+              "clarify": 0,
+              "unknown": 256,
+              "invalid": 0,
+              "confirm": 0,
+              "yes": 0,
+              "no": 0,
+              "after": 256,
+              "afterWrong": 0
+            }
+          },
+          "bytes": 430080,
+          "records": 1024
+        }
+      }
+    }
+  ]
+}

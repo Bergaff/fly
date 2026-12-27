@@ -11,10 +11,12 @@ const unfamiliar=[
   'бинт жилет ключик столик стульчик фонарь метр утёнок паспортник совет компот маркер пульт коврик стакан зонт пояс лист сапог кабель',
   'меч зонд стаканчик шлемофон блок куб канал чехол свисток билет прибор ключ альманах пульт телефончик самовар микрофон молоток стол глобус'
 ].map(s=>s.split(' '));
+const follow=[4313,4337,4363,4391];
+const freshColors='лазурный гранатовый мятный небесный тёмно-синий янтарный бирюзово-синий сливовый кремовый салатовый малиновый дымчатый изумрудный вишнёвый бежево-серый песочный серебряный пурпурный стальной шоколадный бордово-красный медовый сиренево-синий оливковый'.split(' ');
 function generate(seed){
-  const tuning=calibration.includes(seed),which=tuning?calibration:test;
+  const tuning=calibration.includes(seed),which=tuning?calibration:follow.includes(seed)?follow:test;
   if(!which.includes(seed))throw Error('Unknown stream');
-  const start=which.indexOf(seed)*6,palette=colors.slice(start,start+6);
+  const start=which.indexOf(seed)*6,palette=(which===follow?freshColors:colors).slice(start,start+6);
   const items=tuning?practice:objects;
   const rand=random32(seed),mix=a=>shuffled(a,rand),index=n=>Math.floor(rand()*n),pick=a=>a[index(a.length)];
   const range=n=>Array.from({length:n},(_,i)=>i);
@@ -87,4 +89,4 @@ function generate(seed){
   }
   return {initial,edits,queries:mix(queries)};
 }
-module.exports={generate,calibration,test,noisy};
+module.exports={generate,calibration,test,noisy,follow};
