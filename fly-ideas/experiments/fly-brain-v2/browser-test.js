@@ -1,0 +1,62 @@
+'use strict';
+// Optional offline UI test. Requires Playwright and a Chromium executable.
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+async function check(){
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined});
+  try{
+    const page=await browser.newPage({offline:true,viewport:{width:1250,height:940}});
+    const errors=[];
+    page.on('pageerror',err=>errors.push(err.message));
+    page.on('request',req=>errors.push(req.url()));
+    await page.setContent(fs.readFileSync('brain.html','utf8'));
+    assert.deepEqual(errors,[]);
+    const checkReply=async reply=>assert.equal(await page.textContent('#reply'),reply);
+    const enter=async msg=>{await page.fill('#message',msg);await page.press('#message','Enter');};
+    await checkReply('Память пуста');
+    await page.click('#prompt button');
+    await checkReply('в шкафу');
+    await page.click('#ask');
+    await checkReply('в шкафу');
+    await page.click('#other');
+    await checkReply('Не знаю');
+    await page.selectOption('#guard','raw');
+    await checkReply('в шкафу');
+    await page.selectOption('#guard','wide');
+    await checkReply('Не знаю');
+    await page.selectOption('#guard','score');
+    await checkReply('Не знаю');
+    if(process.env.SHOT)await page.screenshot({path:process.env.SHOT,fullPage:true});
+    await page.click('#discuss');
+    await checkReply('в машине');
+    const old=await page.textContent('#authors');
+    await page.click('#first');
+    assert(await page.isDisabled('#first'));
+    assert.notEqual(await page.textContent('#authors'),old);
+    await page.click('#ask');
+    await checkReply('в машине');
+    await enter('Где зелёный чемодан?');
+    await checkReply('Не знаю');
+    await enter('Красный мяч лежит на столе.');
+    await enter('Красный мяч теперь на кухне.');
+    await enter('Где лежит красный мяч?');
+    await checkReply('на кухне');
+    assert.equal(await page.textContent('#study tr:nth-child(2) td:nth-child(2)'),'89,82%');
+    await page.selectOption('#regime','load');
+    assert.equal(await page.textContent('#study tr:nth-child(2) td:nth-child(2)'),'54,10%');
+    await enter('Жёлтый чемодан Анны лежит на диване.');
+    await enter('Где спрятан жёлтый чемодан Анны?');
+    await checkReply('на диване');
+    await enter('Куда положили жёлтый чемодан Анны?');
+    await checkReply('на диване');
+    await page.setViewportSize({width:360,height:800});
+    await page.click('#clear');
+    await checkReply('Память пуста');
+    await page.click('#ask');
+    await checkReply('Не знаю');
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=360));
+    assert.deepEqual(errors,[]);
+    console.log('Offline Chromium OK');
+  }finally{await browser.close();}
+}
+check().catch(err=>{console.error(err);process.exitCode=1;});

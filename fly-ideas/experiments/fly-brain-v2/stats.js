@@ -16,7 +16,8 @@ function summarize(runs,layout){
 if(typeof module!=='undefined'){
   module.exports={pooled,summarize};
   if(require.main===module){
-    const {runs,load}=require('./results.json');
+    const extra=process.argv.includes('--extra');
+    const {runs,load}=extra?require('./followup.json'):require('./results.json');
     const fmt=(n,d)=>n+'/'+d+' ('+(100*n/d).toFixed(2)+'%)';
     for(const layout of ['real','shuffle','random','load']){
       const rows=layout==='load'?[load]:runs.filter(r=>r.layout===layout);
@@ -30,7 +31,7 @@ if(typeof module!=='undefined'){
     const rows=runs.filter(r=>r.layout==='real');
     for(const name of Object.keys(rows[0].questions.full)){
       console.log(name,'parsed and correct for old, plain, full. False near/other for full');
-      for(const reader of ['old','plain','full']){
+      for(const reader of Object.keys(rows[0].questions)){
         const q=rows.map(r=>r.questions[reader][name]),k=pooled(q.map(v=>v.known));
         console.log(reader,k.parsed,fmt(k.correct,k.total),reader==='full'?['near','other'].map(g=>pooled(q.map(v=>v[g])).answers):'');
       }
