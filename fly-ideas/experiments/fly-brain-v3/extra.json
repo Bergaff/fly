@@ -1,0 +1,1030 @@
+{
+  "node": "v24.22.3",
+  "source": [
+    "1fb4778604aea7f84e081caef650a40b4f86d546cb5ca7afa7da4ee2927e09b8",
+    "15edb2ebf541cbd42737666437d94cba68c7537ee6d994e8792e6ab94683c0b4",
+    "7f7fc03a203eabc10c6b9f7e1111554ebef925cb4c6ce473a7c2d33786517496"
+  ],
+  "runs": [
+    {
+      "seed": 3301,
+      "hash": "5faeb0ea3758deb1105eab045291411e343abcb3bc3a903896fae54fbba93364",
+      "results": {
+        "base": {
+          "bytes": 1048184,
+          "rejected": 0,
+          "checks": [
+            {
+              "n": 1024,
+              "correct": 979,
+              "changed": 254,
+              "stale": 1,
+              "first": 979,
+              "last": 979,
+              "refused": 0,
+              "initial": 979,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 4096,
+              "correct": 2976,
+              "changed": 795,
+              "stale": 11,
+              "first": 601,
+              "last": 921,
+              "refused": 0,
+              "initial": 979,
+              "lost": 396,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 16384,
+              "correct": 5687,
+              "changed": 1481,
+              "stale": 139,
+              "first": 192,
+              "last": 822,
+              "refused": 0,
+              "initial": 979,
+              "lost": 792,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 32768,
+              "correct": 7080,
+              "changed": 1846,
+              "stale": 283,
+              "first": 92,
+              "last": 790,
+              "refused": 0,
+              "initial": 979,
+              "lost": 888,
+              "falseAnswers": 14,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            }
+          ]
+        },
+        "four": {
+          "bytes": 1048184,
+          "rejected": 0,
+          "checks": [
+            {
+              "n": 1024,
+              "correct": 1024,
+              "changed": 256,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 4096,
+              "correct": 3996,
+              "changed": 1009,
+              "stale": 0,
+              "first": 973,
+              "last": 1020,
+              "refused": 1,
+              "initial": 1024,
+              "lost": 51,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 1
+            },
+            {
+              "n": 16384,
+              "correct": 12462,
+              "changed": 3141,
+              "stale": 29,
+              "first": 570,
+              "last": 1002,
+              "refused": 27,
+              "initial": 1024,
+              "lost": 454,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 2973
+            },
+            {
+              "n": 32768,
+              "correct": 18201,
+              "changed": 4617,
+              "stale": 117,
+              "first": 350,
+              "last": 985,
+              "refused": 97,
+              "initial": 1024,
+              "lost": 674,
+              "falseAnswers": 14,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 40194
+            }
+          ]
+        },
+        "scatter": {
+          "bytes": 1048184,
+          "rejected": 0,
+          "checks": [
+            {
+              "n": 1024,
+              "correct": 1024,
+              "changed": 256,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 4096,
+              "correct": 4096,
+              "changed": 1024,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 6
+            },
+            {
+              "n": 16384,
+              "correct": 15530,
+              "changed": 3903,
+              "stale": 5,
+              "first": 901,
+              "last": 1019,
+              "refused": 9,
+              "initial": 1024,
+              "lost": 123,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 7290
+            },
+            {
+              "n": 32768,
+              "correct": 25861,
+              "changed": 6521,
+              "stale": 38,
+              "first": 604,
+              "last": 1014,
+              "refused": 50,
+              "initial": 1024,
+              "lost": 420,
+              "falseAnswers": 14,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 66971
+            }
+          ]
+        },
+        "randomFour": {
+          "bytes": 1000192,
+          "rejected": 0,
+          "checks": [
+            {
+              "n": 1024,
+              "correct": 1024,
+              "changed": 256,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 4096,
+              "correct": 4096,
+              "changed": 1024,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 16384,
+              "correct": 16381,
+              "changed": 4095,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 11
+            },
+            {
+              "n": 32768,
+              "correct": 32068,
+              "changed": 8016,
+              "stale": 1,
+              "first": 961,
+              "last": 1024,
+              "refused": 9,
+              "initial": 1024,
+              "lost": 63,
+              "falseAnswers": 14,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 880
+            }
+          ]
+        },
+        "compact": {
+          "bytes": 1048576,
+          "rejected": 0,
+          "checks": [
+            {
+              "n": 1024,
+              "correct": 1024,
+              "changed": 256,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 4096,
+              "correct": 4096,
+              "changed": 1024,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 16384,
+              "correct": 16384,
+              "changed": 4096,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 32768,
+              "correct": 32768,
+              "changed": 8192,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            }
+          ]
+        }
+      },
+      "fullDataBytes": 787862,
+      "tableSizes": [
+        32768
+      ]
+    },
+    {
+      "seed": 3331,
+      "hash": "a4944112f08d7edbb5f2e9de611a48d65c0cbdf8213f0855a4ae949e442d3b26",
+      "results": {
+        "base": {
+          "bytes": 1048184,
+          "rejected": 0,
+          "checks": [
+            {
+              "n": 1024,
+              "correct": 983,
+              "changed": 254,
+              "stale": 0,
+              "first": 983,
+              "last": 983,
+              "refused": 0,
+              "initial": 983,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 4096,
+              "correct": 2958,
+              "changed": 771,
+              "stale": 8,
+              "first": 615,
+              "last": 912,
+              "refused": 0,
+              "initial": 983,
+              "lost": 386,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 16384,
+              "correct": 5467,
+              "changed": 1425,
+              "stale": 139,
+              "first": 172,
+              "last": 795,
+              "refused": 0,
+              "initial": 983,
+              "lost": 816,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 32768,
+              "correct": 6585,
+              "changed": 1754,
+              "stale": 297,
+              "first": 96,
+              "last": 747,
+              "refused": 0,
+              "initial": 983,
+              "lost": 888,
+              "falseAnswers": 12,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            }
+          ]
+        },
+        "four": {
+          "bytes": 1048184,
+          "rejected": 0,
+          "checks": [
+            {
+              "n": 1024,
+              "correct": 1023,
+              "changed": 256,
+              "stale": 0,
+              "first": 1023,
+              "last": 1023,
+              "refused": 0,
+              "initial": 1023,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 4096,
+              "correct": 3945,
+              "changed": 1000,
+              "stale": 2,
+              "first": 957,
+              "last": 1018,
+              "refused": 1,
+              "initial": 1023,
+              "lost": 67,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 2
+            },
+            {
+              "n": 16384,
+              "correct": 11825,
+              "changed": 3029,
+              "stale": 40,
+              "first": 570,
+              "last": 990,
+              "refused": 29,
+              "initial": 1023,
+              "lost": 453,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 5110
+            },
+            {
+              "n": 32768,
+              "correct": 17811,
+              "changed": 4526,
+              "stale": 141,
+              "first": 351,
+              "last": 975,
+              "refused": 110,
+              "initial": 1023,
+              "lost": 672,
+              "falseAnswers": 12,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 54863
+            }
+          ]
+        },
+        "scatter": {
+          "bytes": 1048184,
+          "rejected": 0,
+          "checks": [
+            {
+              "n": 1024,
+              "correct": 1024,
+              "changed": 256,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 4096,
+              "correct": 4093,
+              "changed": 1024,
+              "stale": 0,
+              "first": 1023,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 1,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 30
+            },
+            {
+              "n": 16384,
+              "correct": 15415,
+              "changed": 3870,
+              "stale": 4,
+              "first": 877,
+              "last": 1022,
+              "refused": 12,
+              "initial": 1024,
+              "lost": 147,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 11188
+            },
+            {
+              "n": 32768,
+              "correct": 25343,
+              "changed": 6452,
+              "stale": 37,
+              "first": 573,
+              "last": 1012,
+              "refused": 59,
+              "initial": 1024,
+              "lost": 451,
+              "falseAnswers": 12,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 87836
+            }
+          ]
+        },
+        "randomFour": {
+          "bytes": 1000192,
+          "rejected": 0,
+          "checks": [
+            {
+              "n": 1024,
+              "correct": 1024,
+              "changed": 256,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 4096,
+              "correct": 4096,
+              "changed": 1024,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 16384,
+              "correct": 16378,
+              "changed": 4095,
+              "stale": 0,
+              "first": 1022,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 2,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 23
+            },
+            {
+              "n": 32768,
+              "correct": 31980,
+              "changed": 8001,
+              "stale": 2,
+              "first": 951,
+              "last": 1023,
+              "refused": 13,
+              "initial": 1024,
+              "lost": 73,
+              "falseAnswers": 12,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 839
+            }
+          ]
+        },
+        "compact": {
+          "bytes": 1048576,
+          "rejected": 0,
+          "checks": [
+            {
+              "n": 1024,
+              "correct": 1024,
+              "changed": 256,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 4096,
+              "correct": 4096,
+              "changed": 1024,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 16384,
+              "correct": 16384,
+              "changed": 4096,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 32768,
+              "correct": 32768,
+              "changed": 8192,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            }
+          ]
+        }
+      },
+      "fullDataBytes": 787463,
+      "tableSizes": [
+        32768
+      ]
+    },
+    {
+      "seed": 3373,
+      "hash": "d0e26e310b24494eb2c5fcf597f5a07061b04ecf2e1bf94be42153754eb29115",
+      "results": {
+        "base": {
+          "bytes": 1048184,
+          "rejected": 0,
+          "checks": [
+            {
+              "n": 1024,
+              "correct": 961,
+              "changed": 251,
+              "stale": 0,
+              "first": 961,
+              "last": 961,
+              "refused": 0,
+              "initial": 961,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 4096,
+              "correct": 2809,
+              "changed": 741,
+              "stale": 14,
+              "first": 543,
+              "last": 893,
+              "refused": 0,
+              "initial": 961,
+              "lost": 434,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 16384,
+              "correct": 5258,
+              "changed": 1362,
+              "stale": 144,
+              "first": 161,
+              "last": 782,
+              "refused": 0,
+              "initial": 961,
+              "lost": 808,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 32768,
+              "correct": 6655,
+              "changed": 1728,
+              "stale": 287,
+              "first": 84,
+              "last": 713,
+              "refused": 0,
+              "initial": 961,
+              "lost": 881,
+              "falseAnswers": 14,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            }
+          ]
+        },
+        "four": {
+          "bytes": 1048184,
+          "rejected": 0,
+          "checks": [
+            {
+              "n": 1024,
+              "correct": 1024,
+              "changed": 256,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 4096,
+              "correct": 3917,
+              "changed": 991,
+              "stale": 1,
+              "first": 935,
+              "last": 1019,
+              "refused": 3,
+              "initial": 1024,
+              "lost": 89,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 11
+            },
+            {
+              "n": 16384,
+              "correct": 11711,
+              "changed": 2936,
+              "stale": 37,
+              "first": 557,
+              "last": 978,
+              "refused": 25,
+              "initial": 1024,
+              "lost": 467,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 5039
+            },
+            {
+              "n": 32768,
+              "correct": 16815,
+              "changed": 4271,
+              "stale": 141,
+              "first": 312,
+              "last": 962,
+              "refused": 79,
+              "initial": 1024,
+              "lost": 712,
+              "falseAnswers": 14,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 53470
+            }
+          ]
+        },
+        "scatter": {
+          "bytes": 1048184,
+          "rejected": 0,
+          "checks": [
+            {
+              "n": 1024,
+              "correct": 1024,
+              "changed": 256,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 4096,
+              "correct": 4095,
+              "changed": 1024,
+              "stale": 0,
+              "first": 1023,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 1,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 43
+            },
+            {
+              "n": 16384,
+              "correct": 15234,
+              "changed": 3809,
+              "stale": 6,
+              "first": 855,
+              "last": 1022,
+              "refused": 11,
+              "initial": 1024,
+              "lost": 169,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 11118
+            },
+            {
+              "n": 32768,
+              "correct": 25012,
+              "changed": 6302,
+              "stale": 44,
+              "first": 542,
+              "last": 1018,
+              "refused": 58,
+              "initial": 1024,
+              "lost": 482,
+              "falseAnswers": 13,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 85947
+            }
+          ]
+        },
+        "randomFour": {
+          "bytes": 1000192,
+          "rejected": 0,
+          "checks": [
+            {
+              "n": 1024,
+              "correct": 1024,
+              "changed": 256,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 4096,
+              "correct": 4096,
+              "changed": 1024,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 16384,
+              "correct": 16383,
+              "changed": 4096,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 15
+            },
+            {
+              "n": 32768,
+              "correct": 32010,
+              "changed": 8019,
+              "stale": 2,
+              "first": 968,
+              "last": 1023,
+              "refused": 7,
+              "initial": 1024,
+              "lost": 56,
+              "falseAnswers": 14,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 758
+            }
+          ]
+        },
+        "compact": {
+          "bytes": 1048576,
+          "rejected": 0,
+          "checks": [
+            {
+              "n": 1024,
+              "correct": 1024,
+              "changed": 256,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 4096,
+              "correct": 4096,
+              "changed": 1024,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 16384,
+              "correct": 16384,
+              "changed": 4096,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            },
+            {
+              "n": 32768,
+              "correct": 32768,
+              "changed": 8192,
+              "stale": 0,
+              "first": 1024,
+              "last": 1024,
+              "refused": 0,
+              "initial": 1024,
+              "lost": 0,
+              "falseAnswers": 0,
+              "unknown": 4096,
+              "rejected": 0,
+              "clips": 0
+            }
+          ]
+        }
+      },
+      "fullDataBytes": 787937,
+      "tableSizes": [
+        32768
+      ]
+    }
+  ]
+}

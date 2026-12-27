@@ -6,6 +6,8 @@ function makeBanks({random32,topology,grams},parts){
     byte:{byte:true},four:{byte:true,copies:4},shuffle:{byte:true,copies:4,shuffle:true},
     random:{random:true},full:{table:'full'},finger:{table:'finger'}
   };
+  const extra={base:variants.base,four:variants.four,scatter:{byte:true,copies:4,scatter:true},
+    randomFour:{byte:true,copies:4,random:true},compact:{table:'compact'}};
   function hashKey(key,seed){
     let h=2166136261^seed;
     for(let i=0;i<key.length;i++)h=Math.imul(h^key.charCodeAt(i),16777619);
@@ -56,6 +58,10 @@ function makeBanks({random32,topology,grams},parts){
     while(ids.size<64)ids.add(Math.floor(rng()*cells));
     return Uint16Array.from(ids);
   }
+  function scatter(key,code){
+    const h=hashKey(key,7477);
+    return Uint16Array.from(code,i=>i+cells*(mix(h^Math.imul(i+1,0x9e3779b1))&3));
+  }
   class Filter{
     constructor(){this.bits=new Uint8Array(48*1024);}
     check(key,add=false){
@@ -82,10 +88,11 @@ function makeBanks({random32,topology,grams},parts){
     code(key){
       const {cfg,seed}=this;
       if(cfg.random)return randomCode(key,seed);
-      return this.graph.best(input(key,seed),cfg.split?route(key):-1,cfg.k||64);
+      const ids=this.graph.best(input(key,seed),cfg.split?route(key):-1,cfg.k||64);
+      return cfg.scatter?scatter(key,ids):ids;
     }
-    bank(key){return this.cfg.split||this.cfg.copies?route(key):0;}
-    offset(key){return this.cfg.copies?route(key)*cells*classes:0;}
+    bank(key){return this.cfg.scatter?null:(this.cfg.split||this.cfg.copies?route(key):0);}
+    offset(key){return this.cfg.copies&&!this.cfg.scatter?route(key)*cells*classes:0;}
     predict(code,offset){
       const scores=new Float64Array(classes),w=this.weights;
       for(const i of code){
@@ -148,10 +155,11 @@ function makeBanks({random32,topology,grams},parts){
     return data;
   }
   class Table{
-    constructor(full){
+    constructor(full,compact){
       this.full=full;
       this.size=0;this.end=0;
-      this.a=new Uint32Array(65536);
+      this.compact=compact;
+      this.a=compact?new Uint8Array(3*65536):new Uint32Array(65536);
       if(full)this.data=new Uint8Array(limit-this.a.byteLength);
       else{
         this.b=new Uint32Array(65536);
@@ -159,17 +167,27 @@ function makeBanks({random32,topology,grams},parts){
       }
     }
     get bytes(){return this.a.byteLength+(this.full?this.data.byteLength:this.b.byteLength+this.values.byteLength);}
+    pointer(slot){
+      if(!this.compact)return this.a[slot];
+      const i=slot*3;
+      return this.a[i]|(this.a[i+1]<<8)|(this.a[i+2]<<16);
+    }
+    point(slot,value){
+      if(!this.compact){this.a[slot]=value;return;}
+      const i=slot*3;
+      this.a[i]=value;this.a[i+1]=value>>>8;this.a[i+2]=value>>>16;
+    }
     find(key,label){
       const write=label!==undefined;
       const a=hashKey(key,7321),b=hashKey(key,9631);
       const bytes=this.full?pack(key):null;
       for(let i=0,slot=mix(a)&65535;i<65536;i++,slot=(slot+1)&65535){
         if(this.full){
-          let p=this.a[slot]-1;
+          let p=this.pointer(slot)-1;
           if(p<0){
             if(!write||bytes.length>255||this.end+2+bytes.length>this.data.length)return -1;
             p=this.end;
-            this.a[slot]=p+1;
+            this.point(slot,p+1);
             this.data[p]=bytes.length;
             this.data.set(bytes,p+2);
             this.end+=bytes.length+2;
@@ -199,12 +217,12 @@ function makeBanks({random32,topology,grams},parts){
     }
   }
   function create(name,seed){
-    const cfg=variants[name];
-    const store=cfg.table?new Table(cfg.table==='full'):new Matrix(cfg,seed);
+    const cfg=variants[name]||extra[name];
+    const store=cfg.table?new Table(cfg.table!=='finger',cfg.table==='compact'):new Matrix(cfg,seed);
     if(store.bytes>limit)throw Error('Memory budget exceeded');
     return store;
   }
-  return {variants,create,route,input,limit,pack};
+  return {variants,extra,create,route,input,limit,pack,scatter};
 }
 if(typeof module!=='undefined')module.exports=makeBanks({...require('../fly-memory/topology'),
   grams:require('../fly-recall/recall').grams},require('../fly-memory/graph.json'));

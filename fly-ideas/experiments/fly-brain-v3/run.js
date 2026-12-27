@@ -2,13 +2,15 @@
 const fs=require('node:fs');
 const {createHash}=require('node:crypto');
 const {stream,seeds,checkpoints}=require('./stream');
-const {create,variants,input}=require('./banks');
+const {create,variants,extra,scatter,input}=require('./banks');
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 // The evaluator memoizes deterministic features for the repeated exact queries.
 // No model can look up training keys, targets or any other item's features.
 function features(models,key,seed){
   const x=input(key,seed),g=models.base.graph;
-  const base=g.best(x),split=g.best(x,models.split.bank(key));
+  const base=g.best(x);
+  if(models.scatter)return {base,four:base,scatter:scatter(key,base),randomFour:models.randomFour.code(key)};
+  const split=g.best(x,models.split.bank(key));
   return {base,split,thin:base.subarray(0,16),splitThin:split.subarray(0,16),
     byte:base,four:base,shuffle:models.shuffle.graph.best(x),random:models.random.code(key)};
 }
@@ -34,8 +36,8 @@ function evaluate(model,name,s,codes,n,wasCorrect){
   for(const key of s.unknown)counts.falseAnswers+=+(model.read(key)!==-1);
   return counts;
 }
-function trial(seed){
-  const s=stream(seed),names=Object.keys(variants),models={},correct={},codes=[],results={};
+function trial(seed,follow=false){
+  const s=stream(seed),names=Object.keys(follow?extra:variants),models={},correct={},codes=[],results={};
   for(const name of names){
     models[name]=create(name,seed);
     correct[name]=[];
@@ -63,20 +65,21 @@ function trial(seed){
     }
     console.error(seed,n,'done');
   }
-  return {seed,hash:digest(s),results,fullDataBytes:models.full.end,
-    tableSizes:[models.full.size,models.finger.size]};
+  return {seed,hash:digest(s),results,fullDataBytes:(models.full||models.compact).end,
+    tableSizes:follow?[models.compact.size]:[models.full.size,models.finger.size]};
 }
 if(require.main===module){
   const {Worker,isMainThread,workerData,parentPort}=require('node:worker_threads');
-  if(!isMainThread)parentPort.postMessage(trial(workerData));
+  if(!isMainThread)parentPort.postMessage(trial(workerData.seed,workerData.follow));
   else{
+    const follow=process.argv.includes('--extra'),ids=follow?[3301,3331,3373]:seeds;
     const launch=seed=>new Promise((resolve,reject)=>{
-      const w=new Worker(__filename,{workerData:seed});
+      const w=new Worker(__filename,{workerData:{seed,follow}});
       w.once('message',resolve);w.once('error',reject);
     });
     (async()=>{
-      const runs=await Promise.all(seeds.slice(0,2).map(launch));
-      runs.push(await launch(seeds[2]));
+      const runs=await Promise.all(ids.slice(0,2).map(launch));
+      runs.push(await launch(ids[2]));
       const files=['banks.js','stream.js','run.js'];
       console.log(JSON.stringify({node:process.version,source:files.map(f=>digest(fs.readFileSync(f,'utf8'))),runs},null,2));
     })().catch(e=>{console.error(e);process.exitCode=1;});

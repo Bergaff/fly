@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>FlyBrain AI · Испытание памяти</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#50686b;--green:#006554;--rule:#b6c8c0;--paper:#f6f7f1;--rust:#a74620;--tint:#e4ede6}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:auto}
+header,footer,.line,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.apart{justify-content:space-between}
+header,footer{padding:16px 0;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);border-bottom:0;font-size:13px;margin-top:24px}
+.tag,small,.count,.num{font:13px/1.5 'Courier New',monospace;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.tag{color:var(--green);font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(29px,4vw,47px);font-weight:550;letter-spacing:-.04em;margin:28px 0 10px;line-height:1.13}
+h2{font-size:21px;font-weight:600;margin:0}
+p{margin:6px 0 18px;max-width:85ch;color:var(--muted)}
+section{padding:20px 0;border-top:1px solid var(--rule)}
+input,button,select{font:inherit;color:inherit;border:1px solid #8da49e;border-radius:2px;background:transparent;padding:9px 12px;min-width:0}
+button,select,summary{cursor:pointer;font-size:15px;font-weight:550}
+button:hover{background:#e2ebe5}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c67036;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.primary{background:var(--green);border-color:var(--green);color:var(--paper)}
+.primary:hover{background:#004d41}
+nav{gap:7px;margin:12px 0}
+nav button,.small{padding:6px 11px;font-size:14px}
+nav button[aria-pressed=true]{background:var(--tint);border-color:var(--green);color:var(--green)}
+label{display:block;font-weight:550;margin-bottom:12px}
+input{display:block;width:100%;margin-top:5px;background:#fcfcf8;font-weight:400}
+.note{font-size:14px;color:var(--muted);margin:10px 0;max-width:100%}
+a,summary{color:var(--green)}
+details{padding:10px 0}
+.hint{background:var(--tint);padding:11px 16px;font-size:15px;margin-top:10px;overflow-wrap:anywhere}
+.columns{display:grid;grid-template-columns:41% 1fr;gap:5%;margin-top:18px}
+.columns>div{min-width:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{padding:10px;text-align:right;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+th{font-size:13px;color:var(--muted);font-weight:500;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+.columns{grid-template-columns:45% 51%;gap:4%}
+#watch{font-weight:550;font-size:20px;letter-spacing:-.02em;overflow-wrap:anywhere;line-height:1.3}
+#live td:nth-child(2){font-weight:600;max-width:180px}
+.ok{color:var(--green)} .error{color:var(--rust)}
+progress{width:100%;height:13px;accent-color:var(--green)}
+#live td,#live th{font-size:14px;padding:8px 5px}
+#study{min-width:800px}
+#study tr.main td{background:var(--tint);font-weight:600}
+#study td:nth-child(2){font-weight:650}
+#study td:first-child{min-width:185px}
+#study th{max-width:128px}
+#chart{display:block;width:100%;height:auto;margin:8px 0}
+#bartext{min-height:20px;overflow-wrap:anywhere}
+#scale{display:flex;justify-content:space-between}
+#feedback{overflow-wrap:anywhere}
+#checks button{flex-grow:1}
+#levels{padding:10px 0}
+#levels .small{flex-grow:1}
+@media(max-width:770px){.columns{display:block}.columns>div+div{margin-top:20px}#live td,#live th{font-size:13px}#live td:first-child{width:40%}#study td{padding:7px}select{max-width:100%}#watch{font-size:18px}}
+</style>
+<main>
+<header><span class="tag">FlyBrain AI / 0.3</span><small>MaleCNS · до 1 МиБ на хранилище</small></header>
+<h1>Что останется в памяти?</h1>
+<p>Шесть хранилищ запомнили один и тот же факт. Добавляйте новые записи и смотрите, кто по-прежнему помнит первую. Опыт работает в вашем браузере.</p>
+<section>
+<div class="line apart"><h2>Проверка одной вещи</h2><button class="small" id="reset">Начать заново</button></div>
+<div class="columns">
+<div>
+<form id="prompt">
+<label>Запишите факт или задайте вопрос<input id="message" maxlength="100" value="Синий зонт Анны лежит в шкафу." autocomplete="off"></label>
+<div class="line"><button class="primary">Выполнить</button><button type="button" class="small" id="ask">Спросить о первой вещи</button></div>
+</form>
+<p class="note">Например, «Мяч лежит в сумке», «Мяч теперь на кухне» или «Куда положили мяч?». Модель понимает только короткие фразы о месте вещи.</p>
+<div class="tag">Добавить фоновые записи</div>
+<div id="levels" class="line">
+<button class="small" data-count="1">+1 024</button><button class="small" data-count="4">+4 096</button><button class="small" data-count="16">+16 384</button><button class="small" id="fill">До 32 768</button>
+</div>
+<progress id="progress" max="32768" value="0" aria-label="Число фоновых записей"></progress>
+<div class="line apart"><small id="bartext"></small><button class="small" id="pause" disabled>Остановить</button></div>
+<div class="hint" id="feedback" role="status"></div>
+</div>
+<div>
+<div id="watch"></div>
+<table id="live"><thead><tr><th>Хранилище</th><th>Ответ</th><th>Оценка</th></tr></thead><tbody></tbody></table>
+<p class="note">В каждом блоке 1 024 фоновых названия. Четверть вещей в блоке меняет место. Во время пополнения автоматически повторяется последний вопрос. У каждого хранилища свои веса или таблица. «Не знаю» означает отказ.</p>
+</div>
+</div>
+<details><summary>Чем отличаются способы запоминания</summary>
+<p>Общая сеть обновляет одну матрицу. Разделённая выбирает по названию одну из четырёх частей той же матрицы. Сеть с четырьмя полными матрицами уменьшает размер веса с четырёх байтов до одного. В варианте с независимым выбором каждая клетка обращается к одной из четырёх своих строк по отдельности. Случайный код выбирает клетки по полному названию без графа мухи.</p>
+<p>Точная таблица хранит полные названия и места. Эталон на экране нужен только для оценки. Он не передаётся при чтении. В этом опыте в памяти остаются и введённые вами вещи. Для неизвестных программе вопросов без эталона оценка не выставляется. После перезагрузки всё сбрасывается.</p>
+</details>
+</section>
+<section>
+<div class="line apart"><h2>Что запомнилось в трёх прогонах</h2>
+<select id="series" aria-label="Серия"><option value="0">Основное сравнение</option><option value="1">Контроль числа весов</option></select></div>
+<p class="note">Сохранённые результаты на синтетических названиях. Здесь хранилища получают готовые названия предметов и номера мест. Проверяется только память. Выберите объём данных для таблицы.</p>
+<nav id="checks" aria-label="Число записей"></nav>
+<div class="scroll"><table id="study"><thead><tr><th>Хранилище</th><th>Все записи</th><th>Первые 1 024</th><th>Последние 1 024</th><th>После смены места</th><th>Ложные ответы¹</th><th>Байты²</th></tr></thead><tbody></tbody></table></div>
+<p class="note">¹ Число названных мест вместо отказа на 12 288 незнакомых ключах. ² Постоянные массивы одного хранилища, включая граф, фильтр и индекс, где они есть. Оболочка приложения, разбор фраз и временные данные не входят в лимит.</p>
+<div id="finding" class="hint"></div>
+</section>
+<section>
+<div class="line apart"><h2>Как забываются старые записи</h2><select id="method" aria-label="Хранилище для графика"></select></div>
+<p class="note">Точность для первого и последнего блоков по 1 024 записи на каждом этапе. Первая группа остаётся прежней, последняя каждый раз меняется.</p>
+<div class="line"><small class="ok">■ Первый блок</small><small class="error">■ Последний блок</small></div><canvas id="chart" width="1600" height="390" aria-label="Точность для первого и последнего блоков"></canvas>
+<div id="caption" class="note"></div>
+</section>
+<footer><span>Связи ALPN → KC из <a href="https://male-cns.janelia.org/download/">Janelia MaleCNS v1.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span>Работает без подключения к сети</span></footer>
+</main>
+<script>
+/*LIB*/
+const parts=/*GRAPH*/;
+const model=/*READER*/;
+const reports=/*REPORT*/;
+const places=/*PLACES*/;
+const {PhraseReader}=makeMemory(Reader,class {},random32);
+startDemo(makeBanks({topology,random32,grams},parts),makeStream({russian,shuffled,random32}),new PhraseReader(model),reports,places);
+</script>
+</html>
