@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>FlyBrain AI · 2.0 · Обучение по награде</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#50686b;--green:#006554;--rule:#b6c8c0;--paper:#f6f7f1;--rust:#a74620;--tint:#e4ede6}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:auto}
+header,footer,.line,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.apart{justify-content:space-between}
+header,footer{padding:16px 0;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);border-bottom:0;font-size:13px;margin-top:24px}
+.tag,small,.count,.num{font:13px/1.5 'Courier New',monospace;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.tag{color:var(--green);font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(29px,4vw,47px);font-weight:550;letter-spacing:-.04em;margin:28px 0 10px;line-height:1.13}
+h2{font-size:21px;font-weight:600;margin:0}
+p{margin:6px 0 18px;max-width:85ch;color:var(--muted)}
+section{padding:20px 0;border-top:1px solid var(--rule)}
+input,button,select{font:inherit;color:inherit;border:1px solid #8da49e;border-radius:2px;background:transparent;padding:9px 12px;min-width:0}
+button,select,summary{cursor:pointer;font-size:15px;font-weight:550}
+button:hover{background:#e2ebe5}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c67036;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.primary{background:var(--green);border-color:var(--green);color:var(--paper)}
+.primary:hover{background:#004d41}
+nav{gap:7px;margin:12px 0}
+nav button,.small{padding:6px 11px;font-size:14px}
+nav button[aria-pressed=true]{background:var(--tint);border-color:var(--green);color:var(--green)}
+label{display:block;font-weight:550;margin-bottom:12px}
+input{display:block;width:100%;margin-top:5px;background:#fcfcf8;font-weight:400}
+.note{font-size:14px;color:var(--muted);margin:10px 0;max-width:100%}
+a,summary{color:var(--green)}
+details{padding:10px 0}
+.hint{background:var(--tint);padding:11px 16px;font-size:15px;margin-top:10px;overflow-wrap:anywhere}
+.columns{display:grid;grid-template-columns:41% 1fr;gap:5%;margin-top:18px}
+.columns>div{min-width:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{padding:10px;text-align:right;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+select{max-width:100%;margin:0;background:#fcfcf8}
+label{font-size:14px;min-width:0}
+h3{margin:8px 0;font-size:16px}
+.controls{display:flex;flex-wrap:wrap;gap:12px}
+.controls label{display:flex;flex-direction:column;gap:4px}
+.controls button{align-self:center}
+#ranking{min-width:765px}
+#ranking td,#cost td{padding:7px}
+#ranking td:first-child,#cost td:first-child{padding-left:0}
+#ranking tr.focus,#extra tr.focus,#contrast tr.focus{background:var(--tint);font-weight:600}
+#ranking td:nth-child(2){width:24%}
+.bar{background:#dde7de;height:10px}
+.bar div{background:#485f6e;height:100%}
+tr.focus .bar div{background:var(--green)}
+#ranking td.chosen{color:var(--green);font-weight:650}
+#intervals{min-width:550px}
+#contrast{min-width:560px}
+#learning{width:100%;display:block}
+#timeline{accent-color:var(--green);padding:0}
+#digits{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+#digits button{position:relative;padding:6px;border-color:var(--rule);font-weight:500;line-height:1.3}
+#digits button.active{border:2px solid var(--ink);padding:5px}
+canvas{image-rendering:pixelated;width:100%;display:block}
+#digits span{display:block;color:var(--green);font-size:14px;font-weight:600}
+#digits .miss span,#digits .miss{color:var(--rust)}
+#codes{image-rendering:auto}
+#epoch{font-size:26px;letter-spacing:-.03em;font-weight:600}
+#stageControls{gap:6px}
+#extra,#cost{min-width:670px}
+#example{max-width:155px}
+#detail{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center}
+#subtitle{max-width:85ch;font-size:18px}
+#cost td:nth-child(4){background:var(--tint)}
+#legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+#legend span{display:inline-flex;align-items:center;gap:6px}
+#legend i{display:inline-block;width:20px;height:3px}
+#headline{max-width:920px}
+@media(max-width:850px){.columns{display:block}.columns>div+div{margin-top:24px}#codes{max-width:520px}}
+@media(max-width:590px){.line{gap:6px}.line select,.controls label{width:100%}.controls{gap:4px}td,th{padding:6px}button,select{padding:7px}#detail{grid-template-columns:72px 1fr}#digits{gap:5px}#digits span{font-size:12px}}
+</style>
+<main>
+<header><span class="tag">FlyBrain AI / 2.0</span><small>MaleCNS · 32 запуска + 24 дополнительных</small></header>
+<h1 id="headline">Что сохранит сеть, когда изменится награда?</h1>
+<p id="subtitle"></p>
+<nav><a href="#experiment">Попробовать</a> · <a href="#results">16 методов</a> · <a href="#compare">Вклад связей</a> · <a href="#balanced">Новая выборка</a> · <a href="#speed">Цена обучения</a></nav>
+<section>
+<div class="line apart"><h2>Как меняется точность</h2><select id="area" aria-label="Область проверки"></select></div>
+<p class="note">Сначала учим выбирать одно из трёх действий. Затем меняем правильное действие для половины классов и показываем только их. За каждый ответ сеть получает +1 или −1. По вертикали показан процент правильных ответов на контрольных примерах.</p>
+<div class="line"><select id="agent" aria-label="Метод на графике"></select><select id="slice" aria-label="Группа классов"><option value="">Все классы</option><option value="Changed">С изменением правила</option><option value="Keep">Без изменения правила</option></select></div>
+<div class="scroll"><svg id="learning" viewBox="0 0 920 255" role="img" aria-label="Точность на этапах обучения" style="min-width:620px"></svg></div>
+<div id="legend"></div>
+<div class="hint" id="finding"></div>
+<p class="note">Точки соответствуют проверкам после 1, 4, 16 и 32 раундов каждой фазы. Шаги по горизонтали неравномерны по времени. Уровень случайного выбора составляет 33,3%. Данные на графике сохранены в ходе исследования.</p>
+</section>
+<section id="experiment">
+<div class="line apart"><h2>Обучить сеть на цифрах</h2><span class="tag">Живой расчёт · запуск 1</span></div>
+<p class="note">Действия А, Б и В назначены цифрам случайно. Правила скрыты от модели. Она видит только картинку и результат своего выбора. В каждой ячейке сверху показано изображение от другого автора, ниже ответ сети и цель. Выберите цифру для разбора.</p>
+<div class="columns"><div>
+<div class="line apart"><select id="liveMethod" aria-label="Метод для обучения"></select><button id="another">Другой почерк</button></div>
+<div id="digits"></div>
+<div id="matches" class="note"></div>
+<div id="detail"><canvas id="example" width="8" height="8"></canvas><div><h3 id="caption"></h3><div id="target"></div><div class="note" id="last"></div></div></div>
+</div><div>
+<div class="line apart"><span id="epoch"></span><span id="phase" class="tag"></span></div>
+<input type="range" min="0" max="64" id="timeline" value="32" aria-label="Раунд обучения">
+<nav id="stageControls"><button data-step="0">Сброс</button><button data-step="1">Один раунд</button><button data-step="32">До смены</button><button data-step="33">Смена</button><button data-step="64">Итог</button></nav>
+<div class="hint" id="reward"></div>
+<h3 id="what"></h3><canvas width="702" height="192" id="codes"></canvas>
+<p id="encoding" class="note"></p>
+<p class="note">Каждое перемещение ползунка повторяет обучение с нуля до выбранной точки на одних и тех же примерах. В тесте сеть не получает подсказок. Десять изображений на экране иллюстрируют один запуск и не заменяют полный расчёт.</p>
+</div></div>
+</section>
+<section id="results">
+<div class="line apart"><h2>Итоговые показатели</h2><select id="scope" aria-label="Область таблицы"></select></div>
+<p class="note">Все числа в процентах. Итог усредняет пять испытаний с равными весами. У цифр и датчиков по половине веса, у двух периодов датчиков поровну внутри их области. Выбор области влияет также на график выше.</p>
+<div class="line"><label>Сортировка <select id="sort"></select></label></div>
+<div class="scroll"><table id="ranking"><thead><tr><th>Метод</th><th>Выбранная метрика</th><th>Итог</th><th>1 пример</th><th>16 примеров</th><th>Два блока</th><th>До смены</th><th>После</th></tr></thead><tbody></tbody></table></div>
+<details><summary>Что осталось от старых знаний</summary><p class="note">Сначала показываем половину классов с готовыми метками, затем только остальные. Точность в первом блоке измеряется на тех же контрольных примерах до и после второго блока. Последний столбец показывает разницу в процентных пунктах. Положительное число означает потерю точности.</p>
+<div class="scroll"><table id="contrast"><thead><tr><th>Метод</th><th>Старые до</th><th>Старые после</th><th>Новые</th><th>Потеря</th></tr></thead><tbody></tbody></table></div></details>
+</section>
+<section id="compare">
+<h2>Есть ли преимущество у исходных связей?</h2>
+<p class="note">Основной вариант включает 64 активные клетки Кеньона. В таблице показана разница его итогового балла с каждым методом. Положительное значение в пользу исходного графа. Интервал рассчитан по запускам на фиксированных данных.</p>
+<div class="scroll"><table id="intervals"><thead><tr><th>С чем сравнили</th><th>Разница, п. п.</th><th>95% интервал</th><th>Цифры</th><th>Датчики</th><th>Побед из 32</th></tr></thead><tbody></tbody></table></div>
+<p class="hint" id="verdict"></p>
+</section>
+<section id="balanced">
+<h2>Проверка на отложенных образцах</h2>
+<p class="note">Отдельный опыт после первых результатов. Новые строки тех же контрольных наборов и 24 новых запуска. Частоты трёх правильных действий одинаковы до и после смены. Сравниваем непрерывный отклик всех 3 715 клеток, выбор 64 активных клеток и контроль без коннектома с шестью случайными входами на клетку.</p>
+<div class="scroll"><table id="extra"><thead><tr><th>Метод</th><th>До смены</th><th>Смена, 1 раунд</th><th>Новые правила, 32</th><th>Прежние, 32</th><th>Итог, 32</th></tr></thead><tbody></tbody></table></div>
+<div class="hint" id="extraVerdict"></div>
+</section>
+<p class="note">Эта проверка началась после просмотра первых результатов. Варианты с выбором 64 клеток лучше сохранили прежние действия. По новым правилам прямой вход оказался точнее. Итог поровну учитывает обе группы.</p>
+<section id="speed">
+<div class="line apart"><h2>Одна запись и одно чтение на CPU</h2><select id="hardware" aria-label="Входные признаки"><option value="digits">Цифры</option><option value="gas">Датчики</option></select></div>
+<p class="note">Измерения в микросекундах от нормированного входа с вычислением кода без кэша. Память учитывает калибровку, матрицу, граф и обученное состояние после 16 примеров каждого класса. Память процесса больше.</p>
+<div class="scroll"><table id="cost"><thead><tr><th>Метод</th><th>Запись, мкс</th><th>Чтение, мкс</th><th>Всего, байт</th><th>Из них состояние</th></tr></thead><tbody></tbody></table></div>
+</section>
+<p class="note">Датчики и изображения поступают через искусственную проекцию. Эти данные не измеряют активность мухи. Сравнения с языковыми моделями в этой серии нет.</p>
+<footer><span>UCI · <a href="https://doi.org/10.24432/C50P49">E. Alpaydin, C. Kaynak</a> · <a href="https://doi.org/10.24432/C5RP6W">A. Vergara</a> · граф <a href="https://male-cns.janelia.org/download/">Janelia MaleCNS v1.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span>Расчёты выполняются локально</span></footer>
+</main>
+<script>
+/*LIB*/
+startDemo(makeStudy({random32,topology},/*GRAPH*/),/*DIGITS*/,/*RESULT*/,/*EXTRA*/,/*COST*/);
+</script>
+</html>
