@@ -1,0 +1,165 @@
+{
+  "files": {
+    "task.js": "51273426740cf30ffb7c569c3abfda9708e080d82d0dba7e55873b04804cb9f7",
+    "memory.js": "929592b139099186658d52d2560bc52a896745c2890677d104b6519d38599298",
+    "news.json": "9d1d19ec38330baa99a542198c3dc3b6639fec6f950c7d7230b220052005d36e",
+    "run.js": "c54b4bffa00f96b7db0519ca0c66d6fc0a4f547384fce67c39dbf454671f083d",
+    "../fly-brain-v20/study.js": "9a67225236bb39a835087839ce316ea0249174a246bafb022a3ef94f6edee38d",
+    "../fly-memory/graph.json": "cbf84d437872beb047a0bb9ecd7640881f79ded37cd9ecc8fa9128f5021307b3",
+    "../fly-memory/topology.js": "faac9ba7c45afd4b43609102c4589222acff48b39cbb087382ca6e039883f9df"
+  },
+  "inputs": {
+    "dev": {
+      "news": {
+        "sha": "ce91ab293be92cf50611285fa4bcc48c41d0a79e54711707dbadc5b36c942f57",
+        "flows": [
+          {
+            "seed": 3011,
+            "sha": "2acda7189280272b7e68f801b06397800adb1e7349f1759f70bd33168cf19f1c"
+          },
+          {
+            "seed": 3037,
+            "sha": "79a7e34731bbd7efb54ff02817189acf0dcd77645321751c05944301b11cd22b"
+          },
+          {
+            "seed": 3061,
+            "sha": "59d2c42709746ffaa5fbc9edfd53ec2be2f92b233a4695f57c8bb930737d7cc8"
+          },
+          {
+            "seed": 3089,
+            "sha": "8c1dbc7278dec1da49e425b84e439ed1bb901b4679d6320e614012217bb1dc91"
+          }
+        ]
+      },
+      "notes": {
+        "sha": "590601ae1d1b11e9c5769ef5877cd0cbe255cee8e38cdf626b85c789db59de52",
+        "flows": [
+          {
+            "seed": 3011,
+            "sha": "42621e156d8ed492ec3f2a045811a8f3851d5248ef635e40b433dcb34e8fca22"
+          },
+          {
+            "seed": 3037,
+            "sha": "ceb1c70c944c08aad4609fd203af96735744f52a0bb0133d79d6d45cdf83f26b"
+          },
+          {
+            "seed": 3061,
+            "sha": "8ef70aabada1190778692658ef86902339cc2df587bd70710d2e69715d2f0754"
+          },
+          {
+            "seed": 3089,
+            "sha": "f34985d6de148cef26e30359e437a87343f20488c2762fbc1ec14ddaad21d497"
+          }
+        ]
+      }
+    },
+    "test": {
+      "news": {
+        "sha": "98ba0a39febefe0d37b813eb52d58dffccf70d5500ab13cf5e9e2818dd9aba02",
+        "flows": [
+          {
+            "seed": 310001,
+            "sha": "27523050afb6cb1f874cdc8875c2e63ffc29c1aacf1ebc45582c4d4ae083dc7a"
+          },
+          {
+            "seed": 312030,
+            "sha": "2a45e8ebe6db5d42aa3c44b0ef134ab4467a9cc465d4da230163c363436ea8de"
+          },
+          {
+            "seed": 314059,
+            "sha": "841d2a449644c71b395f4a74bf4e36d9e4634fea3b7ed4a82ce27615bf9c69e7"
+          },
+          {
+            "seed": 316088,
+            "sha": "ed0d01c3e4d5a2d2aeab442cb57f82744461ae3d491b5f4168a76f86829f1de6"
+          },
+          {
+            "seed": 318117,
+            "sha": "f2500cd4961b286a7bef2fc78cc0d8bb3c9687e5f6d0bc16829c15be24b938bc"
+          },
+          {
+            "seed": 320146,
+            "sha": "48a13a2bee49b5e07ec2c5baf0f3e822021b191107ffed380c18a7bbb4a2fe64"
+          },
+          {
+            "seed": 322175,
+            "sha": "533b3e043d92c6cf19f36f4b608c1dc4ddd6e08a86bdb206efa8b7e598682e67"
+          },
+          {
+            "seed": 324204,
+            "sha": "8f2a3712f8f925fcbf5ac016e54ca569d88e8c12c4ac46e0f163692841d0f269"
+          },
+          {
+            "seed": 326233,
+            "sha": "87994a0dcb0d7d6fcb4806ca37c91d955d8c5f1f650d6916621135d6e4ae3ffe"
+          },
+          {
+            "seed": 328262,
+            "sha": "adaaee2a921c119023168ce3ca908fa78ea670d61ac94ede60bf9a92b9e31a7a"
+          },
+          {
+            "seed": 330291,
+            "sha": "1273e43a61a5d416cca9258e11f393ce348f071a4a4f4ba5efcb3a83ccdc77f0"
+          },
+          {
+            "seed": 332320,
+            "sha": "224551b3003ad294a3cf8c64deef19fea552dbd2672d0e36aa3247b4e297e2aa"
+          }
+        ]
+      },
+      "notes": {
+        "sha": "491d8d12bdfeb75851469fb12a2d76369e3aa82ab8f839a14ce752c4185d2083",
+        "flows": [
+          {
+            "seed": 310001,
+            "sha": "8dc65fdef6817998c941f23b3c2b8e510c95436a45065ae72c0cabd1b076aef1"
+          },
+          {
+            "seed": 312030,
+            "sha": "b09649acd2878b321d3829029758b20c584e9b4df6b30107df69b4af4f62564d"
+          },
+          {
+            "seed": 314059,
+            "sha": "fc9cc8e7883e30e5d692d96f55549e5c0b31da08f5424d6afbec43a42aa7cc03"
+          },
+          {
+            "seed": 316088,
+            "sha": "8b3c20ced3737b2298af68f2fe8d2f31b2e558f71fe101f2a6f5b83732f2bc60"
+          },
+          {
+            "seed": 318117,
+            "sha": "e31de29264611c055c6bbafd109ef5dc4f19eadb65dcb90f5838a651b17af703"
+          },
+          {
+            "seed": 320146,
+            "sha": "6b0888303263554eeb83e437e517f793e257040e3adfa1ab3e9af22a940cb07c"
+          },
+          {
+            "seed": 322175,
+            "sha": "0f89ff988a5cfd9d3de13bec504dbe71c79208666071aafba0d0e9b85dbf82d2"
+          },
+          {
+            "seed": 324204,
+            "sha": "fa54d45f316ff12d191c644a78344515ae4f46d2adb56d214cfbdf5c2cea44ae"
+          },
+          {
+            "seed": 326233,
+            "sha": "dd59aef9636a2fc72b2a4f89d52a76bd986b55f78ea1169241c9186743c227a7"
+          },
+          {
+            "seed": 328262,
+            "sha": "4415015386b86bfd6287d1384b9cfd37d68d7787e86d59c601d4393cbe181548"
+          },
+          {
+            "seed": 330291,
+            "sha": "be803335b1d404b8bd603a4540ba75643265f7e0a70733b58031b36be80c8aa6"
+          },
+          {
+            "seed": 332320,
+            "sha": "6fbf6bf9621c2e10ff47dd98a786bd1927e75d58704c8d74006cefdd639c330d"
+          }
+        ]
+      }
+    }
+  }
+}
