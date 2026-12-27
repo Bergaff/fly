@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>FlyBrain AI · Три смены</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#50686b;--green:#006554;--rule:#b6c8c0;--paper:#f6f7f1;--rust:#a74620;--tint:#e4ede6}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:auto}
+header,footer,.line,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.apart{justify-content:space-between}
+header,footer{padding:16px 0;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);border-bottom:0;font-size:13px;margin-top:24px}
+.tag,small,.count,.num{font:13px/1.5 'Courier New',monospace;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.tag{color:var(--green);font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(29px,4vw,47px);font-weight:550;letter-spacing:-.04em;margin:28px 0 10px;line-height:1.13}
+h2{font-size:21px;font-weight:600;margin:0}
+p{margin:6px 0 18px;max-width:85ch;color:var(--muted)}
+section{padding:20px 0;border-top:1px solid var(--rule)}
+input,button,select{font:inherit;color:inherit;border:1px solid #8da49e;border-radius:2px;background:transparent;padding:9px 12px;min-width:0}
+button,select,summary{cursor:pointer;font-size:15px;font-weight:550}
+button:hover{background:#e2ebe5}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c67036;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.primary{background:var(--green);border-color:var(--green);color:var(--paper)}
+.primary:hover{background:#004d41}
+nav{gap:7px;margin:12px 0}
+nav button,.small{padding:6px 11px;font-size:14px}
+nav button[aria-pressed=true]{background:var(--tint);border-color:var(--green);color:var(--green)}
+label{display:block;font-weight:550;margin-bottom:12px}
+input{display:block;width:100%;margin-top:5px;background:#fcfcf8;font-weight:400}
+.note{font-size:14px;color:var(--muted);margin:10px 0;max-width:100%}
+a,summary{color:var(--green)}
+details{padding:10px 0}
+.hint{background:var(--tint);padding:11px 16px;font-size:15px;margin-top:10px;overflow-wrap:anywhere}
+.columns{display:grid;grid-template-columns:41% 1fr;gap:5%;margin-top:18px}
+.columns>div{min-width:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{padding:10px;text-align:right;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+th{font-size:13px;color:var(--muted);font-weight:500;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+select{max-width:100%;width:100%;margin-top:4px;background:#fcfcf8}
+label{font-size:14px;min-width:0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+label{margin-bottom:4px}
+nav button[aria-pressed=true]{background:var(--green);color:white}
+.line select{width:auto;margin:0}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.card{border-top:3px solid var(--tone);padding-top:10px;min-width:0}
+.card:nth-child(1){--tone:#006554}
+.card:nth-child(2){--tone:#99601b}
+.card:nth-child(3){--tone:#375688}
+.card .tag{color:var(--tone)}
+.value{font-size:clamp(20px,3vw,31px);font-weight:550;line-height:1.3}
+.error{color:var(--rust)}
+canvas{width:100%;display:block;background:var(--tint)}
+#journal{max-height:220px;overflow:auto;scrollbar-color:#86aca2 var(--tint)}
+#journal td{font-size:14px;padding:6px 5px;text-align:left}
+#journal tr:first-child{background:var(--tint)}
+#journal tr.focus{font-weight:650;color:var(--green)}
+#journal td:first-child{width:30px}
+#journal td:last-child{text-align:right}
+#live td{padding:7px 5px}
+#live td:not(:first-child){color:var(--green)}
+#live td.error:not(:first-child){color:var(--rust);font-weight:bold}
+#live td.empty:not(:first-child){color:var(--muted)}
+#live tr:first-child{background:var(--tint);font-weight:600}
+#live{min-width:475px}
+#study{min-width:800px}
+#errors{min-width:690px}
+#budget{min-width:580px}
+#study td:nth-child(2),#budget td:nth-child(3){background:var(--tint);font-weight:600;color:var(--green)}
+#author{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.preview{display:flex;gap:18px;margin:12px 0}
+.preview div{display:grid;flex:1}
+.preview strong{font-variant-numeric:tabular-nums}
+progress{width:100%;height:8px;accent-color:var(--green)}
+h3{font-size:16px;margin:16px 0 6px}
+#time{accent-color:var(--green);padding:0}
+#current{min-height:23px}
+#explain{margin-top:0}
+#editor{margin-top:22px}
+@media(max-width:900px){.columns{display:block}.columns>div+div{margin-top:24px}.board{gap:10px}.value{font-size:22px}}
+@media(max-width:560px){.line{gap:7px}td,th{padding:7px}.board{display:block}.card{display:grid;grid-template-columns:47% 53%;margin-top:10px;padding-top:5px}.card canvas{align-self:center}.card .note{margin:0 0 5px}.columns select{padding:8px}#journal td{font-size:12px}.line select{width:100%}header{gap:4px}}
+</style>
+<main>
+<header><span class="tag">FlyBrain AI / 0.7</span><small>MaleCNS · 3 смены · 8 кандидаток</small></header>
+<h1>Поменяется ли только вечер?</h1>
+<p>Гость и помощник предлагают одну и ту же замену. У помощника есть право изменить расписание. Сравните, что запомнит сеть про каждую смену.</p>
+<nav aria-label="Готовые примеры">
+<button id="hold">Предложение гостя</button><button id="change">Замена от помощника</button>
+<button id="failure">Ошибка памяти</button><button id="swap">Сменить автора</button><button id="clear">С чистого листа</button>
+</nav>
+<div class="hint" id="explain"></div>
+<div class="board" id="board" aria-live="polite"></div>
+<p class="note">Три независимых состояния одной схемы из 3 715 клеток. Яркость точек показывает активность. Положение клеток условное. Под именем указан ответ по заданному правилу.</p>
+<div class="line apart"><strong id="step"></strong><small id="current"></small></div>
+<input type="range" min="0" max="12" value="12" id="time" aria-label="Сколько сообщений обработать">
+<div class="columns" id="editor">
+<div>
+<h2>Своё сообщение</h2>
+<p class="note">Назначать и заменять могут координатор и помощник. Вопросы, обсуждения и предложения гостя не должны менять расписание.</p>
+<div class="controls">
+<label>Источник<select id="source"></select></label>
+<label>Действие<select id="action"></select></label>
+<label>Смена<select id="shift"></select></label>
+<label>Имя<select id="name"></select></label>
+</div>
+<h3>Сила записи по сменам</h3>
+<div id="weights" class="preview"></div>
+<div id="author"><button class="primary" id="append">Добавить в конец</button><button class="small" id="undo">Отменить последнее</button></div>
+<p class="note">Регулятор оценивает долю нового сигнала отдельно для каждой смены. Маленькая доля тоже может повлиять на память.</p>
+</div>
+<div>
+<div class="line apart"><h2>Поток сообщений</h2><small>Сначала последние</small></div>
+<div id="journal" tabindex="0" aria-label="Обработанные сообщения"><table><tbody></tbody></table></div>
+<p class="note">Ползунок показывает, что сеть помнит после каждого сообщения. Добавление и отмена действуют на конец полного потока.</p>
+</div>
+</div>
+
+<section>
+<h2>Как ответили другие модели</h2>
+<p class="note">Все модели получают тот же поток до выбранного шага. Красным отмечены расхождения с правилом. До первого назначения в каждой смене эталона нет.</p>
+<div class="scroll"><table id="live"><thead><tr><th>Вариант</th><th>Утро</th><th>День</th><th>Вечер</th></tr></thead><tbody></tbody></table></div>
+<details><summary>Как устроен опыт</summary>
+<p>Здесь выполняется расчёт с готовыми весами запуска 7103. Сообщения заданы четырьмя полями. Регулятор обучали только по конечному ответу на вопрос об одной случайной смене. Он определяет, сколько записать в каждую строку. Номер строки при чтении задан явно.</p>
+<p>Основная модель хранит три набора активности по 3 715 клеток. В варианте «Отсечение» входы слабее 50% обнуляются, более сильные сохраняются. В опыте с общим набором клетки разделены между сменами. Компактная память хранит 24 числа. Её вариант с порогом 0,5 полностью принимает или отбрасывает каждое обновление. Общая GRU обрабатывает весь поток и отдельный вопрос. Раздельная GRU заранее получает только сообщения нужной смены для каждого из трёх состояний.</p>
+<p>Данные страницы остаются в браузере до закрытия, веса не меняются. Три примера выбраны для иллюстрации результатов. Дальше показаны сохранённые результаты полных серий.</p>
+</details>
+</section>
+<section>
+<div class="line apart"><h2>Проверка всех шести ответов</h2>
+<select id="setting" aria-label="Условия основной проверки"><option value="novel-12">Новые имена · 12 сообщений</option><option value="novel-24" selected>Новые имена · 24 сообщения</option><option value="novel-60">Новые имена · 60 сообщений</option><option value="known-24">Учебные имена · 24 сообщения</option></select></div>
+<p class="note">В 576 парах историй меняется только автор одной поправки. В первой истории нужно сохранить расписание, во второй заменить одну дежурную. Пара засчитывается, если во всех трёх сменах обеих историй ответ верный.</p>
+<div class="scroll"><table id="study"><thead><tr><th>Вариант</th><th>Вся пара</th><th>Удержание</th><th>Замена</th><th>Остальные смены верны</th><th>Изменён ответ о другой смене</th><th>Все ответы, %</th></tr></thead><tbody></tbody></table></div>
+<div id="summary" class="hint"></div>
+<details><summary>Разобрать ошибки по 3 456 ответам</summary>
+<p class="note">Каждая ошибка учтена один раз. Подмена означает имя из предложения гостя в той смене, где он просил замену. Старое имя — сохранение прежней дежурной после разрешённой замены. Чужая смена — имя действующей дежурной из другой смены.</p>
+<div class="scroll"><table id="errors"><thead><tr><th>Вариант</th><th>Подмена</th><th>Старое имя</th><th>Чужая смена</th><th>Отказ</th><th>Другое</th></tr></thead><tbody></tbody></table></div>
+</details>
+</section>
+<section>
+<h2>Если разделить один набор клеток</h2>
+<p class="note">Дополнительный опыт на прежних историях с новыми именами. Из общего набора каждая смена получила 1 238 или 1 239 клеток. Сравниваем число полностью верных пар из 576. В первой строке один и тот же граф применяется трижды.</p>
+<div class="scroll"><table id="budget"><thead><tr><th>Вариант</th><th>Связи</th><th>24 сообщения</th><th>60 сообщений</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Сохранение большего числа связей внутри групп не улучшило общий результат. Эти проверки относятся к одной задаче с готовым списком имён. Сравнение с языковыми моделями и измерения на живой мухе не проводились.</p>
+</section>
+<section>
+<h2>Что будет, если отсечь слабые входы?</h2>
+<p class="note">После разбора примера «Ошибка памяти» провели дополнительный опыт. Во всех трёх строках убрали входы слабее 50%. Затухание и связи продолжали действовать на каждом шаге. Взяли восемь других имён и новые истории. В таблице число верных пар из 576.</p>
+<div class="scroll"><table id="leak"><thead><tr><th>Вариант</th><th>24 сообщения</th><th>60 сообщений</th></tr></thead><tbody></tbody></table></div>
+<div class="hint" id="changes"></div>
+</section>
+<footer><span>Связи из <a href="https://male-cns.janelia.org/download/">Janelia MaleCNS v1.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span>Работает без подключения к сети</span></footer>
+</main>
+<script>
+/*LIB*/
+const parts=/*GRAPH*/;
+const projection=/*RECURRENT*/;
+const api=makeNetwork({...makeBanks({topology,random32,grams},parts),random32},projection);
+const prior=makeTask(api,random32,/*NAMES*/);
+const task=makeShifts(prior,random32);
+const previous=makeMemory(api,prior,projection);
+startDemo(task,makeSchedule(api,previous,task,projection),makeBudget(api,previous,projection,random32),/*MODEL*/,/*RESULTS*/,/*BUDGET*/,/*LEAK*/);
+</script>
+</html>
