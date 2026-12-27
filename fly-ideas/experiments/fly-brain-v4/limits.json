@@ -1,0 +1,30 @@
+{
+  "grams": {
+    "threshold": 0.65,
+    "gap": 0.1,
+    "right": 638,
+    "wrong": 0,
+    "falseAnswers": 4
+  },
+  "real": {
+    "threshold": 0.4,
+    "gap": 0.2,
+    "right": 278,
+    "wrong": 0,
+    "falseAnswers": 3
+  },
+  "shuffle": {
+    "threshold": 0.4,
+    "gap": 0.2,
+    "right": 254,
+    "wrong": 0,
+    "falseAnswers": 0
+  },
+  "random": {
+    "threshold": 1,
+    "gap": 0.2,
+    "right": 0,
+    "wrong": 0,
+    "falseAnswers": 0
+  }
+}
