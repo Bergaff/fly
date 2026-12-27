@@ -1,10 +1,12 @@
 'use strict';
 // Same stream and names in each block. Per-episode wall time, cached codes and gates.
-const {setup,network,predict,modes}=require('./memory');
+const {setup,network,predict,modes:primary}=require('./memory');
+const {zeroReader}=require('./readout'),{winner}=require('../fly-brain-v6/memory');
+const modes=['zero',...primary];
 const {pairs}=require('./task');
 const model=require('./models.json').runs[0];
 const env=setup(model,'novel'),rows=pairs(model.seed,24).flatMap(p=>[p.hold,p.remove]);
-const nets=modes.map(mode=>network(mode,env));
+const nets=modes.map(mode=>mode==='zero'?zeroReader(network('full',env),winner):network(mode,env));
 const blocks=Object.fromEntries(modes.map(mode=>[mode,[]]));
 let checksum=0;
 for(let round=-1;round<7;round++){

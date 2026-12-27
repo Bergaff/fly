@@ -1,1 +1,1 @@
-{"private":true,"type":"commonjs","scripts":{"test":"node test.js","build":"node build.js"}}
+{"private":true,"type":"commonjs","scripts":{"test":"node test.js && node readout-test.js","build":"node build.js"}}

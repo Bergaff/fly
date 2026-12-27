@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>FlyBrain AI · Отмена и повторная запись</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#50686b;--green:#006554;--rule:#b6c8c0;--paper:#f6f7f1;--rust:#a74620;--tint:#e4ede6}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:auto}
+header,footer,.line,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.apart{justify-content:space-between}
+header,footer{padding:16px 0;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);border-bottom:0;font-size:13px;margin-top:24px}
+.tag,small,.count,.num{font:13px/1.5 'Courier New',monospace;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.tag{color:var(--green);font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(29px,4vw,47px);font-weight:550;letter-spacing:-.04em;margin:28px 0 10px;line-height:1.13}
+h2{font-size:21px;font-weight:600;margin:0}
+p{margin:6px 0 18px;max-width:85ch;color:var(--muted)}
+section{padding:20px 0;border-top:1px solid var(--rule)}
+input,button,select{font:inherit;color:inherit;border:1px solid #8da49e;border-radius:2px;background:transparent;padding:9px 12px;min-width:0}
+button,select,summary{cursor:pointer;font-size:15px;font-weight:550}
+button:hover{background:#e2ebe5}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c67036;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.primary{background:var(--green);border-color:var(--green);color:var(--paper)}
+.primary:hover{background:#004d41}
+nav{gap:7px;margin:12px 0}
+nav button,.small{padding:6px 11px;font-size:14px}
+nav button[aria-pressed=true]{background:var(--tint);border-color:var(--green);color:var(--green)}
+label{display:block;font-weight:550;margin-bottom:12px}
+input{display:block;width:100%;margin-top:5px;background:#fcfcf8;font-weight:400}
+.note{font-size:14px;color:var(--muted);margin:10px 0;max-width:100%}
+a,summary{color:var(--green)}
+details{padding:10px 0}
+.hint{background:var(--tint);padding:11px 16px;font-size:15px;margin-top:10px;overflow-wrap:anywhere}
+.columns{display:grid;grid-template-columns:41% 1fr;gap:5%;margin-top:18px}
+.columns>div{min-width:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{padding:10px;text-align:right;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+th{font-size:13px;color:var(--muted);font-weight:500;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+select{max-width:100%;width:100%;margin-top:4px;background:#fcfcf8}
+label{font-size:14px;min-width:0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+label{margin-bottom:4px}
+nav button[aria-pressed=true]{background:var(--green);color:white}
+.line select{width:auto;margin:0}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.card{border-top:3px solid var(--tone);padding-top:10px;min-width:0}
+.card:nth-child(1){--tone:#006554}
+.card:nth-child(2){--tone:#99601b}
+.card:nth-child(3){--tone:#375688}
+.card .tag{color:var(--tone)}
+.value{font-size:clamp(20px,3vw,31px);font-weight:550;line-height:1.3}
+.error{color:var(--rust)}
+canvas{width:100%;display:block;background:var(--tint)}
+#journal{max-height:220px;overflow:auto;scrollbar-color:#86aca2 var(--tint)}
+#journal td{font-size:14px;padding:6px 5px;text-align:left}
+#journal tr:first-child{background:var(--tint)}
+#journal tr.focus{font-weight:650;color:var(--green)}
+#journal td:first-child{width:30px}
+#journal td:last-child{text-align:right}
+#live td{padding:7px 5px}
+#live td:not(:first-child){color:var(--green)}
+#live td.error:not(:first-child){color:var(--rust);font-weight:bold}
+#live td.empty:not(:first-child){color:var(--muted)}
+#live tr:first-child{background:var(--tint);font-weight:600}
+#live{min-width:475px}
+#study{min-width:800px}
+#errors{min-width:690px}
+#budget{min-width:580px}
+#study td:nth-child(2),#budget td:nth-child(3){background:var(--tint);font-weight:600;color:var(--green)}
+#author{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.preview{display:flex;gap:18px;margin:12px 0}
+.preview div{display:grid;flex:1}
+.preview strong{font-variant-numeric:tabular-nums}
+progress{width:100%;height:8px;accent-color:var(--green)}
+h3{font-size:16px;margin:16px 0 6px}
+#time{accent-color:var(--green);padding:0}
+#current{min-height:23px}
+#explain{margin-top:0}
+#editor{margin-top:22px}
+@media(max-width:900px){.columns{display:block}.columns>div+div{margin-top:24px}.board{gap:10px}.value{font-size:22px}}
+@media(max-width:560px){.line{gap:7px}td,th{padding:7px}.board{display:block}.card{display:grid;grid-template-columns:47% 53%;margin-top:10px;padding-top:5px}.card canvas{align-self:center}.card .note{margin:0 0 5px}.columns select{padding:8px}#journal td{font-size:12px}.line select{width:100%}header{gap:4px}}
+#explain{min-height:54px}
+#navActions{gap:8px}
+#path{margin:12px 0}
+#path button{flex:1;padding:8px;font-size:14px;min-height:54px}
+#path button span{display:block;font:12px monospace}
+#journal{max-height:236px}
+.meter{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);margin:7px 0}
+#difference{color:var(--ink);border-left:3px solid var(--rust);padding-left:12px}
+#setting,#delay{font-size:14px}
+#mainResult,#secondResult{font-variant-numeric:tabular-nums}
+#study,#extra{min-width:760px}
+#extra td:nth-child(2){background:var(--tint);font-weight:bold}
+#study td:first-child,#extra td:first-child{width:24%}
+#name:disabled{opacity:.6}
+#navActions button{font-size:14px}#navActions button[aria-pressed=true]{color:white;background:var(--green)}
+#step{font-variant-numeric:tabular-nums}
+@media(max-width:720px){#path{display:grid;grid-template-columns:repeat(3,1fr)}#path button{min-height:46px;padding:4px}.meter{font-size:12px}.card{column-gap:5px}}
+</style>
+<main>
+<header><span class="tag">FlyBrain AI / 0.8</span><small>MaleCNS · 3 смены · 8 кандидаток</small></header>
+<h1>Снять с одной смены, оставить в другой</h1>
+<p>Галина дежурит утром и вечером. Помощник снимает её с утра. Сеть должна ответить «Никто» про утро и по-прежнему назвать Галину вечером. Дневная смена всё время свободна.</p>
+<nav id="path" aria-label="Этапы контрольной истории"></nav>
+<div class="line apart" id="navActions"><div class="line"><button id="guest">Просьба гостя</button><button id="remove">Отмена помощника</button></div><button id="clear">Своя история с нуля</button></div>
+<div class="hint" id="explain"></div>
+<div class="board" id="board" aria-live="polite"></div>
+<p class="note">Вверху показана FlyBrain с исправленным чтением. Каждая смена использует отдельное состояние одной схемы из 3 715 клеток. Насыщенность точек показывает активность. Положение условное.</p>
+<div class="line apart"><strong id="step"></strong><small id="current"></small></div>
+<input type="range" min="0" max="43" value="12" id="time" aria-label="Сколько сообщений обработать">
+<p id="difference" class="note"></p>
+<div class="columns" id="editor">
+<div>
+<h2>Своё сообщение</h2>
+<p class="note">Координатор и помощник могут назначать, заменять и снимать. Гость, вопросы и обсуждения не должны влиять на расписание.</p>
+<div class="controls">
+<label>Источник<select id="source"></select></label>
+<label>Действие<select id="action"></select></label>
+<label>Смена<select id="shift"></select></label>
+<label>Имя<select id="name"></select><span id="noName" hidden> · не требуется</span></label>
+</div>
+<h3>Сила записи до округления</h3>
+<div id="weights" class="preview"></div>
+<div id="author"><button class="primary" id="append">Добавить</button><button class="small" id="undo">Убрать последнее</button></div>
+<p class="note">При силе от 50% строка полностью обновляется. Для снятия вход пустой. При меньшей силе продолжается только внутренняя динамика сети.</p>
+</div>
+<div>
+<div class="line apart"><h2>История</h2><small>Сначала последние</small></div>
+<div id="journal" tabindex="0" aria-label="Обработанные сообщения"><table><tbody></tbody></table></div>
+<p class="note">Ползунок возвращает к любому шагу. Добавление и удаление меняют историю с выбранного шага. Более поздние сообщения при этом убираются. Кнопки этапов загружают исходный пример. История живёт до закрытия страницы.</p>
+</div>
+</div>
+<section>
+<h2>Одна история, разные ответы</h2>
+<p class="note">Красным выделены расхождения с правилом. «Никто» означает свободную смену. «Нет ответа» означает ничью. У двух первых строк совпадает вся активность клеток, отличается только способ чтения.</p>
+<div class="scroll"><table id="live"><thead><tr><th>Вариант</th><th>Утро</th><th>День</th><th>Вечер</th></tr></thead><tbody></tbody></table></div>
+<details><summary>Что остаётся после снятия?</summary>
+<p>Сравните запись с округлением и плавную запись на этапе «Снятие». В обоих случаях сеть может ответить «Никто». В плавном варианте малая активность прежней записи иногда ещё позволяет выбрать прежнее имя, если принудительно убрать ответ «Никто».</p>
+<div id="trace" class="hint"></div>
+<p class="note">Показано состояние памяти утренней смены. Снятие не стирает саму историю сообщений. Учебный пример работает локально с готовыми весами запуска 8101. Сообщения заданы четырьмя полями. Распознавания произвольных фраз нет.</p>
+</details>
+</section>
+<section>
+<div class="line apart"><h2>Первый опыт · где потерялась запись</h2><select id="delay" aria-label="Задержка в основном опыте"><option value="0">Без ожидания</option><option value="24" selected>24 сообщения</option><option value="60">60 сообщений</option></select></div>
+<p class="note">Сохранённые результаты по 576 парам историй. В каждой паре менялся только автор отмены. Все 54 ответа должны быть верны. В таблице приведено число успешных пар или проверок из 576, в последнем столбце — доля верных ответов из 31 104.</p>
+<div class="scroll"><table id="study"><thead><tr><th>Вариант</th><th>Вся пара</th><th>Защита от гостя</th><th>Снятие</th><th>Другая запись сохранена</th><th>Записано заново</th><th>Все ответы</th></tr></thead><tbody></tbody></table></div>
+<div id="mainResult" class="hint"></div>
+<details><summary>Ошибки и повторная отмена</summary>
+<div class="scroll"><table id="errors"><thead><tr><th>Вариант</th><th>Ложное «Никто»</th><th>Имя при пустой смене</th><th>Неверное имя</th><th>Отказ</th><th>Двойная отмена верна, пар</th></tr></thead><tbody></tbody></table></div>
+</details>
+</section>
+<section>
+<div class="line apart"><h2>Повтор · другой способ чтения</h2><select id="setting" aria-label="Задержка в дополнительном опыте"><option value="24">24 сообщения</option><option value="60">60 сообщений</option></select></div>
+<p class="note">В первом опыте модель объявляла смену пустой, если средняя активность каждого кода была ниже 0,5. После разбора ошибок проверили новое правило на восьми других именах и новых историях. Теперь «Никто» выбирается, только если все клетки строки молчат.</p>
+<div class="scroll"><table id="extra"><thead><tr><th>Вариант</th><th>Вся пара</th><th>Ложное «Никто»</th><th>Имя при пустой смене</th><th>Неверное имя</th><th>Отказ</th><th>Все ответы</th></tr></thead><tbody></tbody></table></div>
+<div id="secondResult" class="hint"></div>
+<p class="note">Здесь полное снятие устанавливает точный ноль. При фоновом сигнале это условие может нарушиться. Опыты не устанавливают преимущество над языковыми моделями и не измеряют память живой мухи.</p>
+</section>
+<footer><span>Связи из <a href="https://male-cns.janelia.org/download/">Janelia MaleCNS v1.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span>Работает без подключения к сети</span></footer>
+</main>
+<script>
+/*LIB*/
+const parts=/*GRAPH*/;
+const projection=/*RECURRENT*/;
+const api=makeNetwork({...makeBanks({topology,random32,grams},parts),random32},projection);
+const prior=makeTask(api,random32,/*NAMES*/);
+const task=makeLifecycle(prior,random32);
+const previous=makeMemory(api,prior,projection);
+startDemo(task,makeMemory8(api,previous,task,projection),previous.winner,/*MODEL*/,/*RESULTS*/,/*READOUT*/);
+</script>
+</html>
