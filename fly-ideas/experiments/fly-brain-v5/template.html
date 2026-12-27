@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>FlyBrain AI · Динамическая память</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#50686b;--green:#006554;--rule:#b6c8c0;--paper:#f6f7f1;--rust:#a74620;--tint:#e4ede6}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:auto}
+header,footer,.line,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.apart{justify-content:space-between}
+header,footer{padding:16px 0;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);border-bottom:0;font-size:13px;margin-top:24px}
+.tag,small,.count,.num{font:13px/1.5 'Courier New',monospace;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.tag{color:var(--green);font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(29px,4vw,47px);font-weight:550;letter-spacing:-.04em;margin:28px 0 10px;line-height:1.13}
+h2{font-size:21px;font-weight:600;margin:0}
+p{margin:6px 0 18px;max-width:85ch;color:var(--muted)}
+section{padding:20px 0;border-top:1px solid var(--rule)}
+input,button,select{font:inherit;color:inherit;border:1px solid #8da49e;border-radius:2px;background:transparent;padding:9px 12px;min-width:0}
+button,select,summary{cursor:pointer;font-size:15px;font-weight:550}
+button:hover{background:#e2ebe5}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c67036;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.primary{background:var(--green);border-color:var(--green);color:var(--paper)}
+.primary:hover{background:#004d41}
+nav{gap:7px;margin:12px 0}
+nav button,.small{padding:6px 11px;font-size:14px}
+nav button[aria-pressed=true]{background:var(--tint);border-color:var(--green);color:var(--green)}
+label{display:block;font-weight:550;margin-bottom:12px}
+input{display:block;width:100%;margin-top:5px;background:#fcfcf8;font-weight:400}
+.note{font-size:14px;color:var(--muted);margin:10px 0;max-width:100%}
+a,summary{color:var(--green)}
+details{padding:10px 0}
+.hint{background:var(--tint);padding:11px 16px;font-size:15px;margin-top:10px;overflow-wrap:anywhere}
+.columns{display:grid;grid-template-columns:41% 1fr;gap:5%;margin-top:18px}
+.columns>div{min-width:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{padding:10px;text-align:right;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+th{font-size:13px;color:var(--muted);font-weight:500;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+.columns{grid-template-columns:37% 59%;gap:4%}
+.columns select{display:block;width:100%;margin-top:5px}
+.columns label{font-size:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair label{min-width:0}
+#reply{font-size:clamp(23px,3vw,32px);line-height:1.2;font-weight:550;letter-spacing:-.03em;color:var(--green);margin:8px 0}
+#reply.error{color:var(--rust)}
+#cells{width:100%;display:block;background:var(--tint);margin:10px 0}
+#time{width:100%;padding:0;accent-color:var(--green)}
+#flow{width:100%;display:block;height:138px}
+#track{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 12px}
+#track button{font-size:12px;padding:3px 5px}
+#track .future{opacity:.52}
+#track [aria-pressed=true]{color:var(--paper);background:var(--green);border-color:var(--green)}
+#study{min-width:775px}
+#study td:nth-child(5),#sweep td:nth-child(3){font-weight:600;background:var(--tint)}
+#study tr:first-child td,#sweep tr:first-child td{font-weight:600;color:var(--green)}
+#study th{max-width:132px}
+#sweep{min-width:710px}
+#pairs{min-width:660px}
+#pairs td:nth-child(3){font-weight:600;background:var(--tint)}
+#status{min-height:42px}
+.warn{color:var(--rust)}
+#loading{width:100%;accent-color:var(--green)}
+@media(max-width:770px){.columns{display:block}.columns>div+div{margin-top:22px}.line{gap:8px}td,th{padding:7px}select{max-width:100%}header{gap:4px}}
+</style>
+<main>
+<header><span class="tag">FlyBrain AI / 0.5</span><small>MaleCNS · 3 715 клеток · 25 318 связей между ними</small></header>
+<h1>Удержится ли имя в памяти?</h1>
+<p>У восьми владелиц зонты лежат в разных местах. Сеть должна запомнить, о ком спросили в начале, и назвать место её зонта после потока других имён.</p>
+<section>
+<div class="line apart"><h2>Один эпизод в браузере</h2><small id="number"></small></div>
+<div class="columns">
+<div>
+<label>Устройство памяти<select id="mode"></select></label>
+<div class="pair">
+<label>Первое имя<select id="person"></select></label>
+<label>Сила помехи<select id="level"><option value="0">Тишина</option><option value="0.2" selected>0,20 · слабая</option><option value="0.3">0,30</option><option value="0.4">0,40</option><option value="0.6">0,60</option><option value="1">1,00 · равная</option></select></label>
+</div>
+<label>Сколько примеров дать сети<select id="lessons"><option value="0">Без обучения</option><option value="128">128 примеров</option><option value="512">512 примеров</option><option value="1024" selected>1 024 примера</option></select></label>
+<progress id="loading" max="1024" value="0" aria-label="Обучение"></progress>
+<div id="status" class="note" role="status">Подготовка модели</div>
+<div class="tag">Где её зонт?</div>
+<div id="reply" aria-live="polite"></div>
+<div id="truth" class="note"></div>
+<div class="line">
+<button class="primary" id="play">Проиграть</button>
+<button id="step">Один такт</button>
+<button class="small" id="another">Другие помехи</button>
+</div>
+<div class="hint" id="hint"></div>
+</div>
+<div>
+<div class="line apart"><span class="tag" id="tick"></span><small id="energy"></small></div>
+<canvas id="cells" width="912" height="150" aria-label="Уровни активности 3 715 клеток"></canvas>
+<p class="note">Одна ячейка соответствует одной клетке Кеньона. Темнее означает выше активность. Положение на схеме задано порядком клеток в файле.</p>
+<div class="line apart"><strong>Как меняется ответ</strong><small>Такт 0–24</small></div>
+<canvas id="flow" width="1100" height="276" aria-label="Доля правильного выхода и сильнейшего конкурента"></canvas>
+<div class="line"><small class="tag">Правильный выход</small><small class="warn">Сильнейший конкурент</small></div>
+<input type="range" min="0" max="24" value="12" id="time" aria-label="Такт задержки">
+<div class="note">Перетащите ползунок или нажмите на имя, чтобы посмотреть нужный такт.</div>
+<div id="track"></div>
+</div>
+</div>
+<p class="note">Попробуйте на первом эпизоде с Верой. На 12-м такте при силе 0,20 смените полную сеть на «Перемешанные рёбра». Верните полную сеть и увеличьте силу помехи до 1,00. В этом примере Вера больше не встречается до момента проверки.</p>
+<details><summary>Что получает сеть при обучении и чтении</summary>
+<p>На первом такте имя возбуждает 64 клетки силой 1. Затем поступают только помехи заданной силы. Первое имя может случайно встретиться снова. Название места при чтении выбирается по максимальному выходу. Веса графа фиксированы. При обучении выбор случаен с вероятностями softmax, а для изменения выходных весов используется только сигнал «верно» или «ошибка».</p>
+<p>На графике показаны доли softmax, а не измеренная вероятность правильного ответа. Зелёная линия использует эталон только для подсветки. Линии показывают весь эпизод сразу, отметка соответствует выбранному такту. Такты не переводятся в секунды. Вход уже обозначен как имя. Модель не разбирает свободный диалог.</p>
+<p>При смене архитектуры или числа примеров обучение запускается на устройстве с теми же данными первого прогона. Помехи и выбор имени можно менять без повторного обучения. Кнопка «Другие помехи» переключает последовательность. Перезагрузка возвращает начальные настройки.</p>
+</details>
+</section>
+<section>
+<div class="line apart"><h2>Четыре независимых запуска обучения</h2>
+<select id="condition" aria-label="Сценарий"><option value="silence">Тишина</option><option value="weak" selected>Слабые помехи</option><option value="strong">Равные помехи</option></select></div>
+<p class="note">Сохранённые результаты по 512 вопросов на каждую задержку и вариант. В последних столбцах показаны отказы и ошибки в пользу последнего имени после 12 тактов. Ошибки считаем среди эпизодов, где последнее имя отличалось от первого.</p>
+<div class="scroll"><table id="study"><thead><tr><th>Вариант</th><th>Сразу</th><th>2 такта</th><th>6 тактов</th><th>12 тактов</th><th>24 такта</th><th>Отказы</th><th>Выбрано последнее</th></tr></thead><tbody></tbody></table></div>
+<div id="finding" class="hint"></div>
+</section>
+<section>
+<div class="line apart"><h2>Проверка с другими именами</h2><select id="delay" aria-label="Задержка во второй серии"><option value="12">12 тактов</option><option value="24">24 такта</option></select></div>
+<p class="note">Шесть новых прогонов, по 768 вопросов в каждой точке. Столбцы показывают силу каждого отвлекающего сигнала. В варианте «Перенумерация» все связи внутри сети сохранены, но входы приходят к другим клеткам.</p>
+<div class="scroll"><table id="sweep"><thead><tr><th>Вариант</th><th>0,10</th><th>0,20</th><th>0,30</th><th>0,40</th><th>0,50</th><th>1,00</th></tr></thead><tbody></tbody></table></div>
+<p id="second" class="hint"></p>
+<p class="note">В этих опытах мы знаем, когда начинается эпизод. Простой контроль сохраняет первое имя и игнорирует все последующие входы. Эта задача не проверяет общие языковые способности или память живой мухи.</p>
+</section>
+<section>
+<h2>Что меняют взаимные связи?</h2>
+<p class="note">У 12 032 из 25 318 связей есть обратная связь. В третьей серии мы меняли партнёров, сохраняя у каждой клетки число таких пар. Ещё в двух вариантах меняли партнёров только у одиночных связей или только у пар. Шесть новых прогонов, по 768 вопросов в каждой точке.</p>
+<div class="scroll"><table id="pairs"><thead><tr><th>Вариант</th><th>0,20 · 12 тактов</th><th>0,20 · 24 такта</th><th>0,30 · 12 тактов</th><th>0,30 · 24 такта</th></tr></thead><tbody></tbody></table></div>
+<div id="third" class="hint"></div>
+<p class="note">Сохранение числа взаимных пар улучшило результат во всех шести прогонах при 24 слабых помехах. До исходной сети осталось 14,32 процентного пункта при заранее заданном допуске в 5 пунктов. Какие ещё свойства связей важны, пока неизвестно.</p>
+</section>
+<footer><span>Связи ALPN → KC и KC → KC из <a href="https://male-cns.janelia.org/download/">Janelia MaleCNS v1.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><span>Работает без подключения к сети</span></footer>
+</main>
+<script>
+/*LIB*/
+const parts=/*GRAPH*/;
+const projection=/*RECURRENT*/;
+const reports=/*REPORT*/;
+const api=makeNetwork({...makeBanks({topology,random32,grams},parts),random32},projection);
+startDemo(api,makeEpisodes(random32),reports);
+</script>
+</html>
