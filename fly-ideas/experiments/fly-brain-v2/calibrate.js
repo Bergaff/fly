@@ -7,12 +7,12 @@ function cutoff(values){
   const x=sorted[Math.floor(.01*sorted.length)];
   return x+Number.EPSILON*Math.max(1,Math.abs(x));
 }
-function fit(){
+function fit(extra=false){
   const out={};
   for(const layout of layouts){
     const groups={near:[],other:[]};
     for(const seed of calibration){
-      const {net,data}=make(seed,layout,Infinity);
+      const {net,data}=make(seed,layout,Infinity,extra);
       for(const [name,keys] of Object.entries(data.unknown))
         for(const key of keys)groups[name].push(query(net,net.reader,key));
     }
@@ -26,5 +26,5 @@ function fit(){
   }
   return out;
 }
-if(require.main===module)console.log(JSON.stringify(fit(),null,2));
+if(require.main===module)console.log(JSON.stringify(fit(process.argv.includes('--extra')),null,2));
 module.exports={cutoff,fit};

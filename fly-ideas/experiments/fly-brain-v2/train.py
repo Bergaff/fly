@@ -1,4 +1,4 @@
-"""Train a small token-role tagger. All content words share the unknown embedding."""
+"""Train a small token-role tagger. Optional examples illustrate ambiguous word endings."""
 import json
 import random
 import sys
@@ -26,12 +26,18 @@ vocab = ["<unk>"] + sorted({feature(t) for t in " ".join(patterns).split()} - {"
 index = {s: i for i, s in enumerate(vocab)}
 
 
+items = ["ключ", "маленький компас", "старый билет лены", "мой новый коричневый ремень"]
+if "--extra" in sys.argv:
+    items.extend(["диван", "старый барабан", "красный кафтан лены", "новый сарафан оли",
+                  "маленький диван лены", "медный кувшин", "бархатный тюльпан", "новый серый кафтан лены"])
+
+
 def sample():
     pattern = rnd.choice(patterns)
     words, roles = [], []
     for token in pattern.split():
         if token == "K":
-            item = rnd.choice(["ключ", "маленький компас", "старый билет лены", "мой новый коричневый ремень"])
+            item = rnd.choice(items)
             words.extend(item.split())
             roles.extend([3 if "где" in pattern or "куда" in pattern else 1] * len(item.split()))
         elif token == "V":
@@ -78,6 +84,6 @@ data = dict(vocab=vocab, suffix=suffix, torch=str(torch.__version__), steps=320,
             check=dict(ids=x[0].tolist(), logits=ref.tolist()),
             parameters=sum(p.numel() for p in net.parameters()),
             weights={k: v.tolist() for k, v in net.state_dict().items()})
-Path("reader.json" if suffix else "plain.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"))+"\n",
+Path("extra.json" if "--extra" in sys.argv else ("reader.json" if suffix else "plain.json")).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"))+"\n",
                                encoding="utf-8")
 print("parameters", data["parameters"], "last training loss", loss.item())

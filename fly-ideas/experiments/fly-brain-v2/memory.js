@@ -45,11 +45,11 @@ function makeMemory(ReaderBase,BrainBase,random){
     }
   }
   class Bloom {
-    constructor(){this.bits=new Uint8Array(2048);}
+    constructor(bytes=2048){this.bits=new Uint8Array(bytes);}
     check(key,write=false){
       const rng=random(seedOf(key,1151));
       for(let i=0;i<11;i++){
-        const bit=Math.floor(16384*rng()),mask=1<<(bit%8);
+        const bit=Math.floor(8*this.bits.length*rng()),mask=1<<(bit%8);
         if(write)this.bits[bit>>3]|=mask;
         else if(!(this.bits[bit>>3]&mask))return false;
       }
