@@ -4,9 +4,9 @@ function makeNetwork({create,random32},projection){
   const people=['Анна','Мария','Ирина','Вера','Ольга','Елена','Дарья','Юлия'];
   const locations=['в шкафу','на кухне','в машине','в прихожей','на полке','на балконе','в саду','под столом'];
   const modes=['full','passive','dense','noDecay','untrained','shuffle','reset','register'];
-  function codes(seed){
+  function codes(seed,names=people){
     const encoder=create('base',seed);
-    return people.map(name=>encoder.code(name).sort());
+    return names.map(name=>encoder.code(name).sort());
   }
   // Directed double-edge swaps preserve source and target degrees and side pairs.
   function rewire(seed){
@@ -76,6 +76,7 @@ function makeNetwork({create,random32},projection){
     constructor(mode,env){
       if(!modes.includes(mode))throw Error('Unknown mode');
       this.mode=mode;this.inputs=env.inputs;
+      this.keep=mode==='noDecay'?1:.8;
       this.graph=mode==='shuffle'?env.shuffle:env.real;
       if(!this.graph)throw Error('Projection unavailable');
       this.x=new Float64Array(n);this.next=new Float64Array(n);
@@ -94,7 +95,7 @@ function makeNetwork({create,random32},projection){
       if(mode==='register')return;
       next.fill(0);
       if(mode!=='reset'){
-        const keep=mode==='noDecay'?1:.8;
+        const keep=this.keep;
         for(let k=0;k<this.size;k++){
           const i=active[k],v=x[i];
           next[i]+=v*keep;
@@ -155,7 +156,7 @@ function makeNetwork({create,random32},projection){
       return total;
     }
   }
-  return {people,locations,modes,Memory,setup,rewire,compile,compete};
+  return {people,locations,modes,Memory,setup,rewire,compile,compete,codes};
 }
 if(typeof module!=='undefined')module.exports=makeNetwork({...require('../fly-brain-v3/banks'),
   ...require('../fly-memory/topology')},require('./recurrent.json'));
