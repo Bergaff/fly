@@ -160,10 +160,10 @@ function makeLab(task,{random32,topology,grams,banks,parts,graph,api,mem,winner}
     const parameters=cfg.rule?0:Object.values(weights).reduce((s,w)=>s+w.length,0);
     const fixed=dictionary+enc.bytes+parameters*8+(gates?135:0)+
       (conn?Object.values(conn).reduce((s,v)=>s+v.byteLength,0):0);
-    function room(condition){
+    function room(condition,protect=cfg.flag){
       const gr=cfg.gru?slots.map(()=>gru(weights)):null;
       const channels=cfg.rec?slots.map(()=>stateGraph(conn)):null;
-      const occupied=cfg.flag?new Uint8Array(3):null;
+      const occupied=protect?new Uint8Array(3):null;
       const table=cfg.rule?new Int8Array(3):null;
       const rows=gr||table||channels?null:slots.map(()=>new Float64Array(8));
       const levels=condition.startsWith('bits')?2**Number(condition.slice(4))-1:0;
