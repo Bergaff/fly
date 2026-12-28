@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
+<title>FlyBrain 5.0 · Адаптивная память</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--ink:#172e32;--green:#006554;--muted:#4b6364;--line:#bdcec6;--rust:#a74620;--tint:#e2eee6}
+body{margin:auto;max-width:1180px;padding:0 4vw 28px;background:#f6f7f1;color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+header,footer,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.apart{justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding:16px 0}
+.logo{font-size:23px;font-weight:730;letter-spacing:-.7px;display:flex;align-items:center;gap:9px}
+.logo svg{width:37px;height:38px;stroke:var(--green);stroke-width:2.4;fill:none}
+small,.tag{font:600 13px ui-monospace,monospace;letter-spacing:.7px;color:var(--green)}
+section{padding:30px 0 15px}
+h1,h2,h3,p{margin:0 0 13px}h1{font-size:clamp(31px,4vw,47px);letter-spacing:-.044em;line-height:1.08;margin:12px 0 16px}
+h2{font-size:23px;letter-spacing:-.025em}h3{font-size:17px}
+p{max-width:830px;color:var(--muted)}
+button,select{font:inherit;font-weight:530;cursor:pointer;background:transparent;color:var(--ink);border:1px solid #8da49e;border-radius:3px;padding:9px 13px;max-width:100%}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #ca703a;outline-offset:3px}
+button:hover,button[aria-pressed=true]{background:var(--tint);color:var(--green)}
+button:disabled{opacity:.55;cursor:default}
+.primary{color:white;background:var(--green);border-color:var(--green)}
+.primary:hover{color:white;background:#044e46}
+nav{gap:4px}nav button{font-size:15px;border:0}
+.grid{display:grid;grid-template-columns: minmax(295px,2fr) minmax(0,3fr);gap:5%;margin-top:24px}
+aside{padding-left:7%;border-left:1px solid var(--line);min-width:0}
+#pad{width:min(100%,328px);max-width:100%;display:block;touch-action:none;cursor:crosshair;margin:14px 0;border:1px solid #97ada4;background:#fffefa}
+#stamps{gap:7px}#stamps button{font-size:24px;line-height:1.1;min-width:51px}
+#cells{display:block;width:100%;height:auto;margin:15px 0;background:#e6ede7}
+#board button{font-size:15px}
+#guess{font-size:29px;letter-spacing:-.02em;color:var(--green);font-weight:620;line-height:1.25}
+#buffer{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:12px 0}
+#buffer button{padding:0;aspect-ratio:1;border:1px solid var(--line);background:#fffefa;min-width:0}
+#buffer canvas{display:block;width:100%;height:auto}
+#buffer .replay{border:2px solid var(--rust)}#buffer .new{border:2px solid var(--green)}
+hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+.hint,footer{font-size:14px;color:var(--muted)}
+footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--line)}
+.note{padding:14px 18px;border-left:4px solid var(--green);background:var(--tint);margin:18px 0}
+.warn{border-color:var(--rust);background:#f7ecdf}
+label{font-size:14px;max-width:100%;font-weight:600}
+label select{font-size:16px;margin-top:3px;display:block;background:#fffefa;font-weight:400}
+.controls{margin:18px 0;align-items:end}
+.scroll{overflow:auto;margin:12px 0 20px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:9px 10px;text-align:right}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--muted)}.chosen{background:var(--tint);font-weight:600}
+.track{width:100px;height:7px;background:#d7e3da}.track b{display:block;height:100%;background:#437e72}
+#steps{width:100%;accent-color:var(--green)}
+#kplot{height:92px;display:flex;gap:1px;align-items:end;border-bottom:1px solid var(--line);margin:12px 0}
+#kplot i{flex:1;background:#82b5a4}#kplot i.active{background:var(--rust)}
+.tokens{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:12px 0}
+.tokens div{padding:9px 2px;background:#e5eee7;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+.tokens div.replay{background:#f7ecdf;color:var(--rust)}.tokens div.new{background:var(--green);color:white}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:22px}aside{border-left:none;border-top:1px solid var(--line);padding:20px 0 0}section{padding-top:18px}nav button{font-size:14px;padding:7px}header{gap:8px}.row{gap:7px}.controls label,.controls select{width:100%}.tokens{grid-template-columns:repeat(4,1fr)}td,th{padding:7px}#pad{margin-left:auto;margin-right:auto}}
+</style></head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M19 18C6-6 -4 17 7 25Q15 31 19 18L6 15M25 18C38-6 48 17 37 25Q29 31 25 18L38 15M20 8l-4-6m8 6 4-6"/><ellipse cx="22" cy="24" rx="4" ry="15" fill="#006554"/><circle cx="22" cy="10" r="4" fill="#006554"/></svg>FlyBrain <small>5.0</small></div>
+<nav><button data-tab="demo">Рисование</button><button data-tab="study">Исследование</button><button data-tab="journal">Журнал решений</button></nav></header>
+<main>
+<section id="demo"><small>АДАПТИВНАЯ ПАМЯТЬ · ДЕМО</small>
+<h1>Научите сеть узнавать знаки</h1>
+<p>Нарисуйте знак, посмотрите ответ и укажите правильный класс. При каждом обучении сеть повторит один пример и решит, какой рисунок оставить в памяти.</p>
+<div class="grid">
+<div id="board">
+<div class="row apart"><h2>Ваш рисунок</h2><button id="clear">Очистить</button></div>
+<div class="row" id="stamps"></div>
+<canvas id="pad" width="480" height="480" aria-label="Поле рисунка 16 на 16. Для ввода с клавиатуры используйте кнопки знаков."></canvas>
+<div class="row"><select id="target" aria-label="Правильный знак"></select><button class="primary" id="teach">Обучить</button></div>
+<div id="message" aria-live="polite" class="note"></div>
+<div class="row"><button id="restart">Вернуть примеры</button><button id="zero">Начать с нуля</button></div>
+</div>
+<aside>
+<small>ОТВЕТ СЕТИ</small>
+<div id="guess" role="status"></div>
+<hr><div class="row apart"><b>Активные клетки</b><span id="width" class="tag"></span></div>
+<canvas id="cells" width="1240" height="240" aria-label="Активные клетки для текущего рисунка"></canvas>
+<p class="hint">Показаны победители по сигналу рисунка. Порядок клеток условный, расположение на экране не отражает анатомию.</p>
+<hr><div class="row apart"><b>Буфер повторения</b><span id="size" class="tag"></span></div>
+<div id="buffer"></div>
+<p class="hint" id="last"></p><p class="hint">Нажмите на запись, чтобы посмотреть рисунок. Зелёная рамка отмечает новый пример, рыжая — повторённый, если он ещё в буфере.</p>
+</aside></div>
+<hr><p class="hint">Демо начинает с 48 учебных рисунков и использует граф MaleCNS. Это отдельная модель с четырьмя классами и своим генератором случайных чисел. При перезагрузке демо начинается заново. Личные рисунки никуда не отправляются и не входят в исследование.</p>
+</section>
+<section id="study" hidden><small>5 НАБОРОВ · 15 МЕТОДОВ · 360 ПОТОКОВ</small>
+<h1>Помогает ли адаптивная память?</h1>
+<p>Все методы делают два обновления на вход. Основной контроль активирует 16 клеток, равномерно сохраняет примеры в буфере и случайно выбирает один из них для повтора. Полная модель меняет число клеток, повторяет трудные примеры и удаляет похожие записи из самого частого класса.</p>
+<div id="verdict" class="note"></div>
+<div class="row controls" id="filters"></div><h2>Точность по окончании обучения</h2>
+<div class="scroll"><table><thead><tr><th>Метод</th><th></th><th>Итог, %</th><th>Потеря, п. п.</th><th>Последние, %</th><th id="rare"></th><th>Клеток</th><th>мс</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="hint">Потеря — на сколько снизилась точность прежних пар классов к концу обучения. «Последние» — точность на последней паре. Время — медиана на поток без общей подготовки кодов и графа. Сравнение скоростей относится только к этой реализации.</p>
+<h2>Вклад каждого решения</h2><div class="scroll"><table><thead><tr><th>Изменение</th><th>Разница, п. п.</th><th>Интервал 95%</th></tr></thead><tbody id="effects"></tbody></table></div>
+<p class="hint">Для трёх переключателей показана средняя разница по четырём сочетаниям остальных настроек. Указаны парные интервалы по 10 000 перевыборок потоков. Дополнительные сравнения описательные. Выводы ограничены этими выборками.</p>
+<hr><small>ДОПОЛНИТЕЛЬНО · 160 НОВЫХ ПОТОКОВ</small>
+<h2>Нужно ли менять число клеток?</h2>
+<p>Эту проверку добавили после основного анализа. На всех пяти наборах при равном числе примеров сравнили разные размеры кода с одинаковым резервуаром. Здесь показаны средние по всем наборам, независимо от фильтров выше.</p>
+<div class="scroll"><table><thead><tr><th>Повтор и число клеток</th><th>Точность, %</th><th>Потеря, п. п.</th></tr></thead><tbody id="followup"></tbody></table></div>
+<p id="extraNote" class="note"></p>
+</section>
+<section id="journal" hidden><small>ДАННЫЕ ЭКСПЕРИМЕНТА</small><h1>Как меняется буфер</h1>
+<p>Здесь показан первый поток полной модели для каждой выборки. Передвигайте ползунок, чтобы увидеть решение после конкретного примера.</p>
+<div class="row controls" id="streams"></div>
+<div class="row apart"><b id="counter"></b><div class="row"><button id="prev" aria-label="Назад на один шаг">←</button><button id="next" aria-label="Вперёд на один шаг">→</button></div></div>
+<div id="kplot"></div><input id="steps" type="range" min="1" value="41" aria-label="Шаг обучения">
+<p class="hint">Высота столбца показывает число выбранных клеток от 8 до 64. Рыжим отмечен текущий шаг.</p>
+<div class="note" id="decision" aria-live="polite"></div><h2>Сохранённые примеры</h2>
+<div class="tokens" id="tokens"></div><p class="hint">Номера относятся к порядку поступления примеров. Запись может быть вытеснена после повтора. Изменения в весах сохраняются и после удаления записи.</p>
+</section>
+</main><footer><span>FlyBrain 5.0 · Локальная модель</span><span>MaleCNS v1.0, Janelia Research Campus · UCI · CC BY 4.0</span></footer>
+<script>
+/*DEMO*/
+const studyData=/*STUDY*/;
+const netFactory=drawingNetwork(/*GRAPH*/);
+/*APP*/
+</script></body></html>

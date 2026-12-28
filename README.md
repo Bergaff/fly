@@ -1,5 +1,6 @@
 # Fly Ideas
 
+- [FlyBrain 5.0 · Адаптивная память, обучение на рисунках и исследование](fly-ideas/experiments/fly-brain-v50/README.md)
 - [FlyBrain 4.0 · Проверка проводки, 17 методов и черновик статьи](fly-ideas/experiments/fly-brain-v40/README.md)
 - [Приложение и запуск](fly-ideas/README.md)
 - [Состояние проекта, результаты и следующие шаги](fly-ideas/experiments/reports/PROJECT-HANDOFF.md)
