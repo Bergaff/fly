@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FlyBrain AI · 3.0 · Память на русском языке</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#50686b;--green:#006554;--rule:#b6c8c0;--paper:#f6f7f1;--rust:#a74620;--tint:#e4ede6}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,93%);margin:auto}
+header,footer,.line,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.apart{justify-content:space-between}
+header,footer{padding:16px 0;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);border-bottom:0;font-size:13px;margin-top:24px}
+.tag,small,.count,.num{font:13px/1.5 'Courier New',monospace;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.tag{color:var(--green);font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(29px,4vw,47px);font-weight:550;letter-spacing:-.04em;margin:28px 0 10px;line-height:1.13}
+h2{font-size:21px;font-weight:600;margin:0}
+p{margin:6px 0 18px;max-width:85ch;color:var(--muted)}
+section{padding:20px 0;border-top:1px solid var(--rule)}
+input,button,select{font:inherit;color:inherit;border:1px solid #8da49e;border-radius:2px;background:transparent;padding:9px 12px;min-width:0}
+button,select,summary{cursor:pointer;font-size:15px;font-weight:550}
+button:hover{background:#e2ebe5}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c67036;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.primary{background:var(--green);border-color:var(--green);color:var(--paper)}
+.primary:hover{background:#004d41}
+nav{gap:7px;margin:12px 0}
+nav button,.small{padding:6px 11px;font-size:14px}
+nav button[aria-pressed=true]{background:var(--tint);border-color:var(--green);color:var(--green)}
+label{display:block;font-weight:550;margin-bottom:12px}
+input{display:block;width:100%;margin-top:5px;background:#fcfcf8;font-weight:400}
+.note{font-size:14px;color:var(--muted);margin:10px 0;max-width:100%}
+a,summary{color:var(--green)}
+details{padding:10px 0}
+.hint{background:var(--tint);padding:11px 16px;font-size:15px;margin-top:10px;overflow-wrap:anywhere}
+.columns{display:grid;grid-template-columns:54% 1fr;gap:4%;margin-top:18px}
+.columns>div{min-width:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{padding:10px;text-align:right;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+select{max-width:100%;margin:0;background:#fcfcf8}
+label{font-size:14px;min-width:0}
+[hidden]{display:none!important}
+th{font-size:13px;font-weight:550;color:var(--muted)}
+td:first-child,th:first-child{text-align:left;padding-left:4px}
+h3{margin:0 0 8px;font-size:16px}
+textarea{width:100%;margin-top:5px;font:inherit;font-weight:400;background:#fcfcf8;resize:vertical;border:1px solid #8da49e;border-radius:2px;color:inherit;padding:10px}
+textarea:focus-visible{outline:3px solid #c67036}
+textarea,input,button{max-width:100%}
+button,summary{overflow-wrap:anywhere}
+input[type=file]{font-size:14px}
+#progress{height:5px;background:#d7e1d8}
+#fill{height:100%;background:var(--green)}
+#lookup{display:flex;align-items:stretch;margin:15px 0 10px}
+#lookup input{margin:0;font-size:17px;border-right:none}
+#lookup button{padding:10px 18px}
+#answer{margin:10px 0 14px;padding:20px;background:var(--tint);overflow-wrap:anywhere}
+#reply{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em;line-height:1.28;margin:10px 0;white-space:pre-wrap;font-weight:570;max-height:300px;overflow:auto}
+#answer .note{margin-bottom:0}
+#replyKind{letter-spacing:.06em}
+#answer.warn{background:#f4ede0}
+.warn,.warn .tag,.warn .note,#error,.danger{color:#923e1b}
+#source{font-size:15px}
+#source b{font-weight:550}
+#rows{max-height:378px;overflow:auto;scrollbar-width:thin}
+.entry{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.entry>button:first-child{flex:1;padding:0 4px 0 0;border:0;text-align:left;background:transparent}
+.entry span,.entry strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entry strong{font-weight:550}
+.entry span{font-size:14px;color:var(--muted);font-weight:400;margin-top:3px}
+.entry>button:first-child:hover strong{text-decoration:underline}
+#count{margin:9px 0;color:var(--muted)}
+button.link{border:0;background:transparent;text-decoration:underline;color:var(--green);padding:4px 0}
+#presets button{border:0;border-bottom:1px solid #9faea8;padding:3px;font-size:13px;color:var(--green)}
+#ranked{margin:6px 0 15px}
+#ranked button{width:100%;padding:10px 0;text-align:left;display:flex;gap:16px;justify-content:space-between;border:0;border-bottom:1px solid var(--rule);font-weight:450}
+#ranked b{font-size:14px;min-width:52px;text-align:right;font-family:monospace}
+#match{font-weight:550;margin-top:5px}
+#workspace{min-height:450px}
+#editor{padding-top:10px}
+#banner{min-height:38px;overflow-wrap:anywhere}
+#filters label{margin:0}
+#filters select{margin-left:5px}
+#stats{min-width:785px}
+#stats tr.chosen,#contrast tr:first-child{background:var(--tint)}
+#detail,#contrast,#cost{min-width:670px}
+#stats td:nth-child(2){width:18%}
+.rail{height:11px;background:#dce7df}
+.rail i{display:block;height:100%;background:#47616c}
+.chosen .rail i{background:var(--green)}
+#workspace .columns{margin-top:0}
+#switch{gap:4px}
+#switch button{border:1px solid transparent;background:transparent}
+#switch button[aria-pressed=true]{border-bottom-color:var(--green);background:var(--tint)}
+.pill{display:inline-block;font-size:11px;vertical-align:middle}
+@media(max-width:850px){.columns{display:block}.columns>div+div{margin-top:24px;padding-top:20px;border-top:1px solid var(--rule)}header{gap:0}#banner{min-height:0}}
+@media(max-width:560px){nav,.line{gap:7px}.line select,#filters select,#filters label{width:100%;margin:0}td,th{padding:6px}button,select{padding:8px}#answer{padding:15px}#lookup button{padding:9px 11px}#lookup input{font-size:15px}#switch button{font-size:13px;padding:6px 7px}}
+</style>
+<main>
+<header>
+<div class="line"><svg width="48" height="32" viewBox="0 0 54 36" aria-hidden="true" fill="none" stroke="#006554" stroke-width="1.6"><path d="M25 25C8 28 1 11 4 5Q24 1 25 25ZM29 25C46 28 53 11 50 5Q30 1 29 25ZM4 5L25 25M50 5L29 25M11 12L9 20M43 12L45 20M16 17L21 12M38 17L33 12M27 8V33" /><circle cx="27" cy="6" r="3" fill="#006554"/></svg><span class="tag">FlyBrain AI / 3.0</span></div>
+<nav id="switch" aria-label="Режим работы"><button id="personal">Мои записи</button><button id="examples">Примеры</button><button id="results">Исследование</button></nav>
+</header>
+<div id="book">
+<h1>Что нужно вспомнить?</h1>
+<div class="line apart"><span id="status" class="tag"></span><small id="sync"></small></div>
+<p class="note" id="banner"></p>
+<section id="workspace">
+<div class="columns"><div>
+<div class="line apart"><h2>Поиск</h2><select id="method" aria-label="Метод поиска"><option value="text">Фрагменты текста</option><option value="hybrid">Гибрид · 64 клетки</option></select></div>
+<form id="lookup"><input id="ask" aria-label="Вопрос для поиска" maxlength="400" placeholder="Например, где ключ от дачи?" required autocomplete="off"><button class="primary">Найти</button></form>
+<nav id="presets"></nav>
+<div id="answer" aria-live="polite">
+<span id="replyKind" class="tag"></span><div id="reply"></div><div id="source"></div>
+<div id="match" class="note"></div>
+<button id="editHit" class="link">Изменить эту запись</button></div>
+<div id="more"><h3>Похожие вопросы</h3><div id="ranked"></div><p class="note">Число справа показывает сходство текста. Это не вероятность правильного ответа. Выбор строки запускает поиск по полному вопросу.</p></div>
+<details><summary>Как память находит ответ</summary>
+<p class="note">Память сравнивает целые слова и фрагменты из трёх и четырёх символов. В гибридном режиме 10% оценки даёт пересечение 64 активных клеток из 3 715 в случайной сети. Порог сходства 0,50, разница между двумя лидерами должна быть не меньше 0,02. Проверьте найденный вопрос, особенно при похожих именах и числах.</p>
+<p class="note">Ответ берётся из вашей записи целиком. Здесь нет языковой модели, доступа к интернету или автоматической проверки фактов.</p></details>
+</div><div>
+<div class="line apart"><h2 id="listTitle">Записи</h2><button id="add" class="primary">Добавить запись</button></div>
+<div id="count" class="num"></div><div id="progress"><div id="fill"></div></div>
+<form id="editor" hidden>
+<label>Вопрос или ключ<input id="key" maxlength="400" placeholder="Где лежит запасной ключ от дачи?" required autocomplete="off"></label>
+<label>Другие формулировки<textarea id="aliases" rows="2" placeholder="До 20 вариантов, по одному в строке"></textarea></label>
+<label>Ответ<textarea id="value" maxlength="4000" rows="4" placeholder="В верхнем ящике стола." required></textarea></label>
+<div class="line"><button class="primary" id="save">Запомнить</button><button type="button" id="cancel">Отмена</button><button type="button" class="danger" id="remove">Удалить</button></div>
+</form>
+<p role="alert" id="error" class="note"></p>
+<div id="records">
+<input id="filter" type="search" placeholder="Фильтр по вопросам и ответам" aria-label="Фильтр записей" autocomplete="off">
+<div id="rows"></div>
+</div>
+<details id="backup"><summary>Резервная копия и перенос</summary>
+<p class="note">Файл JSON содержит вопросы и ответы открытым текстом. Импорт добавляет записи в текущий раздел. При совпадении ключей импорт отменяется целиком.</p>
+<div class="line"><button id="export">Скачать JSON</button><button id="import">Выбрать файл</button></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<div id="confirmImport" hidden><p class="note" id="importText"></p><div class="line"><button id="apply">Добавить из файла</button><button id="reject">Отмена</button></div></div></details>
+<p class="note" id="info" role="status"></p>
+<p class="note">Лимит учитывает тексты и код гибридного поиска. При заполнении новые записи не вытесняют старые. Записи в браузере и файлы копий не зашифрованы.</p>
+</div></div>
+</section>
+</div>
+<div id="research" hidden>
+<h1>Какая память справляется с исправлениями?</h1>
+<p id="lead"></p>
+<div class="hint" id="verdict"></div>
+<section><h2>Девять методов при лимите 320 КиБ</h2>
+<p class="note">В каждом запуске сначала запоминаем 160 записей. Добавляем ещё 80, меняем ответы у 80 исходных вопросов и записываем последние 80. Для нагрузки добавляем 640 посторонних записей. Проверяем те же 320 вопросов, исправленные тексты с опечаткой, перефразировки и неизвестные запросы.</p>
+<div class="line" id="filters"><label>Тексты<select id="domain"><option value="overall">Обе области</option><option value="news">Заголовки</option><option value="notes">Документы</option></select></label>
+<label>Нагрузка<select id="phase"><option value="main">320 записей</option><option value="stress">960 записей</option></select></label></div>
+<div class="scroll"><table id="stats"><thead><tr><th>Метод</th><th></th><th>Итог</th><th>Точно</th><th>Опечатка</th><th>Перефразировка</th><th>Верный отказ</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Точность в процентах. Итог усредняет четыре столбца поровну. Зелёным отмечен метод, выбранный для приложения на отдельных данных. У каждого вопроса один из 16 случайных ответов. Метрика засчитывает совпадение значения, даже если его вернул другой ключ.</p>
+</section>
+<section>
+<h2>Что изменилось и что осталось</h2>
+<div class="scroll"><table id="detail"><thead><tr><th>Метод</th><th>Сразу после правки</th><th>Верно сейчас</th><th>Старый ответ</th><th>Нетронутые</th><th>Чужой ответ*</th><th>Отказ*</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Первые три показателя относятся к 80 изменённым записям. Следующий показывает точность на 80 нетронутых. Звёздочкой отмечены доли по всем известным запросам. Везде указаны проценты.</p>
+</section>
+<section><h2>Вклад разреженного кода</h2>
+<p class="note">Основной опыт на 320 записях, обе области. Разница в процентных пунктах. Положительное число означает выигрыш первого метода. Интервал характеризует 12 запусков на фиксированных текстах.</p>
+<div class="scroll"><table id="contrast"><thead><tr><th>Сравнение</th><th>Разница</th><th>Интервал 95%</th><th>Заголовки</th><th>Документы</th><th>Победы</th></tr></thead><tbody></tbody></table></div></section>
+<p class="hint" id="packed"></p><section><div class="line apart"><h2>Время и память</h2><select id="costDomain" aria-label="Область замера"><option value="news">Заголовки</option><option value="notes">Документы</option></select></div>
+<div class="scroll"><table id="cost"><thead><tr><th>Метод</th><th>Запись, мкс</th><th>Правка, мкс</th><th>Поиск, мкс</th><th>320, КиБ</th><th>960, КиБ</th><th>Вытеснено</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Медианы пяти блоков на CPU без кэша. Время поиска измерено после 320 записей. Учтён размер постоянных данных. Браузеру нужна дополнительная память. Для нейросетей нет явного удаления по очереди. Испытание касается коротких русских текстов. Оно не оценивает LLM или поведение мухи.</p>
+</section>
+</div>
+<footer><span>Автономная версия · без сетевых запросов</span><span>Источники исследования · ParaPhraser · Janelia MaleCNS v1.0</span></footer>
+</main>
+<script>
+/*LIB*/
+const api=textMemory({random32,study:makeStudy({random32,topology},[])});
+const settings=/*SETTINGS*/;
+startApp(makeNotebook(api,settings),api,/*REPORT*/,/*COST*/);
+</script>
+</html>
