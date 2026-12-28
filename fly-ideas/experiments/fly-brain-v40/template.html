@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
+<title>FlyBrain 4.0 · Проверка проводки</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 4vw 50px;max-width:1220px;font:16px/1.53 system-ui,sans-serif;background:#f6f7f1;color:#172e32;--teal:#006554;--line:#b8c8bf;--red:#a74620}header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid;justify-content:space-between}b.brand{font-size:23px;letter-spacing:-.7px}b.brand span,small{font:600 13px ui-monospace,monospace;letter-spacing:1px;color:var(--teal)}
+button,select{font:inherit;color:inherit;border:1px solid #90a6a0;background:transparent;padding:9px 13px;border-radius:2px;max-width:100%;cursor:pointer}
+nav{gap:4px}nav button{border:0;font-size:15px}button:hover,tr:hover{background:#e2eee6}button[aria-pressed=true]{background:var(--teal);color:white}select:focus-visible,button:focus-visible{outline:3px solid #c67036}
+h1,h2,p{margin:0 0 15px}h1{font-size:clamp(30px,4vw,47px);letter-spacing:-.04em;line-height:1.13;max-width:900px;margin-top:12px}h2{font-size:23px;letter-spacing:-.02em}section{padding:30px 0 0}p{max-width:850px;color:#425853}.row{margin:20px 0;align-items:flex-end}label{font-size:14px;font-weight:600;max-width:100%}select{display:block;font-weight:400;background:#fffefa;margin-top:4px;font-size:16px}
+.note{padding:15px 19px;border-left:4px solid var(--teal);background:#e5eee7;font-weight:550;margin:16px 0}.note.bad{background:#f7ecdf;border-color:var(--red)}
+table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);padding:10px 9px;text-align:right}td:first-child,th:first-child{text-align:left}th{color:#425853}.scroll{overflow:auto;margin:15px 0 21px}footer{margin-top:30px;font-size:14px;color:#536963;border-top:1px solid var(--line);padding-top:12px}
+#forest{display:grid;grid-template-columns:205px minmax(200px,1fr) 240px;align-items:center;margin:14px 0;font-size:15px;font-variant-numeric:tabular-nums}
+.axis,.range{position:relative;height:45px}.axis span{position:absolute;transform:translateX(-50%);bottom:6px;color:#557168;font-size:13px}.range{background:linear-gradient(to right,transparent 49.9%,#526e6b 49.9%,#526e6b 50.1%,transparent 50.1%);border-bottom:1px solid #d6e0d9}.range i,.range b,.range em{display:block;position:absolute}.range i{height:100%;background:#c9e6d37a;border:solid var(--teal);border-width:0 1px}.range b{height:3px;top:21px;background:currentColor}.range em{height:10px;width:10px;top:18px;transform:translateX(-50%);background:currentColor;border-radius:50%}.value{text-align:right;font-family:ui-monospace,monospace;font-size:14px}.fail{color:var(--red)}.ok{color:var(--teal)}.selected{background:#e1ece4}
+@media(max-width:780px){#forest{grid-template-columns:1fr auto;font-size:13px}.range,.axis{grid-column:1/-1;height:34px}.range{margin-bottom:13px}.range b{top:15px}.range em{top:12px}.value{font-size:12px}nav button{font-size:13px;padding:8px}nav{gap:1px}section{padding-top:20px}label,select{width:100%}header{gap:8px}td,th{padding:8px}}
+</style>
+<header><b class="brand">FlyBrain <span>4.0</span></b><nav><button data-tab="equiv">Проводка</button><button data-tab="classify">17 методов</button><button data-tab="words">Русский текст</button></nav></header>
+<section id="equiv">
+<small>288 ПОТОКОВ · 3 НАБОРА ДАННЫХ · 1 КОННЕКТОМ</small>
+<h1>Что изменится, если заменить связи мозга мухи?</h1>
+<p>При перестановке связей с сохранением числа входов и выходов разница укладывалась в допуск ±2 процентных пункта в обеих сериях. При независимом выборе шести входов общий вывод оказался чувствителен к набору потоков.</p>
+<div class="row"><label>Серия<select id="series"><option value="main">Основная</option><option value="extra">Дополнительная</option></select></label>
+<label>Правило обучения<select id="rule"><option value="real">Поправка · 64 клетки</option><option value="k16">Поправка · 16 клеток</option><option value="hebb">Хебб · 64 клетки</option><option value="fly_replay">Повтор · 64 клетки</option></select></label>
+<label>Допуск<select id="margin"><option value="1">±1 п. п.</option><option value="2" selected>±2 п. п.</option><option value="3">±3 п. п.</option></select></label></div>
+<div class="note" role="status" id="status"></div>
+<h2>Разница в точности, п. п.</h2><p>Справа от нуля выше точность MaleCNS. Точка показывает среднюю разницу за 48 запусков. Отрезок — парный 90% доверительный интервал. Зелёная полоса показывает выбранный допуск.</p>
+<div id="forest"></div>
+<p>В каждом сравнении обе границы интервала должны попасть строго внутрь допуска. Для общего вывода нужны все шесть сравнений. Выход за границу означает, что данных для подтверждения эквивалентности недостаточно.</p>
+<p>Основной протокол фиксировал ±2 п. п. и 64 активные клетки. Другие допуски и дополнительная серия показывают чувствительность вывода. Перестановка сохраняет число связей у каждой клетки и сторону мозга. Независимая схема выбирает шесть входов из 274 для каждой клетки.</p>
+</section>
+<section id="classify" hidden>
+<small>ОСНОВНАЯ СЕРИЯ · 512 КиБ</small>
+<h1>Какие методы лучше сохраняют знания?</h1>
+<p>Новые классы поступали парами. После каждого этапа модель отвечала по всем уже показанным классам. В таблице приведены средние за 48 потоков.</p>
+<div class="row"><label>Данные<select id="domain"><option value="pen">Цифры · PenDigits</option><option value="letter">Буквы · Letter Recognition</option><option value="har">Движения · HAR</option></select></label><label>Сортировка<select id="sort"><option value="final">Выше точность</option><option value="loss">Меньше потерь</option><option value="maxBytes">Меньше памяти</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Метод</th><th>Итог, %</th><th>По этапам, %</th><th>Потеря, п. п.</th><th>КиБ</th><th>Время, мс</th></tr></thead><tbody id="results"></tbody></table></div>
+<p>Потеря показывает, насколько упала точность для прежних классов к концу обучения. Часть снижения связана с появлением новых вариантов ответа. Память учитывает максимальный размер постоянного численного состояния. Время — медиана кодирования, обучения и чтения на поток без подготовки графа.</p>
+</section>
+<section id="words" hidden><small>ОТДЕЛЬНЫЙ ОПЫТ · 128 ПРОВЕРОЧНЫХ ЗАПРОСОВ</small>
+<h1>Когда смысловой поиск ошибается?</h1>
+<p>Из 128 заголовков ParaPhraser нужно было выбрать правильную запись для 64 перефразировок и отказаться на 64 запросах без заданного ответа. На других парах заранее подобрали пороги с ограничением ложных ответов до 5%.</p>
+<div class="scroll"><table><thead><tr><th>Метод</th><th>Первое место / 64</th><th>Принято верных / 64</th><th>Ложные / 64</th><th>МиБ</th></tr></thead><tbody id="ret"></tbody></table></div>
+<div class="note">На проверке только MiniLM без дополнительных преобразований уложился в 5% ложных ответов. Разница в несколько запросов на такой выборке требует повторной проверки.</div>
+<p>Первое место учитывает поиск до порога отказа. Последний столбец включает веса и токенизатор, если они нужны. Установка кодировщика для просмотра отчёта не требуется.</p></section>
+<footer>Автономный отчёт · FlyBrain 4.0 · Janelia MaleCNS v1.0, UCI, ParaPhraser. Использована часть связей обонятельной системы. Исследование не измеряет поведение живой мухи.</footer>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const f=(n,d=2)=>n.toFixed(d).replace('.',',');
+const signed=n=>(n>0?'+':'')+f(n);
+const labels={pen:'Цифры',letter:'Буквы',har:'Движения'};
+const methods={real:'MaleCNS · 64 клетки',swap:'Перестановка',free:'Шесть входов',k16:'16 победителей',k256:'256 победителей',n1024:'Слой 1 024',n2048:'Слой 2 048',no_degree:'Без деления на √степени',amplitude:'Амплитуды победителей',dense:'Все амплитуды',hebb:'Правило Хебба',fly_replay:'MaleCNS + повтор',direct:'Линейный слой',replay:'Линейный слой + повтор',centroid:'Ближайший центр',slda:'Потоковый LDA',hopfield:'Архив с softmax'};
+function show(){
+  const ext=$('series').value==='extra',m=Number($('margin').value);
+  if(!ext)$('rule').value='real';
+  $('rule').disabled=!ext;
+  const rows=ext?data.extra.filter(x=>x.rule===$('rule').value):data.main;
+  const pct=x=>(x+4)*12.5+'%';
+  const axis=document.createElement('div');axis.className='axis';
+  for(let i=-3;i<=3;i++){const t=document.createElement('span');t.textContent=i;t.style.left=pct(i);axis.append(t);}
+  const plot=$('forest');plot.replaceChildren();
+  const narrow=window.matchMedia('(max-width:780px)').matches;
+  if(!narrow)plot.append(document.createElement('div'));
+  plot.append(axis);
+  if(!narrow)plot.append(document.createElement('div'));
+  let n=0;
+  for(const r of rows){
+    const [lo,hi]=r.ci90, ok=lo> -m&&hi<m;
+    n+=Number(ok);
+    const label=document.createElement('span'),value=document.createElement('span'),bar=document.createElement('div');
+    label.textContent=labels[r.domain]+' · '+methods[r.control].toLowerCase();
+    value.textContent=signed(r.mean)+' ['+signed(lo)+' … '+signed(hi)+']';
+    value.className='value '+(ok?'ok':'fail');
+    bar.className='range '+(ok?'ok':'fail');
+    for(const [tag,x,w] of [['i',-m,2*m],['b',lo,hi-lo],['em',r.mean,0]]){
+      const e=document.createElement(tag);e.style.left=pct(x);
+      if(w)e.style.width=w*12.5+'%';bar.append(e);
+    }
+    plot.append(label,...(narrow?[value,bar]:[bar,value]));
+  }
+  $('status').className='note'+(n===6?'':' bad');
+  $('status').textContent=n+' из 6 сравнений в допуске ±'+m+' п. п. '+(n===6?'Общий критерий выполнен.':'Общий критерий не выполнен.');
+}
+function table(id,rows){
+ const body=$(id);body.replaceChildren();
+ for(const [m,...cells] of rows){
+   const line=body.insertRow();if(m==='real'&&id==='results')line.className='selected';
+   for(const v of cells)line.insertCell().textContent=v;
+ }
+}
+function rank(){
+ const a=data.scores[$('domain').value],k=$('sort').value;
+ const ids=Object.keys(a).sort((x,y)=>(a[x][k]-a[y][k])*(k==='final'?-1:1));
+ table('results',ids.map(m=>[m,methods[m],f(a[m].final),f(a[m].average),f(a[m].loss),f(a[m].maxBytes/1024,1),f(a[m].ms,1)]));
+}
+for(const button of document.querySelectorAll('nav button'))button.onclick=()=>{
+ for(const b of document.querySelectorAll('nav button')){const on=button===b;b.setAttribute('aria-pressed',String(on));$(b.dataset.tab).hidden=!on;}
+};
+$('series').onchange=$('margin').onchange=$('rule').onchange=show;
+$('domain').onchange=$('sort').onchange=rank;
+window.addEventListener('resize',show);
+show();rank();table('ret',data.words);
+document.querySelector('nav button').click();
+</script></html>
