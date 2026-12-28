@@ -119,7 +119,8 @@ def learn(x,labels,targets,m,seed):
         if mode=='slda':
             state['scatter'] = scatter = np.zeros((d,d),dtype='f4')
     if er:
-        state['buffer'] = buf = np.zeros((32,d),dtype='f4')
+        packed = mode=='fly_replay'
+        state['buffer'] = buf = np.zeros((32,64 if packed else d),dtype='u2' if packed else 'f4')
         state['labels'] = saved = np.zeros(32,dtype='u1')
     def update(v,y):
         e = -w @ v
@@ -149,10 +150,14 @@ def learn(x,labels,targets,m,seed):
                 if er:
                     if i:
                         j = gen.integers(min(i,32))
-                        update(buf[j],saved[j])
+                        past = buf[j]
+                        if packed:
+                            past = np.zeros(d,dtype='f4')
+                            past[buf[j]] = 0.125
+                        update(past,saved[j])
                     j = i if i<32 else gen.integers(i+1)
                     if j<32:
-                        buf[j],saved[j] = v,y
+                        buf[j],saved[j] = (np.flatnonzero(v) if packed else v),y
         train_time += clock()-t
         t = clock()
         q = x[len(labels):len(labels)+(block+1)*64]
@@ -217,7 +222,7 @@ def trial(data,seed):
         tcode += clock()-t
         hits,mem,tw,tr = learn(encoded,y,z,m,seed)
         size = header+b+mem
-        assert size<=512*1024
+        assert size<=512*1024,(m,size)
         scores[m] = dict(hits=hits,bytes=size,edges=edges)
         costs[m] = dict(setup=setup,encode=tcode,fit=tw,read=tr)
     return dict(seed=seed,trace=trace,scores=scores), costs
