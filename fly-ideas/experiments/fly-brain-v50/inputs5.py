@@ -21,6 +21,7 @@ for script,digest in [('study.py','8e5c8a7f80c79620f883cd20f910bf3b626b3e623420e
 sys.path.insert(0,str(OLD))
 import inputs as sources
 from study import connect, projection, unit, activation, N, D
+sys.path.remove(str(OLD))
 
 DOMAINS = ('pen','letter','har','mfeat','segment')
 COUNTS = {'balanced':48,'skew':24}
