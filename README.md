@@ -1,5 +1,6 @@
 # Fly Ideas
 
+- [FlyBrain 6.0 · Когда повторять выученное, 12 методов и проверка на шести наборах](fly-ideas/experiments/fly-brain-v60/README.md)
 - [FlyBrain 5.0 · Адаптивная память, обучение на рисунках и исследование](fly-ideas/experiments/fly-brain-v50/README.md)
 - [FlyBrain 4.0 · Проверка проводки, 17 методов и черновик статьи](fly-ideas/experiments/fly-brain-v40/README.md)
 - [Приложение и запуск](fly-ideas/README.md)

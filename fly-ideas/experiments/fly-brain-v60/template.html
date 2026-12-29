@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
+<title>FlyBrain 6.0 · Когда повторять?</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--ink:#172e32;--green:#006554;--muted:#486264;--line:#bdcec6;--rust:#a74620;--mint:#e2eee6}
+body{margin:auto;max-width:1180px;padding:0 4vw 28px;background:#f6f7f1;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,footer,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.apart{justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding:16px 0}
+.logo{font-size:23px;font-weight:730;letter-spacing:-.7px;display:flex;align-items:center;gap:10px}
+.logo svg{width:37px;height:38px;stroke:var(--green);stroke-width:2.4;fill:none}
+small,.tag{font:600 13px ui-monospace,monospace;letter-spacing:.7px;color:var(--green)}
+section{padding:9px 0 15px}
+h1,h2,h3,p{margin:0 0 13px}h1{font-size:clamp(30px,4vw,47px);letter-spacing:-.044em;line-height:1.1;margin:7px 0 16px}
+h2{font-size:23px;letter-spacing:-.025em}h3{font-size:17px}
+p{max-width:850px;color:var(--muted)}
+button,select{font:inherit;font-weight:530;cursor:pointer;background:transparent;color:var(--ink);border:1px solid #8da49e;border-radius:3px;padding:9px 13px;max-width:100%}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ca703a;outline-offset:3px}
+button:hover,button[aria-pressed=true]{background:var(--mint);color:var(--green)}
+button:disabled{opacity:.55;cursor:default}
+nav{gap:4px}nav button{font-size:15px;border:0}
+.grid{display:grid;grid-template-columns: minmax(0,1.9fr) minmax(260px,1fr);gap:4%;margin-top:24px}
+aside{padding-left:8%;border-left:1px solid var(--line);min-width:0}
+hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+.hint,footer{font-size:14px;color:var(--muted)}
+footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line)}
+.note{padding:14px 18px;background:var(--mint);margin:18px 0}
+.warn{border-color:var(--rust);background:#f7ecdf}
+label{font-size:14px;max-width:100%;font-weight:600}
+label select{font-size:16px;margin-top:3px;display:block;background:#fffefa;font-weight:400}
+.controls{margin:18px 0;align-items:end}
+.scroll{overflow:auto;margin:12px 0 20px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:10px 9px;text-align:right}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--muted)}.chosen{background:var(--mint);font-weight:600}
+.big{font-size:clamp(26px,3vw,38px);font-weight:640;letter-spacing:-.04em;line-height:1.25;color:var(--green);font-variant-numeric:tabular-nums}
+.down{color:var(--rust)}.track{width:100px;height:7px;background:#d7e3da}.track b{display:block;height:100%;background:#437e72}
+#steps{width:100%;accent-color:var(--green);margin:16px 0}
+#heat{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:12px 0}
+#heat button{color:var(--green);font-family:ui-monospace,monospace;background:var(--mint);padding:9px 0}
+#heat button.recent{background:#f5e3d3;color:var(--rust)}
+#heat button[aria-pressed=true]{outline:2px solid currentColor;font-weight:bold}
+#plot svg{width:100%;height:auto;display:block}
+#plot{max-width:720px}
+#counts{padding-bottom:3px;border-bottom:1px solid var(--line)}
+.stats .big{display:block;margin-top:3px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:14px}aside{border-left:none;border-top:1px solid var(--line);padding:18px 0 0}section{padding-top:12px}nav button{font-size:14px;padding:7px}header{gap:7px}.row{gap:7px}.controls label,.controls select{width:100%}.controls{margin-bottom:8px}#heat{grid-template-columns:repeat(5,1fr)}td,th{padding:7px}.stats{grid-template-columns:1fr}.stats div{display:flex;align-items:center;justify-content:space-between}.stats .big{font-size:22px}}
+</style></head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M19 18C6-6 -4 17 7 25Q15 31 19 18L6 15M25 18C38-6 48 17 37 25Q29 31 25 18L38 15M20 8l-4-6m8 6 4-6"/><ellipse cx="22" cy="24" rx="4" ry="15" fill="#006554"/><circle cx="22" cy="10" r="4" fill="#006554"/></svg>FlyBrain <small>6.0</small></div>
+<nav><button data-tab="timing">Сон и память</button><button data-tab="compare">12 методов</button><button data-tab="journal">Журнал повтора</button></nav></header>
+<main>
+<div class="row controls" id="filters"></div>
+<section id="timing"><small>КОНСОЛИДАЦИЯ ПАМЯТИ · 6 ЗАДАЧ</small>
+<h1>Лучше повторять сразу или в паузе?</h1>
+<p>Во время «сна» модель повторяет сохранённые примеры с известными ответами. Число обновлений за урок одинаково у обоих методов. Во всех сравнениях ниже показаны результаты вычислительной модели.</p>
+<div class="stats" id="counts">
+<div><span>Повтор сразу</span><strong id="direct" class="big"></strong></div>
+<div><span>Повтор в паузе</span><strong id="delayed" class="big"></strong></div>
+<div><span>Пауза минус сразу</span><strong id="delta" class="big"></strong></div>
+</div>
+<p id="interval" class="hint" aria-live="polite"></p>
+<div class="grid">
+<div><h2>Что происходит со старыми классами</h2>
+<div id="plot"></div>
+<p class="hint">Точность на одних и тех же старых классах, усреднённая по переходам между уроками. Новый урок добавляет два класса. В паузе обновляются только веса по сохранённым образцам.</p>
+</div>
+<aside>
+<h3>Сколько даёт сама пауза</h3>
+<div id="gain" class="big"></div>
+<p class="hint">Изменение от начала паузы до её конца на прежних классах. За это время модель получает дополнительные обновления.</p>
+<hr>
+<h3>Если оставить те же примеры</h3>
+<div id="locked" class="big"></div>
+<p class="hint">Разница в итоговой точности относительно немедленного повтора. Сохранены сами примеры и порядок, все повторы перенесены в конец урока. Для контроля нужен журнал первого алгоритма.</p>
+</aside>
+</div>
+<div class="note" id="verdict"></div>
+<p class="hint">Заранее выбраны четыре условия для основной серии. Средний выигрыш от 2 п. п., положительная нижняя граница интервала, улучшение на голосах ISOLET и потеря не более 1 п. п. на последней паре классов. Дополнительные режимы не меняют это решение.</p>
+</section>
+<section id="compare" hidden>
+<small>ОТЛОЖЕННЫЙ И НЕПРЕРЫВНЫЙ ПОВТОР</small>
+<h1>Как расписание меняет результат</h1>
+<p>После каждого урока проверялись все пройденные классы. На вход подаются закодированные признаки. Сеть не получает номер задачи. Показаны средние по потокам из выбранной группы.</p>
+<div class="scroll"><table><thead><tr><th>Метод</th><th></th><th>Итог, %</th><th>Прежние, %</th><th>Последние, %</th><th id="rare"></th><th>Разных повторено</th><th>мс</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="hint">«Разных повторено» — среднее число уникальных образцов, предъявленных дополнительно. Время — медиана на поток без общей подготовки графа и кодов. Для режима «Те же позже» время получения журнала не учтено.</p>
+<h2>Парные разницы в точности</h2>
+<div class="scroll"><table><thead><tr><th>Первый метод минус второй</th><th>Пункты</th><th>Интервал 95%</th></tr></thead><tbody id="effects"></tbody></table></div>
+<p>В приоритетном режиме выбирается наибольшая текущая ошибка среди максимум восьми записей. Режим «Рост ошибки» оценивает изменение ошибки с момента последнего обновления по записи. Смешанный режим делит повторы поровну между уроком и паузой. В коротком режиме пауза проводится через каждые восемь примеров.</p>
+<p class="hint">Перестановка меняет связи внутри каждой стороны с сохранением числа входов и выходов. Все интервалы рассчитаны по 10 000 парных перевыборок потоков. Дополнительные сопоставления описательные.</p>
+</section>
+<section id="journal" hidden><small>ПЕРВЫЙ ПОТОК ВЫБРАННОГО НАБОРА</small>
+<h1>Какие записи вернулись в паузе?</h1>
+<p>Здесь можно пройти по журналу реального запуска. Номера обозначают порядок поступления примеров. Зелёным отмечены примеры из предыдущих уроков, рыжим — из текущего.</p>
+<div class="row controls" id="controls"></div>
+<div class="row apart"><b id="counter"></b><div class="row"><button id="prev" aria-label="Предыдущий повтор">←</button><button id="next" aria-label="Следующий повтор">→</button></div></div>
+<input id="steps" type="range" min="1" value="1" aria-label="Номер повтора">
+<div id="heat"></div>
+<div class="note" id="decision" aria-live="polite"></div>
+<h2>Проверки в этом уроке</h2>
+<div class="scroll"><table><thead><tr><th>Классы</th><th>До паузы</th><th>В середине</th><th>После</th></tr></thead><tbody id="checks"></tbody></table></div>
+<p class="hint">Точность в процентах измерена в трёх указанных точках. Подвижный указатель показывает порядок повтора. Точность между проверками не измерялась.</p>
+</section>
+</main><footer><span>FlyBrain 6.0 · Автономный отчёт</span><span>Janelia MaleCNS v1.0 · UCI · CC BY 4.0</span></footer>
+<script>
+const data=/*DATA*/;
+/*APP*/
+</script></body></html>

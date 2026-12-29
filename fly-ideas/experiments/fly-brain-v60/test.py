@@ -4,6 +4,7 @@ from study6 import evaluate, Learner
 from verify import read, validate
 from analyze6 import analysis
 from build import render
+from wiring import interaction
 import importlib.util
 import sys
 
@@ -68,6 +69,7 @@ if __name__=='__main__':
     rows = read('runs')
     validate(rows,read('analysis'),read('examples'))
     assert analysis(rows)==read('analysis')
+    assert interaction(rows)==read('wiring')
     assert render()==Path('brain.html').read_text(encoding='utf8')
     if len(sys.argv)>1:
         test_legacy(Path(sys.argv[1]))
