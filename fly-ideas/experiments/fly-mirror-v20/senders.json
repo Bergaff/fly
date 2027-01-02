@@ -1,0 +1,50 @@
+[
+  {
+    "path": "Fig06/Fig06c-h/Data/Summary_pMP2/Dataset.csv",
+    "archive": 44514449,
+    "offset": 494144421,
+    "length": 195,
+    "crc": 866485919,
+    "sha256": "5935ea7b3a73f3154d099bc04d6b15f74c29008e6916512943be9d5f97373593"
+  },
+  {
+    "path": "Fig06/Fig06c-h/Data/Summary_pMP2/SongExplorer/groundtruth-data-01/MicStereo/MicStereoComb_20210519_01.wav",
+    "archive": 44514449,
+    "offset": 2250896499,
+    "length": 37397659,
+    "crc": 1843014839,
+    "sha256": "bd1747c7bed5905d6b328c51bfc37a87e3e067106fd9d23efd69c43db325a4ee"
+  },
+  {
+    "path": "Fig06/Fig06c-h/Data/Summary_pMP2/SongExplorer/groundtruth-data-03/MicStereo/MicStereoComb_20210519_03.wav",
+    "archive": 44514449,
+    "offset": 2322940485,
+    "length": 37477650,
+    "crc": 4070639649,
+    "sha256": "0febe06d7ca54372e2178fddb1ba1b87703dc11e1012385f87092db9a139aa4d"
+  },
+  {
+    "path": "Fig06/Fig06c-h/Data/Summary_pMP2/SongExplorer/groundtruth-data-04/MicStereo/MicStereoComb_20210521_01.wav",
+    "archive": 44514449,
+    "offset": 2365277302,
+    "length": 37283102,
+    "crc": 4059812545,
+    "sha256": "529a206715eb406a0e380c334996ad354e77a6772bff6874a06b12f1501af5eb"
+  },
+  {
+    "path": "Fig06/Fig06c-h/Data/Summary_pMP2/SongExplorer/groundtruth-data-05/MicStereo/MicStereoComb_20210521_02.wav",
+    "archive": 44514449,
+    "offset": 2408025375,
+    "length": 37569260,
+    "crc": 2624114324,
+    "sha256": "5957c13c13dad1783a9c867ea4f7add5344dc40db90bb9b368062336ad5d6266"
+  },
+  {
+    "path": "Fig06/Fig06c-h/Data/Summary_pMP2/SongExplorer/groundtruth-data-09/MicStereo/MicStereoComb_20210527_01.wav",
+    "archive": 44514449,
+    "offset": 2578679745,
+    "length": 37392266,
+    "crc": 2692224672,
+    "sha256": "8314f53e07c4c47325c461efff06b544bb26d35836c7ff0e4a9b473510c320c9"
+  }
+]

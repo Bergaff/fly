@@ -1,0 +1,23 @@
+[
+  {
+    "path": "Fig06/Fig06c-h/Analysis/Fig06_Example_TimeCourseRaw_pMP2NP.m",
+    "archive": 44514449,
+    "offset": 483648429,
+    "length": 1659,
+    "sha256": "ca34145562c8da0fc6eded2ded52f5a5e388c66e8aee430480ec7aa07f90dfdb"
+  },
+  {
+    "path": "Fig06/Fig06c-h/Data/Summary_pMP2/EthogramComb.mat",
+    "archive": 44514449,
+    "offset": 494145389,
+    "length": 277465,
+    "sha256": "ece7139e615f87f8323c65f6b6a20b4e2e611bc0293238130b3ecf249c76f47e"
+  },
+  {
+    "path": "Fig06/Fig06c-h/Data/Summary_pMP2/SongExplorer/groundtruth-data-07/MicStereo/MicStereoComb_20210525_01.wav",
+    "archive": 44514449,
+    "offset": 2493290972,
+    "length": 37165718,
+    "sha256": "0dabd22c831ff63bb6ccaa93fe0b677870fd3775acc21a73cd868d43c2a10340"
+  }
+]

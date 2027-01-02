@@ -1,0 +1,87 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlyMirror 2.0 · Слушать и петь</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:2vw 4vw 40px;color:#182f37;background:#faf9f4;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;font-size:14px;color:#11665f;border-bottom:1px solid;padding:14px 0}
+h1{font-size:clamp(28px,4vw,47px);line-height:1.08;letter-spacing:-.04em;margin-bottom:12px}
+h2{font-size:23px;margin:26px 0 8px}p{max-width:78ch;margin:12px 0}nav{margin:20px 0;border-bottom:1px solid #ccd7d2;gap:0}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;padding:9px 11px;border:1px solid #749691;border-radius:4px}button{border:none;border-radius:0;border-bottom:3px solid transparent}button[aria-pressed=true]{border-color:#006c62;color:#006c62;font-weight:bold}
+label{font-size:14px}select{display:block;margin:4px 0}table{border-collapse:collapse;width:100%;margin:16px 0}td,th{text-align:right;border-bottom:1px solid #cdd9d7;padding:8px 4px}td:first-child,th:first-child{text-align:left}th,small,footer{font-size:14px;color:#4b6568}footer{margin-top:30px;border-top:1px solid #bbc9c6;padding-top:10px}
+.scroll{overflow:auto}#bars{margin:20px 0}.bar{display:grid;grid-template-columns: minmax(110px,29%) 1fr 54px;align-items:center;gap:10px;margin:11px 0}.bar i{display:block;height:16px;background:#0b756c}.bar b{text-align:right}#note{background:#e5efeb;padding:14px}details{margin-top:16px}summary{cursor:pointer;color:#006c62}
+@media(max-width:600px){body{font-size:15px}th,td,button{font-size:13px}button{padding:10px 6px}.row{gap:6px}.bar{font-size:13px}}
+</style>
+<header><b>FLYMIRROR　2.0</b><span>MaleCNS v1.0　/　Песня самца</span></header>
+<h1>Слушать и петь</h1>
+<p>Есть ли клетки, которые предпочитают один и тот же тип песни при восприятии и исполнении? Устойчивых кандидатов пока нет. Здесь можно проверить, как меняется ответ при замене контрольного условия.</p>
+<nav><button aria-pressed="true">Запись песни</button><button>Команды</button><button>Живые мухи</button><button>Слух</button></nav>
+<section>
+<h2>Записанный самец и цифровой слушатель</h2>
+<p>Самец № 7, 34 пары отрывков по 288 мс. В каждом отрывке 102 входных события распределены по энергии звука. Метка песни не поступает в сеть.</p>
+<div class="row">
+<label>Вариант модели<select id="point"><option>42</option><option>21</option><option>1810</option></select></label>
+<label>Лимит на условие<select id="cap"><option>8 млн связей</option><option>32 млн связей</option><option selected>Полный расчёт</option></select></label>
+<label>Клетка MaleCNS<select id="cell"></select></label></div>
+<p id="note"></p><div id="bars"></div>
+<div class="scroll" id="hits"></div>
+<small>Столбцы показывают среднее число спайков за 348 мс. В контроле перемешан порядок отрезков по 6 мс. В таблицу под графиком попадают клетки, прошедшие также моторный фильтр. Последний столбец проверяет сохранение ответа при чередовании команд.</small>
+<details><summary>Посмотреть каждую пару фрагментов</summary><div id="pairs" class="scroll"></div></details>
+<h2>Повторяется ли результат у других исполнителей?</h2>
+<p>Для одной и той же клетки 513499 в варианте № 42 сравниваем шесть записей. Самец № 7 послужил для исходной проверки. Все пары досчитаны. В таблице приведены средние числа спайков на фрагмент.</p>
+<div class="scroll" id="senders"></div>
+<small>P означает импульсную песню, S означает синусоидальную. Для прохождения слухового фильтра нужно в среднем хотя бы два спайка на P и отношение P к большему из двух контролей не ниже 1,50. В расчёте используются неокруглённые числа.</small>
+</section>
+<section hidden>
+<h2>Что меняет вторая команда</h2>
+<p>Воспроизведение № 69, точка 1810. В таблице число спайков. S обозначает pIP10. В P одновременно включены pIP10 и pMP2. В контроле 2S у pIP10 удвоено число входных событий, как в P.</p>
+<div id="mot" class="scroll"></div>
+<p>У 22356 разница между P и 2S всего один спайк. Для отбора нужно превосходство минимум в полтора раза. При чередовании команды pIP10 и pMP2 сменяют друг друга при том же количестве событий, что у S.</p>
+<h2>Новая серия</h2><p>128 комбинаций, каждая с двумя знаками глутамата. Из 256 вариантов завершены 148. Из них 130 дали больший ответ dPR1 при P, чем при S. С дополнительными контролями остались 50. Ни один из 148 вариантов не воспроизвёл заданную форму слухового ответа pC2l.</p>
+<small>Принудительные входы модели не подтверждают реальное движение крыла. Слуховой вход при моторной проверке отключён.</small>
+</section>
+<section hidden>
+<h2>Что измерили во время пения</h2>
+<p>Среднее относительное изменение сигнала кальция ΔF/F после смены песни. Все особи внутри группы имеют одинаковый вес. Если записаны обе стороны, сначала усредняем их.</p>
+<div id="bio" class="scroll"></div>
+<label>Группа<select id="group"></select></label>
+<div id="animals" class="scroll"></div>
+<small>Номера особей локальны внутри группы. S означает синусоидальную песню, P означает импульсную. Эти измерения относятся к собственному пению. По ним нельзя получить ответ той же клетки на другого самца.</small>
+</section>
+<section hidden>
+<h2>Насколько хорошо модель слышит</h2>
+<p>Десять самцов, десять интервалов между импульсами. Для каждой точки исключены и соответствующая муха, и этот интервал. Все данные ранее изучены. Показаны средние по особям.</p>
+<div id="ear" class="scroll"></div>
+<p>Средняя абсолютная ошибка у модели с восстановлением составляет 0,149, у монотонной интерполяции 0,150. Это близкие результаты на данных разработки. Оценивать слуховую часть нужно на новых записях.</p>
+</section>
+<footer>Shiozaki et al. (2024), рис. 1 и 6 · Zhou et al. (2015) · Janelia MaleCNS v1.0 · CC BY 4.0<br>Подробные источники, обработка и ограничения в README.md. Расчётные данные отделены от наблюдений.</footer>
+<script>
+const data=/*DATA*/, $=s=>document.getElementById(s), fmt=(x,n=2)=>Number(x).toFixed(n).replace('.',',')
+const table=(id,head,rows)=>{$(id).innerHTML='<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const btn=[...document.querySelectorAll('button')]
+btn.forEach((b,j)=>b.onclick=()=>{btn.forEach((c,i)=>c.setAttribute('aria-pressed',String(i===j)));document.querySelectorAll('section').forEach((s,i)=>s.hidden=i!==j)})
+data.ids.forEach(id=>$('cell').add(new Option(id)))
+$('cell').value='513499'
+function update(){
+ const r=data.listen[$('cap').selectedIndex][$('point').value],n=r.complete,k=$('cell').selectedIndex
+ $('note').textContent=n?'Завершено пар '+n+' из 34. Прошли слуховой фильтр — '+r.hearHits+', оба фильтра — '+r.joint.length+'.':'Нет завершённых пар. При этом лимите ответ оценить нельзя.'
+ const x=r.totals[k],keys=['Импульсная','Синусоидальная','Перемешаны импульсы','Перемешан синус']
+ $('bars').innerHTML=n?keys.map((label,j)=>'<div class="bar"><span>'+label+'</span><i style="width:'+100*x[j]/Math.max(...x,1)+'%;background:'+(j<2?'#0b756c':'#ad643b')+'"></i><b>'+fmt(x[j]/n)+'</b></div>').join(''):''
+ $('hits').innerHTML=''
+ if(n&&r.joint.length)table('hits',['ID','Тип','P','S','Чередование'],r.joint.map(h=>[h.id,h.type,fmt(h.counts[0]/n),fmt(h.counts[1]/n),h.alternate?'Да':'Нет']))
+ table('pairs',['Проба / эпизод','P','S','P перем.','S перем.'],r.trials.map(t=>[t.trial+' / '+t.bout,...(t.focus?t.focus[k]:['Лимит','—','—','—'])]))
+}
+for(const id of ['point','cap','cell'])$(id).onchange=update
+update()
+table('senders',['Самец','Пар','P','S','P перем.','Отношение'],[7,1,3,4,5,9].map(j=>{
+ const a=j===7?data.listen[2][42]:data.extra[j],c=a.totals[4]
+ return [j,a.complete,...c.slice(0,3).map(v=>fmt(v/a.complete)),fmt(c[0]/Math.max(c[1],c[2]))]
+}))
+table('mot',['ID','S','P','2S','Поворот','Чередование'],[...Object.entries(data.main.focus),['dPR1',data.main.dPR1]].map(([k,a])=>[k,...[7,9,10,8,11].map(j=>a[j])]))
+const pct=x=>fmt(100*x,1)+'%'
+table('bio',['Группа','Мух','S → P','P → S'],Object.entries(data.phys).map(([k,v])=>[k,v.flies,pct(v.mean[1]),pct(v.mean[0])]))
+Object.keys(data.phys).forEach(id=>$('group').add(new Option(id)))
+$('group').onchange=()=>table('animals',['Особь','Областей','S → P','P → S'],data.flies.filter(r=>r[0]===$('group').value).map(r=>[r[1],r[2],pct(r[4]),pct(r[3])]))
+$('group').value='pMP2'
+$('group').onchange()
+table('ear',['Интервал','Пик vPN1','Прямая','Монотонная','Восстановление'],data.hearing.slice(0,10).map(r=>[r[1]+' мс',...[2,4,8,6].map(k=>fmt(data.hearing.filter(t=>t[1]===r[1]).reduce((a,t)=>a+Number(t[k]),0)/10))]))
+</script></html>

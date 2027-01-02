@@ -1,0 +1,58 @@
+[
+  {
+    "path": "Fig01/Fig1g-k/Analysis/Fig01_BidirRespMod_Normalized.m",
+    "archive": 44510861,
+    "offset": 2493657176,
+    "length": 894,
+    "sha256": "6f26e985f60c916d63daa8ee8d6d782ee90ea937fe5b2fcaece85f5fa3b9de3c"
+  },
+  {
+    "path": "Fig01/Fig1g-k/Data/Summary_dPR1NP/SongTypePrefIndex.mat",
+    "archive": 44510861,
+    "offset": 3458925189,
+    "length": 1082,
+    "sha256": "194c82ace8fd78f2142001b4b9c5da2eb480ec0d6325f04d07e7012c863d908b"
+  },
+  {
+    "path": "Fig01/Fig1g-k/Data/Summary_TN1SGNP/SongTypePrefIndex.mat",
+    "archive": 44510861,
+    "offset": 3462326546,
+    "length": 920,
+    "sha256": "23928708392d1a5d39d1b0a2ebbfa2aced2c6cbc8f8630837554a93e23940aa0"
+  },
+  {
+    "path": "Fig06/Fig06c-h/Analysis/Fig06_BidirRespMod_Normalized.m",
+    "archive": 44514449,
+    "offset": 483653955,
+    "length": 801,
+    "sha256": "1538929a06d63f799f52fecd782c0b4c7f89e4b315e7e2b4cbd62abd23160621"
+  },
+  {
+    "path": "Fig06/Fig06c-h/Data/Summary_pIP10/SongTypePrefIndex.mat",
+    "archive": 44514449,
+    "offset": 494140955,
+    "length": 2659,
+    "sha256": "3d1b037e6e8408644868de48a78607aebed55ef172ce19ddfa15965cf7a7bfda"
+  },
+  {
+    "path": "Fig06/Fig06c-h/Data/Summary_pIP10/ResponseIndex.mat",
+    "archive": 44514449,
+    "offset": 494143747,
+    "length": 545,
+    "sha256": "d8c87e0a8903fc3210ffcfbba035b2d79f963e4babd5f02668be23c708d1d2a2"
+  },
+  {
+    "path": "Fig06/Fig06c-h/Data/Summary_pMP2/SongTypePrefIndex.mat",
+    "archive": 44514449,
+    "offset": 509011113,
+    "length": 4277,
+    "sha256": "51d83010c6d3640083d20c52a6c7e98386aa41e2cad4fe1d85b3ec022b81886e"
+  },
+  {
+    "path": "Fig06/Fig06c-h/Data/Summary_pMP2/ResponseIndex.mat",
+    "archive": 44514449,
+    "offset": 509015522,
+    "length": 814,
+    "sha256": "f6e470a04193d09d0cfac71360e1533f08cbf181fae3e69b15f5b60705b2429e"
+  }
+]
