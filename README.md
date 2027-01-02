@@ -1,5 +1,6 @@
 # Fly Ideas
 
+- [Научная статья о FlyBrain 1.0–6.0 · 12 страниц, PDF и Word](fly-ideas/experiments/flybrain-paper-ru/README.md)
 - [FlyMirror 2.0 · Проверка зеркальных свойств на записях песни шести самцов](fly-ideas/experiments/fly-mirror-v20/README.md)
 - [FlyBrain 6.0 · Когда повторять выученное, 12 методов и проверка на шести наборах](fly-ideas/experiments/fly-brain-v60/README.md)
 - [FlyBrain 5.0 · Адаптивная память, обучение на рисунках и исследование](fly-ideas/experiments/fly-brain-v50/README.md)
